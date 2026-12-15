@@ -68,6 +68,8 @@ struct ProjectConfig {
     std::string target = "x86_64_windows";
 #elif defined(__APPLE__)
     std::string target = "x86_64_mac";
+#elif defined(__INSTANTOS__)
+    std::string target = "x86_64_instantos";
 #else
     std::string target = "x86_64_linux";
 #endif
@@ -2777,6 +2779,12 @@ void upgradeCommand(const ParsedArgs& args) {
     const bool checkOnly = hasFlag(args, "--check");
     const bool force = hasFlag(args, "--force");
     const std::string pinned = optionValue(args, "--version");
+#if defined(__INSTANTOS__)
+    // On Zandex the toolchain is a Store item; dl.insty.land has no build for it.
+    (void)checkOnly; (void)force; (void)pinned;
+    std::println("On Zandex the Insty toolchain comes from the Store: run `store update insty`.");
+    return;
+#endif
 
     fs::path installDir = resolveInstallDir(args);
     if (!fs::exists(installDir)) {
