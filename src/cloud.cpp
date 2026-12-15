@@ -192,6 +192,19 @@ std::string normalizeRegistryUrl(std::string registryUrl) {
 
 std::string shellQuote(const fs::path& path) {
     std::string value = path.string();
+    // Values come from config.toml and the command line, so a cloned project
+    // could carry anything. Single quotes hold everything on POSIX shells; in
+    // cmd.exe a quote inside a quoted word ends it and a line break starts a
+    // new command, so those are refused rather than escaped.
+    for (char ch : value) {
+        if (ch == '\0' || ch == '\n' || ch == '\r'
+#if defined(_WIN32)
+            || ch == '"'
+#endif
+        ) {
+            throw std::runtime_error("refusing to pass a value with a quote or line break to the shell: " + value);
+        }
+    }
 #if defined(_WIN32)
     // std::system runs the command through cmd.exe, which uses double quotes
     // (single quotes are literal characters on Windows). Wrap in double quotes
@@ -304,6 +317,12 @@ ProjectConfig loadProjectConfig(const fs::path& configPath) {
         std::string value = stripQuotes(line.substr(equals + 1));
 
         if (section == "project" && key == "name") {
+            // The executable is output_dir/<name>: a name with a separator or
+            // ".." would place (and run) it elsewhere.
+            if (value.empty() || value == "." || value == ".." ||
+                value.find_first_of("/\\") != std::string::npos) {
+                throw std::runtime_error("config.toml: project name must be a plain name: " + value);
+            }
             config.projectName = value;
         } else if (section == "project" && key == "version") {
             config.version = value;
@@ -316,7 +335,18 @@ ProjectConfig loadProjectConfig(const fs::path& configPath) {
         } else if (section == "compiler" && key == "linker") {
             config.linker = value;
         } else if (section == "paths" && key == "output_dir") {
-            config.outputDir = value;
+            // `cloud clean` deletes this directory and builds write into it, so
+            // it must stay inside the project: relative, no "..", not the root.
+            fs::path dir = fs::path(value).lexically_normal();
+            bool inside = !value.empty() && dir.is_relative() && !dir.has_root_name() &&
+                          dir != "." && !dir.empty();
+            for (const auto& part : dir) {
+                if (part == "..") inside = false;
+            }
+            if (!inside) {
+                throw std::runtime_error("config.toml: output_dir must be a directory inside the project: " + value);
+            }
+            config.outputDir = dir.generic_string();
         } else if (section == "paths" && key == "module_search_paths") {
             // Parse a TOML inline array: ["a", "b", ...]. Tolerant of spacing.
             std::string list = CloudServer::trimCopy(value);
@@ -850,7 +880,8 @@ fun main() -> i32 {
 - Do not assume hosted APIs in freestanding projects.
 - Keep unsafe operations inside explicit `unsafe { ... }` blocks.
 - For kernels, prefer explicit `--target <spec.toml> --freestanding --entry <symbol>`.
-- Keep target-specific boot/linker details in target specs and linker scripts.
+- Keep target-specific boot details (entry, base_address, multiboot2) in target
+  specs; insty links ELF, PE and wasm itself, so no linker script is needed.
 )AGENTS";
     writeTextFile(fs::path(name) / "AGENTS.md", agentsContent);
 
@@ -1251,10 +1282,10 @@ void buildProject(const ParsedArgs& args) {
         command += " -O0";
     }
     if (!config.target.empty()) {
-        command += " --target " + config.target;
+        command += " --target " + shellQuote(config.target);
     }
     if (!config.linker.empty()) {
-        command += " --linker " + config.linker;
+        command += " --linker " + shellQuote(config.linker);
     }
     command += " " + shellQuote(mainPath);
     command += " --objects-dir " + shellQuote(outputDir);
@@ -1351,7 +1382,7 @@ void testProject(const ParsedArgs& args) {
         std::print("  Testing: {} ... ", entry.path().string());
         std::string command = shellQuote(compilerPath());
         if (!config.target.empty()) {
-            command += " --target " + config.target;
+            command += " --target " + shellQuote(config.target);
         }
         command += " " + shellQuote(entry.path()) + " -c --objects-dir " +
                    shellQuote(objectsDir);
@@ -1446,9 +1477,20 @@ void applyTlsOptions(CURL* curl) {
     if (const char* bundle = resolveCaBundle()) {
         curl_easy_setopt(curl, CURLOPT_CAINFO, bundle);
     }
+    // libcurl's defaults are a 300 s connect timeout and no limit at all on a
+    // stalled transfer, so a dead network could hang any command (including the
+    // background update check) indefinitely. Give up on an unreachable host
+    // after 10 s and on a transfer that moves nothing for 30 s; a slow but
+    // progressing download is left alone.
+    curl_easy_setopt(curl, CURLOPT_CONNECTTIMEOUT, 10L);
+    curl_easy_setopt(curl, CURLOPT_LOW_SPEED_LIMIT, 1L);
+    curl_easy_setopt(curl, CURLOPT_LOW_SPEED_TIME, 30L);
 }
 
-HttpResult httpGet(const std::string& url, const std::vector<std::string>& headers = {}) {
+// `totalTimeoutSeconds` (0 = none) caps the whole request; used for checks that
+// must never hold up the command the user actually ran.
+HttpResult httpGet(const std::string& url, const std::vector<std::string>& headers = {},
+                   long totalTimeoutSeconds = 0) {
     CURL* curl = curl_easy_init();
     if (!curl) {
         throw std::runtime_error("failed to initialize curl");
@@ -1462,9 +1504,18 @@ HttpResult httpGet(const std::string& url, const std::vector<std::string>& heade
 
     curl_easy_setopt(curl, CURLOPT_URL, url.c_str());
     curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(curl, CURLOPT_MAXREDIRS, 10L);
+    // An https request may only be redirected to https: a redirect to http
+    // would hand the body (a package, a compiler) to whoever is on the path.
+    if (url.rfind("https://", 0) == 0) {
+        curl_easy_setopt(curl, CURLOPT_REDIR_PROTOCOLS_STR, "https");
+    }
     curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, writeCurlBody);
     curl_easy_setopt(curl, CURLOPT_WRITEDATA, &result.body);
     applyTlsOptions(curl);
+    if (totalTimeoutSeconds > 0) {
+        curl_easy_setopt(curl, CURLOPT_TIMEOUT, totalTimeoutSeconds);
+    }
     if (headerList) {
         curl_easy_setopt(curl, CURLOPT_HTTPHEADER, headerList);
     }
@@ -1828,6 +1879,10 @@ void extractArchive(const std::string& archive, const fs::path& destination) {
     fs::remove_all(destination);
     createDirectory(destination);
 
+    // The entries are extracted exactly as validated: each must be the next
+    // one the validator accepted, and every size is checked against the data
+    // here too, so nothing depends on the two tar readers agreeing.
+    std::size_t entryIndex = 0;
     std::size_t offset = 0;
     while (offset + 512 <= tarBytes->size()) {
         const char* header = tarBytes->data() + offset;
@@ -1844,6 +1899,14 @@ void extractArchive(const std::string& archive, const fs::path& destination) {
         if (!safeExtractPath(path)) {
             throw std::runtime_error("package archive contains unsafe path: " + path);
         }
+        if (entryIndex >= validation.entries.size() || validation.entries[entryIndex] != path) {
+            throw std::runtime_error("package archive entry does not match its validation: " + path);
+        }
+        ++entryIndex;
+        const std::size_t remaining = tarBytes->size() - offset;
+        if (size > remaining || (type == '5' && size != 0)) {
+            throw std::runtime_error("package archive entry is truncated or malformed: " + path);
+        }
 
         fs::path target = destination / path;
         if (type == '5') {
@@ -1852,6 +1915,9 @@ void extractArchive(const std::string& archive, const fs::path& destination) {
             createDirectory(target.parent_path());
             std::ofstream file(target, std::ios::binary);
             file.write(tarBytes->data() + offset, static_cast<std::streamsize>(size));
+            if (!file) {
+                throw std::runtime_error("could not write package file: " + target.string());
+            }
         } else {
             throw std::runtime_error("package archive contains unsupported entry type");
         }
@@ -2020,6 +2086,14 @@ ResolvedPackage resolvePackage(const ParsedArgs& args, const PackageSpec& spec) 
     auto version = json.getString("version");
     if (!version) {
         throw std::runtime_error("registry resolve response did not include a version");
+    }
+
+    // The version becomes a directory under .cloud/libs that is deleted and
+    // refilled, so it must be a plain semantic version: no separators, no
+    // "..", nothing absolute, whatever the registry sends.
+    auto parsedVersion = CloudServer::SemVer::parse(*version);
+    if (!parsedVersion || *version != parsedVersion->text() || version->size() > 128) {
+        throw std::runtime_error("registry resolve response has an invalid version: " + version->substr(0, 64));
     }
 
     ResolvedPackage resolved;
@@ -2349,7 +2423,16 @@ std::string toolchainBaseUrl() {
     while (!url.empty() && url.back() == '/') {
         url.pop_back();
     }
-    return url.empty() ? std::string(defaultToolchainUrl) : url;
+    if (url.empty()) {
+        return defaultToolchainUrl;
+    }
+    // upgrade installs programs from here, so a mirror must be https unless
+    // the user says otherwise for a local test server.
+    if (url.rfind("https://", 0) != 0 && getEnv("CLOUD_ALLOW_INSECURE_TOOLCHAIN_URL") != "1") {
+        throw std::runtime_error("CLOUD_TOOLCHAIN_URL must be https:// (set "
+                                 "CLOUD_ALLOW_INSECURE_TOOLCHAIN_URL=1 for a local test server)");
+    }
+    return url;
 }
 
 struct ToolchainComponent {
@@ -2481,10 +2564,10 @@ void writeToolchainManifest(const fs::path& installDir,
 // GET tells us every component's latest tag -- no rate-limited API involved.
 // A fresh query string bypasses the Cloudflare edge cache on every run: an
 // upgrade must always see the newest manifest.
-std::map<std::string, std::string> fetchToolchainManifest() {
+std::map<std::string, std::string> fetchToolchainManifest(long totalTimeoutSeconds = 0) {
     HttpResult result = httpGet(toolchainBaseUrl() + "/manifest.txt?t=" +
                                     std::to_string(std::time(nullptr)),
-                                updateHttpHeaders());
+                                updateHttpHeaders(), totalTimeoutSeconds);
     if (result.status != 200) {
         throw std::runtime_error("could not download the toolchain manifest (HTTP " +
                                  std::to_string(result.status) + ")");
@@ -2839,7 +2922,9 @@ void notifyIfUpdateAvailable(const ParsedArgs& args) {
             }
         }
 
-        std::map<std::string, std::string> available = fetchToolchainManifest();
+        // A courtesy check riding on another command: never let it hold that
+        // command up for more than a few seconds.
+        std::map<std::string, std::string> available = fetchToolchainManifest(5);
         auto latestIt = available.find("insty");
         const std::string latest =
             latestIt == available.end() ? std::string() : latestIt->second;

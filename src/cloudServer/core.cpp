@@ -397,7 +397,8 @@ bool parseCoreVersion(const std::string& value, SemVer& version) {
         return false;
     }
     for (const auto& part : parts) {
-        if (!isDigits(part) || hasLeadingZero(part)) {
+        // At most 9 digits, so std::stoi cannot throw out_of_range.
+        if (!isDigits(part) || hasLeadingZero(part) || part.size() > 9) {
             return false;
         }
     }
@@ -980,8 +981,12 @@ ArchiveValidation validateSourceArchive(const std::string& archiveBytes, std::si
             validation.errorMessage = "archive contains unsupported entry type for path: " + path;
             return validation;
         }
-        if (type == '5') {
-            size = 0;
+        // A directory carries no data. One that claims some would be skipped
+        // by a reader that trusts the size and not by one that does not, and
+        // the two would then read different blocks as headers.
+        if (type == '5' && size != 0) {
+            validation.errorMessage = "archive contains a directory with data: " + path;
+            return validation;
         }
         if (size > maxPackageBytes || validation.unpackedBytes + size > maxExpandedBytes) {
             validation.errorMessage = "archive contains an oversized file: " + path;
