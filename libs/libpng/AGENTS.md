@@ -22,7 +22,7 @@ decode and encode -- no C compiler or system libpng needed.
 - C strings are `text` (const) or `u8*` (mutable). `png_bytep` -> `u8*`,
   `png_bytepp` -> `u8**` (e.g. the row-pointer array for `png_read_image`).
 - Constants are zero-argument functions: `png.png_color_type_rgb()`,
-  `png.png_interlace_none()`, ...
+  `png.CPNGInterlaceNone()`, ...
 - Memory-based I/O works fully from Insty: `png_set_read_fn` /
   `png_set_write_fn` with `cast<u64>(&my_fn)` (see the consumer demo);
   stdio-based I/O (`png_init_io` with `FILE*`) is bound but pointless here.
@@ -32,7 +32,7 @@ decode and encode -- no C compiler or system libpng needed.
 libpng's default error path is `setjmp`/`longjmp` over C frames, which has
 no Insty equivalent. Consequences:
 
-- `png_set_error_fn(png_ptr, user_ptr, error_fn, warning_fn)` captures error
+- `png_set_error_fn(pngPtr, user_ptr, errorFn, warningFn)` captures error
   and warning messages into Insty callbacks -- register it, always.
 - A FATAL libpng error (corrupt input, OOM) still ends in `longjmp` to a
   jump buffer nobody set, i.e. process termination. Decoding untrusted or

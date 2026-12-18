@@ -9,11 +9,11 @@ module curl
 
 // typedef curl_off_t = i64
 
-// typedef size_t = u64
+// typedef SizeT = u64
 
-// typedef ptrdiff_t = i64
+// typedef PtrdiffT = i64
 
-// typedef wchar_t = u16
+// typedef WcharT = u16
 
 // typedef FILE = _iobuf
 
@@ -28,34 +28,34 @@ module curl
 // typedef time_t = i64
 
 export struct tm {
-    i32 tm_sec,
-    i32 tm_min,
-    i32 tm_hour,
-    i32 tm_mday,
-    i32 tm_mon,
-    i32 tm_year,
-    i32 tm_wday,
-    i32 tm_yday,
-    i32 tm_isdst
+    i32 tmSec,
+    i32 tmMin,
+    i32 tmHour,
+    i32 tmMday,
+    i32 tmMon,
+    i32 tmYear,
+    i32 tmWday,
+    i32 tmYday,
+    i32 tmIsdst
 }
 
 // typedef SOCKET = u64
 
-export struct fd_set {
-    u32 fd_count,
-    u64[64] fd_array
+export struct FdSet {
+    u32 fdCount,
+    u64[64] fdArray
 }
 
-// typedef fd_set = fd_set
+// typedef FdSet = FdSet
 
 export struct timeval {
-    i32 tv_sec,
-    i32 tv_usec
+    i32 tvSec,
+    i32 tvUsec
 }
 
 export struct sockaddr {
-    u16 sa_family,
-    i8[14] sa_data
+    u16 saFamily,
+    i8[14] saData
 }
 
 // typedef CURL = void
@@ -64,28 +64,28 @@ export struct sockaddr {
 
 // typedef curl_socket_t = u64
 
-export enum curl_sslbackend : i32 {
-    CURLSSLBACKEND_NONE = 0,
-    CURLSSLBACKEND_OPENSSL = 1,
-    CURLSSLBACKEND_GNUTLS = 2,
-    CURLSSLBACKEND_NSS = 3,
-    CURLSSLBACKEND_OBSOLETE4 = 4,
-    CURLSSLBACKEND_GSKIT = 5,
-    CURLSSLBACKEND_POLARSSL = 6,
-    CURLSSLBACKEND_WOLFSSL = 7,
-    CURLSSLBACKEND_SCHANNEL = 8,
-    CURLSSLBACKEND_SECURETRANSPORT = 9,
-    CURLSSLBACKEND_AXTLS = 10,
-    CURLSSLBACKEND_MBEDTLS = 11,
-    CURLSSLBACKEND_MESALINK = 12,
-    CURLSSLBACKEND_BEARSSL = 13,
-    CURLSSLBACKEND_RUSTLS = 14
+export enum CurlSslbackend : i32 {
+    CCurlsslbackendNone = 0,
+    CCurlsslbackendOpenssl = 1,
+    CCurlsslbackendGnutls = 2,
+    CCurlsslbackendNss = 3,
+    CCurlsslbackendObsolete4 = 4,
+    CCurlsslbackendGskit = 5,
+    CCurlsslbackendPolarssl = 6,
+    CCurlsslbackendWolfssl = 7,
+    CCurlsslbackendSchannel = 8,
+    CCurlsslbackendSecuretransport = 9,
+    CCurlsslbackendAxtls = 10,
+    CCurlsslbackendMbedtls = 11,
+    CCurlsslbackendMesalink = 12,
+    CCurlsslbackendBearssl = 13,
+    CCurlsslbackendRustls = 14
 }
 
-// typedef curl_sslbackend = curl_sslbackend
+// typedef CurlSslbackend = CurlSslbackend
 
-export struct curl_httppost {
-    curl_httppost* next,
+export struct CurlHttppost {
+    CurlHttppost* next,
     u8* name,
     i32 namelength,
     u8* contents,
@@ -93,8 +93,8 @@ export struct curl_httppost {
     u8* buffer,
     i32 bufferlength,
     u8* contenttype,
-    curl_slist* contentheader,
-    curl_httppost* more,
+    CurlSlist* contentheader,
+    CurlHttppost* more,
     i32 flags,
     u8* showfilename,
     void* userp,
@@ -110,15 +110,15 @@ export struct curl_httppost {
 // typedef curl_resolver_start_callback = u64
 
 export enum curlfiletype : i32 {
-    CURLFILETYPE_FILE = 0,
-    CURLFILETYPE_DIRECTORY = 1,
-    CURLFILETYPE_SYMLINK = 2,
-    CURLFILETYPE_DEVICE_BLOCK = 3,
-    CURLFILETYPE_DEVICE_CHAR = 4,
-    CURLFILETYPE_NAMEDPIPE = 5,
-    CURLFILETYPE_SOCKET = 6,
-    CURLFILETYPE_DOOR = 7,
-    CURLFILETYPE_UNKNOWN = 8
+    CCurlfiletypeFile = 0,
+    CCurlfiletypeDirectory = 1,
+    CCurlfiletypeSymlink = 2,
+    CCurlfiletypeDeviceBlock = 3,
+    CCurlfiletypeDeviceChar = 4,
+    CCurlfiletypeNamedpipe = 5,
+    CCurlfiletypeSocket = 6,
+    CCurlfiletypeDoor = 7,
+    CCurlfiletypeUnknown = 8
 }
 
 // typedef curlfiletype = curlfiletype
@@ -131,7 +131,7 @@ export struct _anon_2 {
     u8* target
 }
 
-export struct curl_fileinfo {
+export struct CurlFileinfo {
     u8* filename,
     curlfiletype filetype,
     i64 time,
@@ -142,9 +142,9 @@ export struct curl_fileinfo {
     i32 hardlinks,
     _anon_2 strings,
     u32 flags,
-    u8* b_data,
-    u64 b_size,
-    u64 b_used
+    u8* bData,
+    u64 bSize,
+    u64 bUsed
 }
 
 // typedef curl_chunk_bgn_callback = u64
@@ -160,16 +160,16 @@ export struct curl_fileinfo {
 // typedef curl_trailer_callback = u64
 
 export enum curlsocktype : i32 {
-    CURLSOCKTYPE_IPCXN = 0,
-    CURLSOCKTYPE_ACCEPT = 1,
-    CURLSOCKTYPE_LAST = 2
+    CCurlsocktypeIpcxn = 0,
+    CCurlsocktypeAccept = 1,
+    CCurlsocktypeLast = 2
 }
 
 // typedef curlsocktype = curlsocktype
 
 // typedef curl_sockopt_callback = u64
 
-export struct curl_sockaddr {
+export struct CurlSockaddr {
     i32 family,
     i32 socktype,
     i32 protocol,
@@ -182,18 +182,18 @@ export struct curl_sockaddr {
 // typedef curl_closesocket_callback = u64
 
 export enum curlioerr : i32 {
-    CURLIOE_OK = 0,
-    CURLIOE_UNKNOWNCMD = 1,
-    CURLIOE_FAILRESTART = 2,
-    CURLIOE_LAST = 3
+    CCurlioeOk = 0,
+    CCurlioeUnknowncmd = 1,
+    CCurlioeFailrestart = 2,
+    CCurlioeLast = 3
 }
 
 // typedef curlioerr = curlioerr
 
 export enum curliocmd : i32 {
-    CURLIOCMD_NOP = 0,
-    CURLIOCMD_RESTARTREAD = 1,
-    CURLIOCMD_LAST = 2
+    CCurliocmdNop = 0,
+    CCurliocmdRestartread = 1,
+    CCurliocmdLast = 2
 }
 
 // typedef curliocmd = curliocmd
@@ -210,167 +210,167 @@ export enum curliocmd : i32 {
 
 // typedef curl_calloc_callback = u64
 
-export enum curl_infotype : i32 {
-    CURLINFO_TEXT = 0,
-    CURLINFO_HEADER_IN = 1,
-    CURLINFO_HEADER_OUT = 2,
-    CURLINFO_DATA_IN = 3,
-    CURLINFO_DATA_OUT = 4,
-    CURLINFO_SSL_DATA_IN = 5,
-    CURLINFO_SSL_DATA_OUT = 6,
-    CURLINFO_END = 7
+export enum CurlInfotype : i32 {
+    CCurlinfoText = 0,
+    CCurlinfoHeaderIn = 1,
+    CCurlinfoHeaderOut = 2,
+    CCurlinfoDataIn = 3,
+    CCurlinfoDataOut = 4,
+    CCurlinfoSslDataIn = 5,
+    CCurlinfoSslDataOut = 6,
+    CCurlinfoEnd = 7
 }
 
-// typedef curl_infotype = curl_infotype
+// typedef CurlInfotype = CurlInfotype
 
 // typedef curl_debug_callback = u64
 
 // typedef curl_prereq_callback = u64
 
 export enum CURLcode : i32 {
-    CURLE_OK = 0,
-    CURLE_UNSUPPORTED_PROTOCOL = 1,
-    CURLE_FAILED_INIT = 2,
-    CURLE_URL_MALFORMAT = 3,
-    CURLE_NOT_BUILT_IN = 4,
-    CURLE_COULDNT_RESOLVE_PROXY = 5,
-    CURLE_COULDNT_RESOLVE_HOST = 6,
-    CURLE_COULDNT_CONNECT = 7,
-    CURLE_WEIRD_SERVER_REPLY = 8,
-    CURLE_REMOTE_ACCESS_DENIED = 9,
-    CURLE_FTP_ACCEPT_FAILED = 10,
-    CURLE_FTP_WEIRD_PASS_REPLY = 11,
-    CURLE_FTP_ACCEPT_TIMEOUT = 12,
-    CURLE_FTP_WEIRD_PASV_REPLY = 13,
-    CURLE_FTP_WEIRD_227_FORMAT = 14,
-    CURLE_FTP_CANT_GET_HOST = 15,
-    CURLE_HTTP2 = 16,
-    CURLE_FTP_COULDNT_SET_TYPE = 17,
-    CURLE_PARTIAL_FILE = 18,
-    CURLE_FTP_COULDNT_RETR_FILE = 19,
-    CURLE_OBSOLETE20 = 20,
-    CURLE_QUOTE_ERROR = 21,
-    CURLE_HTTP_RETURNED_ERROR = 22,
-    CURLE_WRITE_ERROR = 23,
-    CURLE_OBSOLETE24 = 24,
-    CURLE_UPLOAD_FAILED = 25,
-    CURLE_READ_ERROR = 26,
-    CURLE_OUT_OF_MEMORY = 27,
-    CURLE_OPERATION_TIMEDOUT = 28,
-    CURLE_OBSOLETE29 = 29,
-    CURLE_FTP_PORT_FAILED = 30,
-    CURLE_FTP_COULDNT_USE_REST = 31,
-    CURLE_OBSOLETE32 = 32,
-    CURLE_RANGE_ERROR = 33,
-    CURLE_OBSOLETE34 = 34,
-    CURLE_SSL_CONNECT_ERROR = 35,
-    CURLE_BAD_DOWNLOAD_RESUME = 36,
-    CURLE_FILE_COULDNT_READ_FILE = 37,
-    CURLE_LDAP_CANNOT_BIND = 38,
-    CURLE_LDAP_SEARCH_FAILED = 39,
-    CURLE_OBSOLETE40 = 40,
-    CURLE_OBSOLETE41 = 41,
-    CURLE_ABORTED_BY_CALLBACK = 42,
-    CURLE_BAD_FUNCTION_ARGUMENT = 43,
-    CURLE_OBSOLETE44 = 44,
-    CURLE_INTERFACE_FAILED = 45,
-    CURLE_OBSOLETE46 = 46,
-    CURLE_TOO_MANY_REDIRECTS = 47,
-    CURLE_UNKNOWN_OPTION = 48,
-    CURLE_SETOPT_OPTION_SYNTAX = 49,
-    CURLE_OBSOLETE50 = 50,
-    CURLE_OBSOLETE51 = 51,
-    CURLE_GOT_NOTHING = 52,
-    CURLE_SSL_ENGINE_NOTFOUND = 53,
-    CURLE_SSL_ENGINE_SETFAILED = 54,
-    CURLE_SEND_ERROR = 55,
-    CURLE_RECV_ERROR = 56,
-    CURLE_OBSOLETE57 = 57,
-    CURLE_SSL_CERTPROBLEM = 58,
-    CURLE_SSL_CIPHER = 59,
-    CURLE_PEER_FAILED_VERIFICATION = 60,
-    CURLE_BAD_CONTENT_ENCODING = 61,
-    CURLE_OBSOLETE62 = 62,
-    CURLE_FILESIZE_EXCEEDED = 63,
-    CURLE_USE_SSL_FAILED = 64,
-    CURLE_SEND_FAIL_REWIND = 65,
-    CURLE_SSL_ENGINE_INITFAILED = 66,
-    CURLE_LOGIN_DENIED = 67,
-    CURLE_TFTP_NOTFOUND = 68,
-    CURLE_TFTP_PERM = 69,
-    CURLE_REMOTE_DISK_FULL = 70,
-    CURLE_TFTP_ILLEGAL = 71,
-    CURLE_TFTP_UNKNOWNID = 72,
-    CURLE_REMOTE_FILE_EXISTS = 73,
-    CURLE_TFTP_NOSUCHUSER = 74,
-    CURLE_OBSOLETE75 = 75,
-    CURLE_OBSOLETE76 = 76,
-    CURLE_SSL_CACERT_BADFILE = 77,
-    CURLE_REMOTE_FILE_NOT_FOUND = 78,
-    CURLE_SSH = 79,
-    CURLE_SSL_SHUTDOWN_FAILED = 80,
-    CURLE_AGAIN = 81,
-    CURLE_SSL_CRL_BADFILE = 82,
-    CURLE_SSL_ISSUER_ERROR = 83,
-    CURLE_FTP_PRET_FAILED = 84,
-    CURLE_RTSP_CSEQ_ERROR = 85,
-    CURLE_RTSP_SESSION_ERROR = 86,
-    CURLE_FTP_BAD_FILE_LIST = 87,
-    CURLE_CHUNK_FAILED = 88,
-    CURLE_NO_CONNECTION_AVAILABLE = 89,
-    CURLE_SSL_PINNEDPUBKEYNOTMATCH = 90,
-    CURLE_SSL_INVALIDCERTSTATUS = 91,
-    CURLE_HTTP2_STREAM = 92,
-    CURLE_RECURSIVE_API_CALL = 93,
-    CURLE_AUTH_ERROR = 94,
-    CURLE_HTTP3 = 95,
-    CURLE_QUIC_CONNECT_ERROR = 96,
-    CURLE_PROXY = 97,
-    CURLE_SSL_CLIENTCERT = 98,
-    CURLE_UNRECOVERABLE_POLL = 99,
-    CURLE_TOO_LARGE = 100,
-    CURLE_ECH_REQUIRED = 101,
-    CURL_LAST = 102
+    CCurleOk = 0,
+    CCurleUnsupportedProtocol = 1,
+    CCurleFailedInit = 2,
+    CCurleURLMalformat = 3,
+    CCurleNotBuiltIn = 4,
+    CCurleCouldntResolveProxy = 5,
+    CCurleCouldntResolveHost = 6,
+    CCurleCouldntConnect = 7,
+    CCurleWeirdServerReply = 8,
+    CCurleRemoteAccessDenied = 9,
+    CCurleFtpAcceptFailed = 10,
+    CCurleFtpWeirdPassReply = 11,
+    CCurleFtpAcceptTimeout = 12,
+    CCurleFtpWeirdPasvReply = 13,
+    CCurleFtpWeird227Format = 14,
+    CCurleFtpCantGetHost = 15,
+    CCurleHTTP2 = 16,
+    CCurleFtpCouldntSetType = 17,
+    CCurlePartialFile = 18,
+    CCurleFtpCouldntRetrFile = 19,
+    CCurleObsolete20 = 20,
+    CCurleQuoteError = 21,
+    CCurleHTTPReturnedError = 22,
+    CCurleWriteError = 23,
+    CCurleObsolete24 = 24,
+    CCurleUploadFailed = 25,
+    CCurleReadError = 26,
+    CCurleOutOfMemory = 27,
+    CCurleOperationTimedout = 28,
+    CCurleObsolete29 = 29,
+    CCurleFtpPortFailed = 30,
+    CCurleFtpCouldntUseRest = 31,
+    CCurleObsolete32 = 32,
+    CCurleRangeError = 33,
+    CCurleObsolete34 = 34,
+    CCurleSslConnectError = 35,
+    CCurleBadDownloadResume = 36,
+    CCurleFileCouldntReadFile = 37,
+    CCurleLdapCannotBind = 38,
+    CCurleLdapSearchFailed = 39,
+    CCurleObsolete40 = 40,
+    CCurleObsolete41 = 41,
+    CCurleAbortedByCallback = 42,
+    CCurleBadFunctionArgument = 43,
+    CCurleObsolete44 = 44,
+    CCurleInterfaceFailed = 45,
+    CCurleObsolete46 = 46,
+    CCurleTooManyRedirects = 47,
+    CCurleUnknownOption = 48,
+    CCurleSetoptOptionSyntax = 49,
+    CCurleObsolete50 = 50,
+    CCurleObsolete51 = 51,
+    CCurleGotNothing = 52,
+    CCurleSslEngineNotfound = 53,
+    CCurleSslEngineSetfailed = 54,
+    CCurleSendError = 55,
+    CCurleRecvError = 56,
+    CCurleObsolete57 = 57,
+    CCurleSslCertproblem = 58,
+    CCurleSslCipher = 59,
+    CCurlePeerFailedVerification = 60,
+    CCurleBadContentEncoding = 61,
+    CCurleObsolete62 = 62,
+    CCurleFilesizeExceeded = 63,
+    CCurleUseSslFailed = 64,
+    CCurleSendFailRewind = 65,
+    CCurleSslEngineInitfailed = 66,
+    CCurleLoginDenied = 67,
+    CCurleTftpNotfound = 68,
+    CCurleTftpPerm = 69,
+    CCurleRemoteDiskFull = 70,
+    CCurleTftpIllegal = 71,
+    CCurleTftpUnknownid = 72,
+    CCurleRemoteFileExists = 73,
+    CCurleTftpNosuchuser = 74,
+    CCurleObsolete75 = 75,
+    CCurleObsolete76 = 76,
+    CCurleSslCacertBadfile = 77,
+    CCurleRemoteFileNotFound = 78,
+    CCurleSsh = 79,
+    CCurleSslShutdownFailed = 80,
+    CCurleAgain = 81,
+    CCurleSslCrlBadfile = 82,
+    CCurleSslIssuerError = 83,
+    CCurleFtpPretFailed = 84,
+    CCurleRtspCseqError = 85,
+    CCurleRtspSessionError = 86,
+    CCurleFtpBadFileList = 87,
+    CCurleChunkFailed = 88,
+    CCurleNoConnectionAvailable = 89,
+    CCurleSslPinnedpubkeynotmatch = 90,
+    CCurleSslInvalidcertstatus = 91,
+    CCurleHTTP2Stream = 92,
+    CCurleRecursiveAPICall = 93,
+    CCurleAuthError = 94,
+    CCurleHTTP3 = 95,
+    CCurleQuicConnectError = 96,
+    CCurleProxy = 97,
+    CCurleSslClientcert = 98,
+    CCurleUnrecoverablePoll = 99,
+    CCurleTooLarge = 100,
+    CCurleEchRequired = 101,
+    CCurlLast = 102
 }
 
 // typedef CURLcode = CURLcode
 
 export enum CURLproxycode : i32 {
-    CURLPX_OK = 0,
-    CURLPX_BAD_ADDRESS_TYPE = 1,
-    CURLPX_BAD_VERSION = 2,
-    CURLPX_CLOSED = 3,
-    CURLPX_GSSAPI = 4,
-    CURLPX_GSSAPI_PERMSG = 5,
-    CURLPX_GSSAPI_PROTECTION = 6,
-    CURLPX_IDENTD = 7,
-    CURLPX_IDENTD_DIFFER = 8,
-    CURLPX_LONG_HOSTNAME = 9,
-    CURLPX_LONG_PASSWD = 10,
-    CURLPX_LONG_USER = 11,
-    CURLPX_NO_AUTH = 12,
-    CURLPX_RECV_ADDRESS = 13,
-    CURLPX_RECV_AUTH = 14,
-    CURLPX_RECV_CONNECT = 15,
-    CURLPX_RECV_REQACK = 16,
-    CURLPX_REPLY_ADDRESS_TYPE_NOT_SUPPORTED = 17,
-    CURLPX_REPLY_COMMAND_NOT_SUPPORTED = 18,
-    CURLPX_REPLY_CONNECTION_REFUSED = 19,
-    CURLPX_REPLY_GENERAL_SERVER_FAILURE = 20,
-    CURLPX_REPLY_HOST_UNREACHABLE = 21,
-    CURLPX_REPLY_NETWORK_UNREACHABLE = 22,
-    CURLPX_REPLY_NOT_ALLOWED = 23,
-    CURLPX_REPLY_TTL_EXPIRED = 24,
-    CURLPX_REPLY_UNASSIGNED = 25,
-    CURLPX_REQUEST_FAILED = 26,
-    CURLPX_RESOLVE_HOST = 27,
-    CURLPX_SEND_AUTH = 28,
-    CURLPX_SEND_CONNECT = 29,
-    CURLPX_SEND_REQUEST = 30,
-    CURLPX_UNKNOWN_FAIL = 31,
-    CURLPX_UNKNOWN_MODE = 32,
-    CURLPX_USER_REJECTED = 33,
-    CURLPX_LAST = 34
+    CCurlpxOk = 0,
+    CCurlpxBadAddressType = 1,
+    CCurlpxBadVersion = 2,
+    CCurlpxClosed = 3,
+    CCurlpxGssapi = 4,
+    CCurlpxGssapiPermsg = 5,
+    CCurlpxGssapiProtection = 6,
+    CCurlpxIdentd = 7,
+    CCurlpxIdentdDiffer = 8,
+    CCurlpxLongHostname = 9,
+    CCurlpxLongPasswd = 10,
+    CCurlpxLongUser = 11,
+    CCurlpxNoAuth = 12,
+    CCurlpxRecvAddress = 13,
+    CCurlpxRecvAuth = 14,
+    CCurlpxRecvConnect = 15,
+    CCurlpxRecvReqack = 16,
+    CCurlpxReplyAddressTypeNotSupported = 17,
+    CCurlpxReplyCommandNotSupported = 18,
+    CCurlpxReplyConnectionRefused = 19,
+    CCurlpxReplyGeneralServerFailure = 20,
+    CCurlpxReplyHostUnreachable = 21,
+    CCurlpxReplyNetworkUnreachable = 22,
+    CCurlpxReplyNotAllowed = 23,
+    CCurlpxReplyTtlExpired = 24,
+    CCurlpxReplyUnassigned = 25,
+    CCurlpxRequestFailed = 26,
+    CCurlpxResolveHost = 27,
+    CCurlpxSendAuth = 28,
+    CCurlpxSendConnect = 29,
+    CCurlpxSendRequest = 30,
+    CCurlpxUnknownFail = 31,
+    CCurlpxUnknownMode = 32,
+    CCurlpxUserRejected = 33,
+    CCurlpxLast = 34
 }
 
 // typedef CURLproxycode = CURLproxycode
@@ -379,99 +379,99 @@ export enum CURLproxycode : i32 {
 
 // typedef curl_ssl_ctx_callback = u64
 
-export enum curl_proxytype : i32 {
-    CURLPROXY_LAST = 9
+export enum CurlProxytype : i32 {
+    CCurlproxyLast = 9
 }
 
-// typedef curl_proxytype = curl_proxytype
+// typedef CurlProxytype = CurlProxytype
 
-export enum curl_khtype : i32 {
-    CURLKHTYPE_UNKNOWN = 0,
-    CURLKHTYPE_RSA1 = 1,
-    CURLKHTYPE_RSA = 2,
-    CURLKHTYPE_DSS = 3,
-    CURLKHTYPE_ECDSA = 4,
-    CURLKHTYPE_ED25519 = 5
+export enum CurlKhtype : i32 {
+    CCurlkhtypeUnknown = 0,
+    CCurlkhtypeRsa1 = 1,
+    CCurlkhtypeRsa = 2,
+    CCurlkhtypeDss = 3,
+    CCurlkhtypeEcdsa = 4,
+    CCurlkhtypeEd25519 = 5
 }
 
-export struct curl_khkey {
+export struct CurlKhkey {
     text key,
     u64 len,
-    curl_khtype keytype
+    CurlKhtype keytype
 }
 
-export enum curl_khstat : i32 {
-    CURLKHSTAT_FINE_ADD_TO_FILE = 0,
-    CURLKHSTAT_FINE = 1,
-    CURLKHSTAT_REJECT = 2,
-    CURLKHSTAT_DEFER = 3,
-    CURLKHSTAT_FINE_REPLACE = 4,
-    CURLKHSTAT_LAST = 5
+export enum CurlKhstat : i32 {
+    CCurlkhstatFineAddToFile = 0,
+    CCurlkhstatFine = 1,
+    CCurlkhstatReject = 2,
+    CCurlkhstatDefer = 3,
+    CCurlkhstatFineReplace = 4,
+    CCurlkhstatLast = 5
 }
 
-export enum curl_khmatch : i32 {
-    CURLKHMATCH_OK = 0,
-    CURLKHMATCH_MISMATCH = 1,
-    CURLKHMATCH_MISSING = 2,
-    CURLKHMATCH_LAST = 3
+export enum CurlKhmatch : i32 {
+    CCurlkhmatchOk = 0,
+    CCurlkhmatchMismatch = 1,
+    CCurlkhmatchMissing = 2,
+    CCurlkhmatchLast = 3
 }
 
 // typedef curl_sshkeycallback = u64
 
 // typedef curl_sshhostkeycallback = u64
 
-export enum curl_usessl : i32 {
-    CURLUSESSL_LAST = 4
+export enum CurlUsessl : i32 {
+    CCurlusesslLast = 4
 }
 
-// typedef curl_usessl = curl_usessl
+// typedef CurlUsessl = CurlUsessl
 
-export enum curl_ftpccc : i32 {
-    CURLFTPSSL_CCC_LAST = 3
+export enum CurlFtpccc : i32 {
+    CCurlftpsslCccLast = 3
 }
 
-// typedef curl_ftpccc = curl_ftpccc
+// typedef CurlFtpccc = CurlFtpccc
 
-export enum curl_ftpauth : i32 {
-    CURLFTPAUTH_LAST = 3
+export enum CurlFtpauth : i32 {
+    CCurlftpauthLast = 3
 }
 
-// typedef curl_ftpauth = curl_ftpauth
+// typedef CurlFtpauth = CurlFtpauth
 
-export enum curl_ftpcreatedir : i32 {
-    CURLFTP_CREATE_DIR_LAST = 3
+export enum CurlFtpcreatedir : i32 {
+    CCurlftpCreateDirLast = 3
 }
 
-// typedef curl_ftpcreatedir = curl_ftpcreatedir
+// typedef CurlFtpcreatedir = CurlFtpcreatedir
 
-export enum curl_ftpmethod : i32 {
-    CURLFTPMETHOD_LAST = 4
+export enum CurlFtpmethod : i32 {
+    CCurlftpmethodLast = 4
 }
 
-// typedef curl_ftpmethod = curl_ftpmethod
+// typedef CurlFtpmethod = CurlFtpmethod
 
-export struct curl_hstsentry {
+export struct CurlHstsentry {
     u8* name,
     u64 namelen,
     u32 _bf16,
     i8[18] expire
 }
 
-export fun curl_hstsentry_includeSubDomains(curl_hstsentry* s) -> u32 {
+export fun curlHstsentryIncludeSubDomains(CurlHstsentry* s) -> u32 {
     unsafe {
         return s._bf16 & 0x1
     }
 }
 
-export struct curl_index {
+export struct CurlIndex {
     u64 index,
     u64 total
 }
 
 export enum CURLSTScode : i32 {
-    CURLSTS_OK = 0,
-    CURLSTS_DONE = 1,
-    CURLSTS_FAIL = 2
+    CCurlstsOk = 0,
+    CCurlstsDone = 1,
+    CCurlstsFail = 2
 }
 
 // typedef CURLSTScode = CURLSTScode
@@ -481,336 +481,336 @@ export enum CURLSTScode : i32 {
 // typedef curl_hstswrite_callback = u64
 
 export enum CURLoption : i32 {
-    CURLOPT_WRITEDATA = 10001,
-    CURLOPT_URL = 10002,
-    CURLOPT_PORT = 3,
-    CURLOPT_PROXY = 10004,
-    CURLOPT_USERPWD = 10005,
-    CURLOPT_PROXYUSERPWD = 10006,
-    CURLOPT_RANGE = 10007,
-    CURLOPT_READDATA = 10009,
-    CURLOPT_ERRORBUFFER = 10010,
-    CURLOPT_WRITEFUNCTION = 20011,
-    CURLOPT_READFUNCTION = 20012,
-    CURLOPT_TIMEOUT = 13,
-    CURLOPT_INFILESIZE = 14,
-    CURLOPT_POSTFIELDS = 10015,
-    CURLOPT_REFERER = 10016,
-    CURLOPT_FTPPORT = 10017,
-    CURLOPT_USERAGENT = 10018,
-    CURLOPT_LOW_SPEED_LIMIT = 19,
-    CURLOPT_LOW_SPEED_TIME = 20,
-    CURLOPT_RESUME_FROM = 21,
-    CURLOPT_COOKIE = 10022,
-    CURLOPT_HTTPHEADER = 10023,
-    CURLOPT_HTTPPOST = 10024,
-    CURLOPT_SSLCERT = 10025,
-    CURLOPT_KEYPASSWD = 10026,
-    CURLOPT_CRLF = 27,
-    CURLOPT_QUOTE = 10028,
-    CURLOPT_HEADERDATA = 10029,
-    CURLOPT_COOKIEFILE = 10031,
-    CURLOPT_SSLVERSION = 32,
-    CURLOPT_TIMECONDITION = 33,
-    CURLOPT_TIMEVALUE = 34,
-    CURLOPT_CUSTOMREQUEST = 10036,
-    CURLOPT_STDERR = 10037,
-    CURLOPT_POSTQUOTE = 10039,
-    CURLOPT_VERBOSE = 41,
-    CURLOPT_HEADER = 42,
-    CURLOPT_NOPROGRESS = 43,
-    CURLOPT_NOBODY = 44,
-    CURLOPT_FAILONERROR = 45,
-    CURLOPT_UPLOAD = 46,
-    CURLOPT_POST = 47,
-    CURLOPT_DIRLISTONLY = 48,
-    CURLOPT_APPEND = 50,
-    CURLOPT_NETRC = 51,
-    CURLOPT_FOLLOWLOCATION = 52,
-    CURLOPT_TRANSFERTEXT = 53,
-    CURLOPT_PUT = 54,
-    CURLOPT_PROGRESSFUNCTION = 20056,
-    CURLOPT_XFERINFODATA = 10057,
-    CURLOPT_AUTOREFERER = 58,
-    CURLOPT_PROXYPORT = 59,
-    CURLOPT_POSTFIELDSIZE = 60,
-    CURLOPT_HTTPPROXYTUNNEL = 61,
-    CURLOPT_INTERFACE = 10062,
-    CURLOPT_KRBLEVEL = 10063,
-    CURLOPT_SSL_VERIFYPEER = 64,
-    CURLOPT_CAINFO = 10065,
-    CURLOPT_MAXREDIRS = 68,
-    CURLOPT_FILETIME = 69,
-    CURLOPT_TELNETOPTIONS = 10070,
-    CURLOPT_MAXCONNECTS = 71,
-    CURLOPT_FRESH_CONNECT = 74,
-    CURLOPT_FORBID_REUSE = 75,
-    CURLOPT_RANDOM_FILE = 10076,
-    CURLOPT_EGDSOCKET = 10077,
-    CURLOPT_CONNECTTIMEOUT = 78,
-    CURLOPT_HEADERFUNCTION = 20079,
-    CURLOPT_HTTPGET = 80,
-    CURLOPT_SSL_VERIFYHOST = 81,
-    CURLOPT_COOKIEJAR = 10082,
-    CURLOPT_SSL_CIPHER_LIST = 10083,
-    CURLOPT_HTTP_VERSION = 84,
-    CURLOPT_FTP_USE_EPSV = 85,
-    CURLOPT_SSLCERTTYPE = 10086,
-    CURLOPT_SSLKEY = 10087,
-    CURLOPT_SSLKEYTYPE = 10088,
-    CURLOPT_SSLENGINE = 10089,
-    CURLOPT_SSLENGINE_DEFAULT = 90,
-    CURLOPT_DNS_USE_GLOBAL_CACHE = 91,
-    CURLOPT_DNS_CACHE_TIMEOUT = 92,
-    CURLOPT_PREQUOTE = 10093,
-    CURLOPT_DEBUGFUNCTION = 20094,
-    CURLOPT_DEBUGDATA = 10095,
-    CURLOPT_COOKIESESSION = 96,
-    CURLOPT_CAPATH = 10097,
-    CURLOPT_BUFFERSIZE = 98,
-    CURLOPT_NOSIGNAL = 99,
-    CURLOPT_SHARE = 10100,
-    CURLOPT_PROXYTYPE = 101,
-    CURLOPT_ACCEPT_ENCODING = 10102,
-    CURLOPT_PRIVATE = 10103,
-    CURLOPT_HTTP200ALIASES = 10104,
-    CURLOPT_UNRESTRICTED_AUTH = 105,
-    CURLOPT_FTP_USE_EPRT = 106,
-    CURLOPT_HTTPAUTH = 107,
-    CURLOPT_SSL_CTX_FUNCTION = 20108,
-    CURLOPT_SSL_CTX_DATA = 10109,
-    CURLOPT_FTP_CREATE_MISSING_DIRS = 110,
-    CURLOPT_PROXYAUTH = 111,
-    CURLOPT_SERVER_RESPONSE_TIMEOUT = 112,
-    CURLOPT_IPRESOLVE = 113,
-    CURLOPT_MAXFILESIZE = 114,
-    CURLOPT_INFILESIZE_LARGE = 30115,
-    CURLOPT_RESUME_FROM_LARGE = 30116,
-    CURLOPT_MAXFILESIZE_LARGE = 30117,
-    CURLOPT_NETRC_FILE = 10118,
-    CURLOPT_USE_SSL = 119,
-    CURLOPT_POSTFIELDSIZE_LARGE = 30120,
-    CURLOPT_TCP_NODELAY = 121,
-    CURLOPT_FTPSSLAUTH = 129,
-    CURLOPT_IOCTLFUNCTION = 20130,
-    CURLOPT_IOCTLDATA = 10131,
-    CURLOPT_FTP_ACCOUNT = 10134,
-    CURLOPT_COOKIELIST = 10135,
-    CURLOPT_IGNORE_CONTENT_LENGTH = 136,
-    CURLOPT_FTP_SKIP_PASV_IP = 137,
-    CURLOPT_FTP_FILEMETHOD = 138,
-    CURLOPT_LOCALPORT = 139,
-    CURLOPT_LOCALPORTRANGE = 140,
-    CURLOPT_CONNECT_ONLY = 141,
-    CURLOPT_CONV_FROM_NETWORK_FUNCTION = 20142,
-    CURLOPT_CONV_TO_NETWORK_FUNCTION = 20143,
-    CURLOPT_CONV_FROM_UTF8_FUNCTION = 20144,
-    CURLOPT_MAX_SEND_SPEED_LARGE = 30145,
-    CURLOPT_MAX_RECV_SPEED_LARGE = 30146,
-    CURLOPT_FTP_ALTERNATIVE_TO_USER = 10147,
-    CURLOPT_SOCKOPTFUNCTION = 20148,
-    CURLOPT_SOCKOPTDATA = 10149,
-    CURLOPT_SSL_SESSIONID_CACHE = 150,
-    CURLOPT_SSH_AUTH_TYPES = 151,
-    CURLOPT_SSH_PUBLIC_KEYFILE = 10152,
-    CURLOPT_SSH_PRIVATE_KEYFILE = 10153,
-    CURLOPT_FTP_SSL_CCC = 154,
-    CURLOPT_TIMEOUT_MS = 155,
-    CURLOPT_CONNECTTIMEOUT_MS = 156,
-    CURLOPT_HTTP_TRANSFER_DECODING = 157,
-    CURLOPT_HTTP_CONTENT_DECODING = 158,
-    CURLOPT_NEW_FILE_PERMS = 159,
-    CURLOPT_NEW_DIRECTORY_PERMS = 160,
-    CURLOPT_POSTREDIR = 161,
-    CURLOPT_SSH_HOST_PUBLIC_KEY_MD5 = 10162,
-    CURLOPT_OPENSOCKETFUNCTION = 20163,
-    CURLOPT_OPENSOCKETDATA = 10164,
-    CURLOPT_COPYPOSTFIELDS = 10165,
-    CURLOPT_PROXY_TRANSFER_MODE = 166,
-    CURLOPT_SEEKFUNCTION = 20167,
-    CURLOPT_SEEKDATA = 10168,
-    CURLOPT_CRLFILE = 10169,
-    CURLOPT_ISSUERCERT = 10170,
-    CURLOPT_ADDRESS_SCOPE = 171,
-    CURLOPT_CERTINFO = 172,
-    CURLOPT_USERNAME = 10173,
-    CURLOPT_PASSWORD = 10174,
-    CURLOPT_PROXYUSERNAME = 10175,
-    CURLOPT_PROXYPASSWORD = 10176,
-    CURLOPT_NOPROXY = 10177,
-    CURLOPT_TFTP_BLKSIZE = 178,
-    CURLOPT_SOCKS5_GSSAPI_SERVICE = 10179,
-    CURLOPT_SOCKS5_GSSAPI_NEC = 180,
-    CURLOPT_PROTOCOLS = 181,
-    CURLOPT_REDIR_PROTOCOLS = 182,
-    CURLOPT_SSH_KNOWNHOSTS = 10183,
-    CURLOPT_SSH_KEYFUNCTION = 20184,
-    CURLOPT_SSH_KEYDATA = 10185,
-    CURLOPT_MAIL_FROM = 10186,
-    CURLOPT_MAIL_RCPT = 10187,
-    CURLOPT_FTP_USE_PRET = 188,
-    CURLOPT_RTSP_REQUEST = 189,
-    CURLOPT_RTSP_SESSION_ID = 10190,
-    CURLOPT_RTSP_STREAM_URI = 10191,
-    CURLOPT_RTSP_TRANSPORT = 10192,
-    CURLOPT_RTSP_CLIENT_CSEQ = 193,
-    CURLOPT_RTSP_SERVER_CSEQ = 194,
-    CURLOPT_INTERLEAVEDATA = 10195,
-    CURLOPT_INTERLEAVEFUNCTION = 20196,
-    CURLOPT_WILDCARDMATCH = 197,
-    CURLOPT_CHUNK_BGN_FUNCTION = 20198,
-    CURLOPT_CHUNK_END_FUNCTION = 20199,
-    CURLOPT_FNMATCH_FUNCTION = 20200,
-    CURLOPT_CHUNK_DATA = 10201,
-    CURLOPT_FNMATCH_DATA = 10202,
-    CURLOPT_RESOLVE = 10203,
-    CURLOPT_TLSAUTH_USERNAME = 10204,
-    CURLOPT_TLSAUTH_PASSWORD = 10205,
-    CURLOPT_TLSAUTH_TYPE = 10206,
-    CURLOPT_TRANSFER_ENCODING = 207,
-    CURLOPT_CLOSESOCKETFUNCTION = 20208,
-    CURLOPT_CLOSESOCKETDATA = 10209,
-    CURLOPT_GSSAPI_DELEGATION = 210,
-    CURLOPT_DNS_SERVERS = 10211,
-    CURLOPT_ACCEPTTIMEOUT_MS = 212,
-    CURLOPT_TCP_KEEPALIVE = 213,
-    CURLOPT_TCP_KEEPIDLE = 214,
-    CURLOPT_TCP_KEEPINTVL = 215,
-    CURLOPT_SSL_OPTIONS = 216,
-    CURLOPT_MAIL_AUTH = 10217,
-    CURLOPT_SASL_IR = 218,
-    CURLOPT_XFERINFOFUNCTION = 20219,
-    CURLOPT_XOAUTH2_BEARER = 10220,
-    CURLOPT_DNS_INTERFACE = 10221,
-    CURLOPT_DNS_LOCAL_IP4 = 10222,
-    CURLOPT_DNS_LOCAL_IP6 = 10223,
-    CURLOPT_LOGIN_OPTIONS = 10224,
-    CURLOPT_SSL_ENABLE_NPN = 225,
-    CURLOPT_SSL_ENABLE_ALPN = 226,
-    CURLOPT_EXPECT_100_TIMEOUT_MS = 227,
-    CURLOPT_PROXYHEADER = 10228,
-    CURLOPT_HEADEROPT = 229,
-    CURLOPT_PINNEDPUBLICKEY = 10230,
-    CURLOPT_UNIX_SOCKET_PATH = 10231,
-    CURLOPT_SSL_VERIFYSTATUS = 232,
-    CURLOPT_SSL_FALSESTART = 233,
-    CURLOPT_PATH_AS_IS = 234,
-    CURLOPT_PROXY_SERVICE_NAME = 10235,
-    CURLOPT_SERVICE_NAME = 10236,
-    CURLOPT_PIPEWAIT = 237,
-    CURLOPT_DEFAULT_PROTOCOL = 10238,
-    CURLOPT_STREAM_WEIGHT = 239,
-    CURLOPT_STREAM_DEPENDS = 10240,
-    CURLOPT_STREAM_DEPENDS_E = 10241,
-    CURLOPT_TFTP_NO_OPTIONS = 242,
-    CURLOPT_CONNECT_TO = 10243,
-    CURLOPT_TCP_FASTOPEN = 244,
-    CURLOPT_KEEP_SENDING_ON_ERROR = 245,
-    CURLOPT_PROXY_CAINFO = 10246,
-    CURLOPT_PROXY_CAPATH = 10247,
-    CURLOPT_PROXY_SSL_VERIFYPEER = 248,
-    CURLOPT_PROXY_SSL_VERIFYHOST = 249,
-    CURLOPT_PROXY_SSLVERSION = 250,
-    CURLOPT_PROXY_TLSAUTH_USERNAME = 10251,
-    CURLOPT_PROXY_TLSAUTH_PASSWORD = 10252,
-    CURLOPT_PROXY_TLSAUTH_TYPE = 10253,
-    CURLOPT_PROXY_SSLCERT = 10254,
-    CURLOPT_PROXY_SSLCERTTYPE = 10255,
-    CURLOPT_PROXY_SSLKEY = 10256,
-    CURLOPT_PROXY_SSLKEYTYPE = 10257,
-    CURLOPT_PROXY_KEYPASSWD = 10258,
-    CURLOPT_PROXY_SSL_CIPHER_LIST = 10259,
-    CURLOPT_PROXY_CRLFILE = 10260,
-    CURLOPT_PROXY_SSL_OPTIONS = 261,
-    CURLOPT_PRE_PROXY = 10262,
-    CURLOPT_PROXY_PINNEDPUBLICKEY = 10263,
-    CURLOPT_ABSTRACT_UNIX_SOCKET = 10264,
-    CURLOPT_SUPPRESS_CONNECT_HEADERS = 265,
-    CURLOPT_REQUEST_TARGET = 10266,
-    CURLOPT_SOCKS5_AUTH = 267,
-    CURLOPT_SSH_COMPRESSION = 268,
-    CURLOPT_MIMEPOST = 10269,
-    CURLOPT_TIMEVALUE_LARGE = 30270,
-    CURLOPT_HAPPY_EYEBALLS_TIMEOUT_MS = 271,
-    CURLOPT_RESOLVER_START_FUNCTION = 20272,
-    CURLOPT_RESOLVER_START_DATA = 10273,
-    CURLOPT_HAPROXYPROTOCOL = 274,
-    CURLOPT_DNS_SHUFFLE_ADDRESSES = 275,
-    CURLOPT_TLS13_CIPHERS = 10276,
-    CURLOPT_PROXY_TLS13_CIPHERS = 10277,
-    CURLOPT_DISALLOW_USERNAME_IN_URL = 278,
-    CURLOPT_DOH_URL = 10279,
-    CURLOPT_UPLOAD_BUFFERSIZE = 280,
-    CURLOPT_UPKEEP_INTERVAL_MS = 281,
-    CURLOPT_CURLU = 10282,
-    CURLOPT_TRAILERFUNCTION = 20283,
-    CURLOPT_TRAILERDATA = 10284,
-    CURLOPT_HTTP09_ALLOWED = 285,
-    CURLOPT_ALTSVC_CTRL = 286,
-    CURLOPT_ALTSVC = 10287,
-    CURLOPT_MAXAGE_CONN = 288,
-    CURLOPT_SASL_AUTHZID = 10289,
-    CURLOPT_MAIL_RCPT_ALLOWFAILS = 290,
-    CURLOPT_SSLCERT_BLOB = 40291,
-    CURLOPT_SSLKEY_BLOB = 40292,
-    CURLOPT_PROXY_SSLCERT_BLOB = 40293,
-    CURLOPT_PROXY_SSLKEY_BLOB = 40294,
-    CURLOPT_ISSUERCERT_BLOB = 40295,
-    CURLOPT_PROXY_ISSUERCERT = 10296,
-    CURLOPT_PROXY_ISSUERCERT_BLOB = 40297,
-    CURLOPT_SSL_EC_CURVES = 10298,
-    CURLOPT_HSTS_CTRL = 299,
-    CURLOPT_HSTS = 10300,
-    CURLOPT_HSTSREADFUNCTION = 20301,
-    CURLOPT_HSTSREADDATA = 10302,
-    CURLOPT_HSTSWRITEFUNCTION = 20303,
-    CURLOPT_HSTSWRITEDATA = 10304,
-    CURLOPT_AWS_SIGV4 = 10305,
-    CURLOPT_DOH_SSL_VERIFYPEER = 306,
-    CURLOPT_DOH_SSL_VERIFYHOST = 307,
-    CURLOPT_DOH_SSL_VERIFYSTATUS = 308,
-    CURLOPT_CAINFO_BLOB = 40309,
-    CURLOPT_PROXY_CAINFO_BLOB = 40310,
-    CURLOPT_SSH_HOST_PUBLIC_KEY_SHA256 = 10311,
-    CURLOPT_PREREQFUNCTION = 20312,
-    CURLOPT_PREREQDATA = 10313,
-    CURLOPT_MAXLIFETIME_CONN = 314,
-    CURLOPT_MIME_OPTIONS = 315,
-    CURLOPT_SSH_HOSTKEYFUNCTION = 20316,
-    CURLOPT_SSH_HOSTKEYDATA = 10317,
-    CURLOPT_PROTOCOLS_STR = 10318,
-    CURLOPT_REDIR_PROTOCOLS_STR = 10319,
-    CURLOPT_WS_OPTIONS = 320,
-    CURLOPT_CA_CACHE_TIMEOUT = 321,
-    CURLOPT_QUICK_EXIT = 322,
-    CURLOPT_HAPROXY_CLIENT_IP = 10323,
-    CURLOPT_SERVER_RESPONSE_TIMEOUT_MS = 324,
-    CURLOPT_ECH = 10325,
-    CURLOPT_TCP_KEEPCNT = 326,
-    CURLOPT_UPLOAD_FLAGS = 327,
-    CURLOPT_SSL_SIGNATURE_ALGORITHMS = 10328,
-    CURLOPT_HTTPSIG_ALGORITHM = 329,
-    CURLOPT_HTTPSIG_KEY = 10330,
-    CURLOPT_HTTPSIG_KEYID = 10331,
-    CURLOPT_HTTPSIG_HEADERS = 10332,
-    CURLOPT_LASTENTRY = 10333
+    CCurloptWritedata = 10001,
+    CCurloptURL = 10002,
+    CCurloptPort = 3,
+    CCurloptProxy = 10004,
+    CCurloptUserpwd = 10005,
+    CCurloptProxyuserpwd = 10006,
+    CCurloptRange = 10007,
+    CCurloptReaddata = 10009,
+    CCurloptErrorbuffer = 10010,
+    CCurloptWritefunction = 20011,
+    CCurloptReadfunction = 20012,
+    CCurloptTimeout = 13,
+    CCurloptInfilesize = 14,
+    CCurloptPostfields = 10015,
+    CCurloptReferer = 10016,
+    CCurloptFtpport = 10017,
+    CCurloptUseragent = 10018,
+    CCurloptLowSpeedLimit = 19,
+    CCurloptLowSpeedTime = 20,
+    CCurloptResumeFrom = 21,
+    CCurloptCookie = 10022,
+    CCurloptHttpheader = 10023,
+    CCurloptHttppost = 10024,
+    CCurloptSslcert = 10025,
+    CCurloptKeypasswd = 10026,
+    CCurloptCrlf = 27,
+    CCurloptQuote = 10028,
+    CCurloptHeaderdata = 10029,
+    CCurloptCookiefile = 10031,
+    CCurloptSslversion = 32,
+    CCurloptTimecondition = 33,
+    CCurloptTimevalue = 34,
+    CCurloptCustomrequest = 10036,
+    CCurloptStderr = 10037,
+    CCurloptPostquote = 10039,
+    CCurloptVerbose = 41,
+    CCurloptHeader = 42,
+    CCurloptNoprogress = 43,
+    CCurloptNobody = 44,
+    CCurloptFailonerror = 45,
+    CCurloptUpload = 46,
+    CCurloptPost = 47,
+    CCurloptDirlistonly = 48,
+    CCurloptAppend = 50,
+    CCurloptNetrc = 51,
+    CCurloptFollowlocation = 52,
+    CCurloptTransfertext = 53,
+    CCurloptPut = 54,
+    CCurloptProgressfunction = 20056,
+    CCurloptXferinfodata = 10057,
+    CCurloptAutoreferer = 58,
+    CCurloptProxyport = 59,
+    CCurloptPostfieldsize = 60,
+    CCurloptHttpproxytunnel = 61,
+    CCurloptInterface = 10062,
+    CCurloptKrblevel = 10063,
+    CCurloptSslVerifypeer = 64,
+    CCurloptCainfo = 10065,
+    CCurloptMaxredirs = 68,
+    CCurloptFiletime = 69,
+    CCurloptTelnetoptions = 10070,
+    CCurloptMaxconnects = 71,
+    CCurloptFreshConnect = 74,
+    CCurloptForbidReuse = 75,
+    CCurloptRandomFile = 10076,
+    CCurloptEgdsocket = 10077,
+    CCurloptConnecttimeout = 78,
+    CCurloptHeaderfunction = 20079,
+    CCurloptHttpget = 80,
+    CCurloptSslVerifyhost = 81,
+    CCurloptCookiejar = 10082,
+    CCurloptSslCipherList = 10083,
+    CCurloptHTTPVersion = 84,
+    CCurloptFtpUseEpsv = 85,
+    CCurloptSslcerttype = 10086,
+    CCurloptSslkey = 10087,
+    CCurloptSslkeytype = 10088,
+    CCurloptSslengine = 10089,
+    CCurloptSslengineDefault = 90,
+    CCurloptDNSUseGlobalCache = 91,
+    CCurloptDNSCacheTimeout = 92,
+    CCurloptPrequote = 10093,
+    CCurloptDebugfunction = 20094,
+    CCurloptDebugdata = 10095,
+    CCurloptCookiesession = 96,
+    CCurloptCapath = 10097,
+    CCurloptBuffersize = 98,
+    CCurloptNosignal = 99,
+    CCurloptShare = 10100,
+    CCurloptProxytype = 101,
+    CCurloptAcceptEncoding = 10102,
+    CCurloptPrivate = 10103,
+    CCurloptHttp200aliases = 10104,
+    CCurloptUnrestrictedAuth = 105,
+    CCurloptFtpUseEprt = 106,
+    CCurloptHttpauth = 107,
+    CCurloptSslCtxFunction = 20108,
+    CCurloptSslCtxData = 10109,
+    CCurloptFtpCreateMissingDirs = 110,
+    CCurloptProxyauth = 111,
+    CCurloptServerResponseTimeout = 112,
+    CCurloptIpresolve = 113,
+    CCurloptMaxfilesize = 114,
+    CCurloptInfilesizeLarge = 30115,
+    CCurloptResumeFromLarge = 30116,
+    CCurloptMaxfilesizeLarge = 30117,
+    CCurloptNetrcFile = 10118,
+    CCurloptUseSsl = 119,
+    CCurloptPostfieldsizeLarge = 30120,
+    CCurloptTCPNodelay = 121,
+    CCurloptFtpsslauth = 129,
+    CCurloptIoctlfunction = 20130,
+    CCurloptIoctldata = 10131,
+    CCurloptFtpAccount = 10134,
+    CCurloptCookielist = 10135,
+    CCurloptIgnoreContentLength = 136,
+    CCurloptFtpSkipPasvIP = 137,
+    CCurloptFtpFilemethod = 138,
+    CCurloptLocalport = 139,
+    CCurloptLocalportrange = 140,
+    CCurloptConnectOnly = 141,
+    CCurloptConvFromNetworkFunction = 20142,
+    CCurloptConvToNetworkFunction = 20143,
+    CCurloptConvFromUTF8Function = 20144,
+    CCurloptMaxSendSpeedLarge = 30145,
+    CCurloptMaxRecvSpeedLarge = 30146,
+    CCurloptFtpAlternativeToUser = 10147,
+    CCurloptSockoptfunction = 20148,
+    CCurloptSockoptdata = 10149,
+    CCurloptSslSessionidCache = 150,
+    CCurloptSshAuthTypes = 151,
+    CCurloptSshPublicKeyfile = 10152,
+    CCurloptSshPrivateKeyfile = 10153,
+    CCurloptFtpSslCcc = 154,
+    CCurloptTimeoutMS = 155,
+    CCurloptConnecttimeoutMS = 156,
+    CCurloptHTTPTransferDecoding = 157,
+    CCurloptHTTPContentDecoding = 158,
+    CCurloptNewFilePerms = 159,
+    CCurloptNewDirectoryPerms = 160,
+    CCurloptPostredir = 161,
+    CCurloptSshHostPublicKeyMD5 = 10162,
+    CCurloptOpensocketfunction = 20163,
+    CCurloptOpensocketdata = 10164,
+    CCurloptCopypostfields = 10165,
+    CCurloptProxyTransferMode = 166,
+    CCurloptSeekfunction = 20167,
+    CCurloptSeekdata = 10168,
+    CCurloptCrlfile = 10169,
+    CCurloptIssuercert = 10170,
+    CCurloptAddressScope = 171,
+    CCurloptCertinfo = 172,
+    CCurloptUsername = 10173,
+    CCurloptPassword = 10174,
+    CCurloptProxyusername = 10175,
+    CCurloptProxypassword = 10176,
+    CCurloptNoproxy = 10177,
+    CCurloptTftpBlksize = 178,
+    CCurloptSocks5GssapiService = 10179,
+    CCurloptSocks5GssapiNec = 180,
+    CCurloptProtocols = 181,
+    CCurloptRedirProtocols = 182,
+    CCurloptSshKnownhosts = 10183,
+    CCurloptSshKeyfunction = 20184,
+    CCurloptSshKeydata = 10185,
+    CCurloptMailFrom = 10186,
+    CCurloptMailRcpt = 10187,
+    CCurloptFtpUsePret = 188,
+    CCurloptRtspRequest = 189,
+    CCurloptRtspSessionID = 10190,
+    CCurloptRtspStreamUri = 10191,
+    CCurloptRtspTransport = 10192,
+    CCurloptRtspClientCseq = 193,
+    CCurloptRtspServerCseq = 194,
+    CCurloptInterleavedata = 10195,
+    CCurloptInterleavefunction = 20196,
+    CCurloptWildcardmatch = 197,
+    CCurloptChunkBgnFunction = 20198,
+    CCurloptChunkEndFunction = 20199,
+    CCurloptFnmatchFunction = 20200,
+    CCurloptChunkData = 10201,
+    CCurloptFnmatchData = 10202,
+    CCurloptResolve = 10203,
+    CCurloptTlsauthUsername = 10204,
+    CCurloptTlsauthPassword = 10205,
+    CCurloptTlsauthType = 10206,
+    CCurloptTransferEncoding = 207,
+    CCurloptClosesocketfunction = 20208,
+    CCurloptClosesocketdata = 10209,
+    CCurloptGssapiDelegation = 210,
+    CCurloptDNSServers = 10211,
+    CCurloptAccepttimeoutMS = 212,
+    CCurloptTCPKeepalive = 213,
+    CCurloptTCPKeepidle = 214,
+    CCurloptTCPKeepintvl = 215,
+    CCurloptSslOptions = 216,
+    CCurloptMailAuth = 10217,
+    CCurloptSaslIR = 218,
+    CCurloptXferinfofunction = 20219,
+    CCurloptXoauth2Bearer = 10220,
+    CCurloptDNSInterface = 10221,
+    CCurloptDNSLocalIp4 = 10222,
+    CCurloptDNSLocalIp6 = 10223,
+    CCurloptLoginOptions = 10224,
+    CCurloptSslEnableNpn = 225,
+    CCurloptSslEnableAlpn = 226,
+    CCurloptExpect100TimeoutMS = 227,
+    CCurloptProxyheader = 10228,
+    CCurloptHeaderopt = 229,
+    CCurloptPinnedpublickey = 10230,
+    CCurloptUnixSocketPath = 10231,
+    CCurloptSslVerifystatus = 232,
+    CCurloptSslFalsestart = 233,
+    CCurloptPathAsIs = 234,
+    CCurloptProxyServiceName = 10235,
+    CCurloptServiceName = 10236,
+    CCurloptPipewait = 237,
+    CCurloptDefaultProtocol = 10238,
+    CCurloptStreamWeight = 239,
+    CCurloptStreamDepends = 10240,
+    CCurloptStreamDependsE = 10241,
+    CCurloptTftpNoOptions = 242,
+    CCurloptConnectTo = 10243,
+    CCurloptTCPFastopen = 244,
+    CCurloptKeepSendingOnError = 245,
+    CCurloptProxyCainfo = 10246,
+    CCurloptProxyCapath = 10247,
+    CCurloptProxySslVerifypeer = 248,
+    CCurloptProxySslVerifyhost = 249,
+    CCurloptProxySslversion = 250,
+    CCurloptProxyTlsauthUsername = 10251,
+    CCurloptProxyTlsauthPassword = 10252,
+    CCurloptProxyTlsauthType = 10253,
+    CCurloptProxySslcert = 10254,
+    CCurloptProxySslcerttype = 10255,
+    CCurloptProxySslkey = 10256,
+    CCurloptProxySslkeytype = 10257,
+    CCurloptProxyKeypasswd = 10258,
+    CCurloptProxySslCipherList = 10259,
+    CCurloptProxyCrlfile = 10260,
+    CCurloptProxySslOptions = 261,
+    CCurloptPreProxy = 10262,
+    CCurloptProxyPinnedpublickey = 10263,
+    CCurloptAbstractUnixSocket = 10264,
+    CCurloptSuppressConnectHeaders = 265,
+    CCurloptRequestTarget = 10266,
+    CCurloptSocks5Auth = 267,
+    CCurloptSshCompression = 268,
+    CCurloptMimepost = 10269,
+    CCurloptTimevalueLarge = 30270,
+    CCurloptHappyEyeballsTimeoutMS = 271,
+    CCurloptResolverStartFunction = 20272,
+    CCurloptResolverStartData = 10273,
+    CCurloptHaproxyprotocol = 274,
+    CCurloptDNSShuffleAddresses = 275,
+    CCurloptTls13Ciphers = 10276,
+    CCurloptProxyTls13Ciphers = 10277,
+    CCurloptDisallowUsernameInURL = 278,
+    CCurloptDohURL = 10279,
+    CCurloptUploadBuffersize = 280,
+    CCurloptUpkeepIntervalMS = 281,
+    CCurloptCurlu = 10282,
+    CCurloptTrailerfunction = 20283,
+    CCurloptTrailerdata = 10284,
+    CCurloptHttp09Allowed = 285,
+    CCurloptAltsvcCtrl = 286,
+    CCurloptAltsvc = 10287,
+    CCurloptMaxageConn = 288,
+    CCurloptSaslAuthzid = 10289,
+    CCurloptMailRcptAllowfails = 290,
+    CCurloptSslcertBlob = 40291,
+    CCurloptSslkeyBlob = 40292,
+    CCurloptProxySslcertBlob = 40293,
+    CCurloptProxySslkeyBlob = 40294,
+    CCurloptIssuercertBlob = 40295,
+    CCurloptProxyIssuercert = 10296,
+    CCurloptProxyIssuercertBlob = 40297,
+    CCurloptSslEcCurves = 10298,
+    CCurloptHstsCtrl = 299,
+    CCurloptHsts = 10300,
+    CCurloptHstsreadfunction = 20301,
+    CCurloptHstsreaddata = 10302,
+    CCurloptHstswritefunction = 20303,
+    CCurloptHstswritedata = 10304,
+    CCurloptAwsSigv4 = 10305,
+    CCurloptDohSslVerifypeer = 306,
+    CCurloptDohSslVerifyhost = 307,
+    CCurloptDohSslVerifystatus = 308,
+    CCurloptCainfoBlob = 40309,
+    CCurloptProxyCainfoBlob = 40310,
+    CCurloptSshHostPublicKeySHA256 = 10311,
+    CCurloptPrereqfunction = 20312,
+    CCurloptPrereqdata = 10313,
+    CCurloptMaxlifetimeConn = 314,
+    CCurloptMimeOptions = 315,
+    CCurloptSshHostkeyfunction = 20316,
+    CCurloptSshHostkeydata = 10317,
+    CCurloptProtocolsStr = 10318,
+    CCurloptRedirProtocolsStr = 10319,
+    CCurloptWsOptions = 320,
+    CCurloptCaCacheTimeout = 321,
+    CCurloptQuickExit = 322,
+    CCurloptHaproxyClientIP = 10323,
+    CCurloptServerResponseTimeoutMS = 324,
+    CCurloptEch = 10325,
+    CCurloptTCPKeepcnt = 326,
+    CCurloptUploadFlags = 327,
+    CCurloptSslSignatureAlgorithms = 10328,
+    CCurloptHttpsigAlgorithm = 329,
+    CCurloptHttpsigKey = 10330,
+    CCurloptHttpsigKeyid = 10331,
+    CCurloptHttpsigHeaders = 10332,
+    CCurloptLastentry = 10333
 }
 
 // typedef CURLoption = CURLoption
 
-export enum CURL_NETRC_OPTION : i32 {
-    CURL_NETRC_LAST = 3
+export enum CurlNetrcOption : i32 {
+    CCurlNetrcLast = 3
 }
 
-export enum CURL_TLSAUTH : i32 {
-    CURL_TLSAUTH_LAST = 2
+export enum CurlTlsauth : i32 {
+    CCurlTlsauthLast = 2
 }
 
-export enum curl_TimeCond : i32 {
-    CURL_TIMECOND_LAST = 4
+export enum CurlTimeCond : i32 {
+    CCurlTimecondLast = 4
 }
 
-// typedef curl_TimeCond = curl_TimeCond
+// typedef CurlTimeCond = CurlTimeCond
 
 export extern fun [dll("libcurl.dll")] curl_strequal(text s1, text s2) -> i32
 
@@ -842,50 +842,50 @@ export extern fun [dll("libcurl.dll")] curl_mime_data_cb(u64 part, i64 datasize,
 
 export extern fun [dll("libcurl.dll")] curl_mime_subparts(u64 part, u64 subparts) -> CURLcode
 
-export extern fun [dll("libcurl.dll")] curl_mime_headers(u64 part, curl_slist* headers, i32 take_ownership) -> CURLcode
+export extern fun [dll("libcurl.dll")] curl_mime_headers(u64 part, CurlSlist* headers, i32 take_ownership) -> CURLcode
 
 export enum CURLformoption : i32 {
-    CURLFORM_NOTHING = 0,
-    CURLFORM_COPYNAME = 1,
-    CURLFORM_PTRNAME = 2,
-    CURLFORM_NAMELENGTH = 3,
-    CURLFORM_COPYCONTENTS = 4,
-    CURLFORM_PTRCONTENTS = 5,
-    CURLFORM_CONTENTSLENGTH = 6,
-    CURLFORM_FILECONTENT = 7,
-    CURLFORM_ARRAY = 8,
-    CURLFORM_OBSOLETE = 9,
-    CURLFORM_FILE = 10,
-    CURLFORM_BUFFER = 11,
-    CURLFORM_BUFFERPTR = 12,
-    CURLFORM_BUFFERLENGTH = 13,
-    CURLFORM_CONTENTTYPE = 14,
-    CURLFORM_CONTENTHEADER = 15,
-    CURLFORM_FILENAME = 16,
-    CURLFORM_END = 17,
-    CURLFORM_OBSOLETE2 = 18,
-    CURLFORM_STREAM = 19,
-    CURLFORM_CONTENTLEN = 20,
-    CURLFORM_LASTENTRY = 21
+    CCurlformNothing = 0,
+    CCurlformCopyname = 1,
+    CCurlformPtrname = 2,
+    CCurlformNamelength = 3,
+    CCurlformCopycontents = 4,
+    CCurlformPtrcontents = 5,
+    CCurlformContentslength = 6,
+    CCurlformFilecontent = 7,
+    CCurlformArray = 8,
+    CCurlformObsolete = 9,
+    CCurlformFile = 10,
+    CCurlformBuffer = 11,
+    CCurlformBufferptr = 12,
+    CCurlformBufferlength = 13,
+    CCurlformContenttype = 14,
+    CCurlformContentheader = 15,
+    CCurlformFilename = 16,
+    CCurlformEnd = 17,
+    CCurlformObsolete2 = 18,
+    CCurlformStream = 19,
+    CCurlformContentlen = 20,
+    CCurlformLastentry = 21
 }
 
 // typedef CURLformoption = CURLformoption
 
-export struct curl_forms {
+export struct CurlForms {
     CURLformoption option,
     text value
 }
 
 export enum CURLFORMcode : i32 {
-    CURL_FORMADD_OK = 0,
-    CURL_FORMADD_MEMORY = 1,
-    CURL_FORMADD_OPTION_TWICE = 2,
-    CURL_FORMADD_NULL = 3,
-    CURL_FORMADD_UNKNOWN_OPTION = 4,
-    CURL_FORMADD_INCOMPLETE = 5,
-    CURL_FORMADD_ILLEGAL_ARRAY = 6,
-    CURL_FORMADD_DISABLED = 7,
-    CURL_FORMADD_LAST = 8
+    CCurlFormaddOk = 0,
+    CCurlFormaddMemory = 1,
+    CCurlFormaddOptionTwice = 2,
+    CCurlFormaddNull = 3,
+    CCurlFormaddUnknownOption = 4,
+    CCurlFormaddIncomplete = 5,
+    CCurlFormaddIllegalArray = 6,
+    CCurlFormaddDisabled = 7,
+    CCurlFormaddLast = 8
 }
 
 // typedef CURLFORMcode = CURLFORMcode
@@ -894,9 +894,9 @@ export enum CURLFORMcode : i32 {
 
 // typedef curl_formget_callback = u64
 
-export extern fun [dll("libcurl.dll")] curl_formget(curl_httppost* form, void* arg, u64 append) -> i32
+export extern fun [dll("libcurl.dll")] curl_formget(CurlHttppost* form, void* arg, u64 append) -> i32
 
-export extern fun [dll("libcurl.dll")] curl_formfree(curl_httppost* form) -> void
+export extern fun [dll("libcurl.dll")] curl_formfree(CurlHttppost* form) -> void
 
 export extern fun [dll("libcurl.dll")] curl_getenv(text variable) -> u8*
 
@@ -920,189 +920,189 @@ export extern fun [dll("libcurl.dll")] curl_global_cleanup() -> void
 
 export extern fun [dll("libcurl.dll")] curl_global_trace(text config) -> CURLcode
 
-export struct curl_slist {
+export struct CurlSlist {
     u8* data,
-    curl_slist* next
+    CurlSlist* next
 }
 
-export struct curl_ssl_backend {
-    curl_sslbackend id,
+export struct CurlSslBackend {
+    CurlSslbackend id,
     text name
 }
 
-// typedef curl_ssl_backend = curl_ssl_backend
+// typedef CurlSslBackend = CurlSslBackend
 
 export enum CURLsslset : i32 {
-    CURLSSLSET_OK = 0,
-    CURLSSLSET_UNKNOWN_BACKEND = 1,
-    CURLSSLSET_TOO_LATE = 2,
-    CURLSSLSET_NO_BACKENDS = 3
+    CCurlsslsetOk = 0,
+    CCurlsslsetUnknownBackend = 1,
+    CCurlsslsetTooLate = 2,
+    CCurlsslsetNoBackends = 3
 }
 
 // typedef CURLsslset = CURLsslset
 
-export extern fun [dll("libcurl.dll")] curl_global_sslset(curl_sslbackend id, text name, curl_ssl_backend*** avail) -> CURLsslset
+export extern fun [dll("libcurl.dll")] curl_global_sslset(CurlSslbackend id, text name, CurlSslBackend*** avail) -> CURLsslset
 
-export extern fun [dll("libcurl.dll")] curl_slist_append(curl_slist* list, text data) -> curl_slist*
+export extern fun [dll("libcurl.dll")] curl_slist_append(CurlSlist* list, text data) -> CurlSlist*
 
-export extern fun [dll("libcurl.dll")] curl_slist_free_all(curl_slist* list) -> void
+export extern fun [dll("libcurl.dll")] curl_slist_free_all(CurlSlist* list) -> void
 
 export extern fun [dll("libcurl.dll")] curl_getdate(text p, i64* unused) -> i64
 
-export struct curl_certinfo {
-    i32 num_of_certs,
-    curl_slist** certinfo
+export struct CurlCertinfo {
+    i32 numOfCerts,
+    CurlSlist** certinfo
 }
 
-export struct curl_tlssessioninfo {
-    curl_sslbackend backend,
+export struct CurlTlssessioninfo {
+    CurlSslbackend backend,
     void* internals
 }
 
 export enum CURLINFO : i32 {
-    CURLINFO_NONE = 0,
-    CURLINFO_EFFECTIVE_URL = 1048577,
-    CURLINFO_RESPONSE_CODE = 2097154,
-    CURLINFO_TOTAL_TIME = 3145731,
-    CURLINFO_NAMELOOKUP_TIME = 3145732,
-    CURLINFO_CONNECT_TIME = 3145733,
-    CURLINFO_PRETRANSFER_TIME = 3145734,
-    CURLINFO_SIZE_UPLOAD = 3145735,
-    CURLINFO_SIZE_UPLOAD_T = 6291463,
-    CURLINFO_SIZE_DOWNLOAD = 3145736,
-    CURLINFO_SIZE_DOWNLOAD_T = 6291464,
-    CURLINFO_SPEED_DOWNLOAD = 3145737,
-    CURLINFO_SPEED_DOWNLOAD_T = 6291465,
-    CURLINFO_SPEED_UPLOAD = 3145738,
-    CURLINFO_SPEED_UPLOAD_T = 6291466,
-    CURLINFO_HEADER_SIZE = 2097163,
-    CURLINFO_REQUEST_SIZE = 2097164,
-    CURLINFO_SSL_VERIFYRESULT = 2097165,
-    CURLINFO_FILETIME = 2097166,
-    CURLINFO_FILETIME_T = 6291470,
-    CURLINFO_CONTENT_LENGTH_DOWNLOAD = 3145743,
-    CURLINFO_CONTENT_LENGTH_DOWNLOAD_T = 6291471,
-    CURLINFO_CONTENT_LENGTH_UPLOAD = 3145744,
-    CURLINFO_CONTENT_LENGTH_UPLOAD_T = 6291472,
-    CURLINFO_STARTTRANSFER_TIME = 3145745,
-    CURLINFO_CONTENT_TYPE = 1048594,
-    CURLINFO_REDIRECT_TIME = 3145747,
-    CURLINFO_REDIRECT_COUNT = 2097172,
-    CURLINFO_PRIVATE = 1048597,
-    CURLINFO_HTTP_CONNECTCODE = 2097174,
-    CURLINFO_HTTPAUTH_AVAIL = 2097175,
-    CURLINFO_PROXYAUTH_AVAIL = 2097176,
-    CURLINFO_OS_ERRNO = 2097177,
-    CURLINFO_NUM_CONNECTS = 2097178,
-    CURLINFO_SSL_ENGINES = 4194331,
-    CURLINFO_COOKIELIST = 4194332,
-    CURLINFO_LASTSOCKET = 2097181,
-    CURLINFO_FTP_ENTRY_PATH = 1048606,
-    CURLINFO_REDIRECT_URL = 1048607,
-    CURLINFO_PRIMARY_IP = 1048608,
-    CURLINFO_APPCONNECT_TIME = 3145761,
-    CURLINFO_CERTINFO = 4194338,
-    CURLINFO_CONDITION_UNMET = 2097187,
-    CURLINFO_RTSP_SESSION_ID = 1048612,
-    CURLINFO_RTSP_CLIENT_CSEQ = 2097189,
-    CURLINFO_RTSP_SERVER_CSEQ = 2097190,
-    CURLINFO_RTSP_CSEQ_RECV = 2097191,
-    CURLINFO_PRIMARY_PORT = 2097192,
-    CURLINFO_LOCAL_IP = 1048617,
-    CURLINFO_LOCAL_PORT = 2097194,
-    CURLINFO_TLS_SESSION = 4194347,
-    CURLINFO_ACTIVESOCKET = 5242924,
-    CURLINFO_TLS_SSL_PTR = 4194349,
-    CURLINFO_HTTP_VERSION = 2097198,
-    CURLINFO_PROXY_SSL_VERIFYRESULT = 2097199,
-    CURLINFO_PROTOCOL = 2097200,
-    CURLINFO_SCHEME = 1048625,
-    CURLINFO_TOTAL_TIME_T = 6291506,
-    CURLINFO_NAMELOOKUP_TIME_T = 6291507,
-    CURLINFO_CONNECT_TIME_T = 6291508,
-    CURLINFO_PRETRANSFER_TIME_T = 6291509,
-    CURLINFO_STARTTRANSFER_TIME_T = 6291510,
-    CURLINFO_REDIRECT_TIME_T = 6291511,
-    CURLINFO_APPCONNECT_TIME_T = 6291512,
-    CURLINFO_RETRY_AFTER = 6291513,
-    CURLINFO_EFFECTIVE_METHOD = 1048634,
-    CURLINFO_PROXY_ERROR = 2097211,
-    CURLINFO_REFERER = 1048636,
-    CURLINFO_CAINFO = 1048637,
-    CURLINFO_CAPATH = 1048638,
-    CURLINFO_XFER_ID = 6291519,
-    CURLINFO_CONN_ID = 6291520,
-    CURLINFO_QUEUE_TIME_T = 6291521,
-    CURLINFO_USED_PROXY = 2097218,
-    CURLINFO_POSTTRANSFER_TIME_T = 6291523,
-    CURLINFO_EARLYDATA_SENT_T = 6291524,
-    CURLINFO_HTTPAUTH_USED = 2097221,
-    CURLINFO_PROXYAUTH_USED = 2097222,
-    CURLINFO_SIZE_DELIVERED = 6291527,
-    CURLINFO_LASTONE = 71
+    CCurlinfoNone = 0,
+    CCurlinfoEffectiveURL = 1048577,
+    CCurlinfoResponseCode = 2097154,
+    CCurlinfoTotalTime = 3145731,
+    CCurlinfoNamelookupTime = 3145732,
+    CCurlinfoConnectTime = 3145733,
+    CCurlinfoPretransferTime = 3145734,
+    CCurlinfoSizeUpload = 3145735,
+    CCurlinfoSizeUploadT = 6291463,
+    CCurlinfoSizeDownload = 3145736,
+    CCurlinfoSizeDownloadT = 6291464,
+    CCurlinfoSpeedDownload = 3145737,
+    CCurlinfoSpeedDownloadT = 6291465,
+    CCurlinfoSpeedUpload = 3145738,
+    CCurlinfoSpeedUploadT = 6291466,
+    CCurlinfoHeaderSize = 2097163,
+    CCurlinfoRequestSize = 2097164,
+    CCurlinfoSslVerifyresult = 2097165,
+    CCurlinfoFiletime = 2097166,
+    CCurlinfoFiletimeT = 6291470,
+    CCurlinfoContentLengthDownload = 3145743,
+    CCurlinfoContentLengthDownloadT = 6291471,
+    CCurlinfoContentLengthUpload = 3145744,
+    CCurlinfoContentLengthUploadT = 6291472,
+    CCurlinfoStarttransferTime = 3145745,
+    CCurlinfoContentType = 1048594,
+    CCurlinfoRedirectTime = 3145747,
+    CCurlinfoRedirectCount = 2097172,
+    CCurlinfoPrivate = 1048597,
+    CCurlinfoHTTPConnectcode = 2097174,
+    CCurlinfoHttpauthAvail = 2097175,
+    CCurlinfoProxyauthAvail = 2097176,
+    CCurlinfoOSErrno = 2097177,
+    CCurlinfoNumConnects = 2097178,
+    CCurlinfoSslEngines = 4194331,
+    CCurlinfoCookielist = 4194332,
+    CCurlinfoLastsocket = 2097181,
+    CCurlinfoFtpEntryPath = 1048606,
+    CCurlinfoRedirectURL = 1048607,
+    CCurlinfoPrimaryIP = 1048608,
+    CCurlinfoAppconnectTime = 3145761,
+    CCurlinfoCertinfo = 4194338,
+    CCurlinfoConditionUnmet = 2097187,
+    CCurlinfoRtspSessionID = 1048612,
+    CCurlinfoRtspClientCseq = 2097189,
+    CCurlinfoRtspServerCseq = 2097190,
+    CCurlinfoRtspCseqRecv = 2097191,
+    CCurlinfoPrimaryPort = 2097192,
+    CCurlinfoLocalIP = 1048617,
+    CCurlinfoLocalPort = 2097194,
+    CCurlinfoTLSSession = 4194347,
+    CCurlinfoActivesocket = 5242924,
+    CCurlinfoTLSSslPtr = 4194349,
+    CCurlinfoHTTPVersion = 2097198,
+    CCurlinfoProxySslVerifyresult = 2097199,
+    CCurlinfoProtocol = 2097200,
+    CCurlinfoScheme = 1048625,
+    CCurlinfoTotalTimeT = 6291506,
+    CCurlinfoNamelookupTimeT = 6291507,
+    CCurlinfoConnectTimeT = 6291508,
+    CCurlinfoPretransferTimeT = 6291509,
+    CCurlinfoStarttransferTimeT = 6291510,
+    CCurlinfoRedirectTimeT = 6291511,
+    CCurlinfoAppconnectTimeT = 6291512,
+    CCurlinfoRetryAfter = 6291513,
+    CCurlinfoEffectiveMethod = 1048634,
+    CCurlinfoProxyError = 2097211,
+    CCurlinfoReferer = 1048636,
+    CCurlinfoCainfo = 1048637,
+    CCurlinfoCapath = 1048638,
+    CCurlinfoXferID = 6291519,
+    CCurlinfoConnID = 6291520,
+    CCurlinfoQueueTimeT = 6291521,
+    CCurlinfoUsedProxy = 2097218,
+    CCurlinfoPosttransferTimeT = 6291523,
+    CCurlinfoEarlydataSentT = 6291524,
+    CCurlinfoHttpauthUsed = 2097221,
+    CCurlinfoProxyauthUsed = 2097222,
+    CCurlinfoSizeDelivered = 6291527,
+    CCurlinfoLastone = 71
 }
 
 // typedef CURLINFO = CURLINFO
 
-export enum curl_closepolicy : i32 {
-    CURLCLOSEPOLICY_NONE = 0,
-    CURLCLOSEPOLICY_OLDEST = 1,
-    CURLCLOSEPOLICY_LEAST_RECENTLY_USED = 2,
-    CURLCLOSEPOLICY_LEAST_TRAFFIC = 3,
-    CURLCLOSEPOLICY_SLOWEST = 4,
-    CURLCLOSEPOLICY_CALLBACK = 5,
-    CURLCLOSEPOLICY_LAST = 6
+export enum CurlClosepolicy : i32 {
+    CCurlclosepolicyNone = 0,
+    CCurlclosepolicyOldest = 1,
+    CCurlclosepolicyLeastRecentlyUsed = 2,
+    CCurlclosepolicyLeastTraffic = 3,
+    CCurlclosepolicySlowest = 4,
+    CCurlclosepolicyCallback = 5,
+    CCurlclosepolicyLast = 6
 }
 
-// typedef curl_closepolicy = curl_closepolicy
+// typedef CurlClosepolicy = CurlClosepolicy
 
-export enum curl_lock_data : i32 {
-    CURL_LOCK_DATA_NONE = 0,
-    CURL_LOCK_DATA_SHARE = 1,
-    CURL_LOCK_DATA_COOKIE = 2,
-    CURL_LOCK_DATA_DNS = 3,
-    CURL_LOCK_DATA_SSL_SESSION = 4,
-    CURL_LOCK_DATA_CONNECT = 5,
-    CURL_LOCK_DATA_PSL = 6,
-    CURL_LOCK_DATA_HSTS = 7,
-    CURL_LOCK_DATA_LAST = 8
+export enum CurlLockData : i32 {
+    CCurlLockDataNone = 0,
+    CCurlLockDataShare = 1,
+    CCurlLockDataCookie = 2,
+    CCurlLockDataDNS = 3,
+    CCurlLockDataSslSession = 4,
+    CCurlLockDataConnect = 5,
+    CCurlLockDataPsl = 6,
+    CCurlLockDataHsts = 7,
+    CCurlLockDataLast = 8
 }
 
-// typedef curl_lock_data = curl_lock_data
+// typedef CurlLockData = CurlLockData
 
-export enum curl_lock_access : i32 {
-    CURL_LOCK_ACCESS_NONE = 0,
-    CURL_LOCK_ACCESS_SHARED = 1,
-    CURL_LOCK_ACCESS_SINGLE = 2,
-    CURL_LOCK_ACCESS_LAST = 3
+export enum CurlLockAccess : i32 {
+    CCurlLockAccessNone = 0,
+    CCurlLockAccessShared = 1,
+    CCurlLockAccessSingle = 2,
+    CCurlLockAccessLast = 3
 }
 
-// typedef curl_lock_access = curl_lock_access
+// typedef CurlLockAccess = CurlLockAccess
 
 // typedef curl_lock_function = u64
 
 // typedef curl_unlock_function = u64
 
 export enum CURLSHcode : i32 {
-    CURLSHE_OK = 0,
-    CURLSHE_BAD_OPTION = 1,
-    CURLSHE_IN_USE = 2,
-    CURLSHE_INVALID = 3,
-    CURLSHE_NOMEM = 4,
-    CURLSHE_NOT_BUILT_IN = 5,
-    CURLSHE_LAST = 6
+    CCurlsheOk = 0,
+    CCurlsheBadOption = 1,
+    CCurlsheInUse = 2,
+    CCurlsheInvalid = 3,
+    CCurlsheNomem = 4,
+    CCurlsheNotBuiltIn = 5,
+    CCurlsheLast = 6
 }
 
 // typedef CURLSHcode = CURLSHcode
 
 export enum CURLSHoption : i32 {
-    CURLSHOPT_NONE = 0,
-    CURLSHOPT_SHARE = 1,
-    CURLSHOPT_UNSHARE = 2,
-    CURLSHOPT_LOCKFUNC = 3,
-    CURLSHOPT_UNLOCKFUNC = 4,
-    CURLSHOPT_USERDATA = 5,
-    CURLSHOPT_LAST = 6
+    CCurlshoptNone = 0,
+    CCurlshoptShare = 1,
+    CCurlshoptUnshare = 2,
+    CCurlshoptLockfunc = 3,
+    CCurlshoptUnlockfunc = 4,
+    CCurlshoptUserdata = 5,
+    CCurlshoptLast = 6
 }
 
 // typedef CURLSHoption = CURLSHoption
@@ -1114,56 +1114,56 @@ export extern fun [dll("libcurl.dll")] curl_share_init() -> void*
 export extern fun [dll("libcurl.dll")] curl_share_cleanup(void* sh) -> CURLSHcode
 
 export enum CURLversion : i32 {
-    CURLVERSION_FIRST = 0,
-    CURLVERSION_SECOND = 1,
-    CURLVERSION_THIRD = 2,
-    CURLVERSION_FOURTH = 3,
-    CURLVERSION_FIFTH = 4,
-    CURLVERSION_SIXTH = 5,
-    CURLVERSION_SEVENTH = 6,
-    CURLVERSION_EIGHTH = 7,
-    CURLVERSION_NINTH = 8,
-    CURLVERSION_TENTH = 9,
-    CURLVERSION_ELEVENTH = 10,
-    CURLVERSION_TWELFTH = 11,
-    CURLVERSION_LAST = 12
+    CCurlversionFirst = 0,
+    CCurlversionSecond = 1,
+    CCurlversionThird = 2,
+    CCurlversionFourth = 3,
+    CCurlversionFifth = 4,
+    CCurlversionSixth = 5,
+    CCurlversionSeventh = 6,
+    CCurlversionEighth = 7,
+    CCurlversionNinth = 8,
+    CCurlversionTenth = 9,
+    CCurlversionEleventh = 10,
+    CCurlversionTwelfth = 11,
+    CCurlversionLast = 12
 }
 
 // typedef CURLversion = CURLversion
 
-export struct curl_version_info_data {
+export struct CurlVersionInfoData {
     CURLversion age,
     text version,
-    u32 version_num,
+    u32 versionNum,
     text host,
     i32 features,
-    text ssl_version,
-    i32 ssl_version_num,
-    text libz_version,
+    text sslVersion,
+    i32 sslVersionNum,
+    text libzVersion,
     text* protocols,
     text ares,
-    i32 ares_num,
+    i32 aresNum,
     text libidn,
-    i32 iconv_ver_num,
-    text libssh_version,
-    u32 brotli_ver_num,
-    text brotli_version,
-    u32 nghttp2_ver_num,
-    text nghttp2_version,
-    text quic_version,
+    i32 iconvVerNum,
+    text libsshVersion,
+    u32 brotliVerNum,
+    text brotliVersion,
+    u32 nghttp2VerNum,
+    text nghttp2Version,
+    text quicVersion,
     text cainfo,
     text capath,
-    u32 zstd_ver_num,
-    text zstd_version,
-    text hyper_version,
-    text gsasl_version,
-    text* feature_names,
-    text rtmp_version
+    u32 zstdVerNum,
+    text zstdVersion,
+    text hyperVersion,
+    text gsaslVersion,
+    text* featureNames,
+    text rtmpVersion
 }
 
-// typedef curl_version_info_data = curl_version_info_data
+// typedef CurlVersionInfoData = CurlVersionInfoData
 
-export extern fun [dll("libcurl.dll")] curl_version_info(CURLversion stamp) -> curl_version_info_data*
+export extern fun [dll("libcurl.dll")] curl_version_info(CURLversion stamp) -> CurlVersionInfoData*
 
 export extern fun [dll("libcurl.dll")] curl_easy_strerror(CURLcode error) -> text
 
@@ -1177,7 +1177,7 @@ export extern fun [dll("libcurl.dll")] curl_easy_ssls_import(void* curl, text se
 
 // skipped function with unmappable signature: curl_easy_ssls_export
 
-export struct curl_blob {
+export struct CurlBlob {
     void* data,
     u64 len,
     u32 flags
@@ -1206,32 +1206,32 @@ export extern fun [dll("libcurl.dll")] curl_easy_upkeep(void* curl) -> CURLcode
 // typedef CURLM = void
 
 export enum CURLMcode : i32 {
-    CURLM_OK = 0,
-    CURLM_BAD_HANDLE = 1,
-    CURLM_BAD_EASY_HANDLE = 2,
-    CURLM_OUT_OF_MEMORY = 3,
-    CURLM_INTERNAL_ERROR = 4,
-    CURLM_BAD_SOCKET = 5,
-    CURLM_UNKNOWN_OPTION = 6,
-    CURLM_ADDED_ALREADY = 7,
-    CURLM_RECURSIVE_API_CALL = 8,
-    CURLM_WAKEUP_FAILURE = 9,
-    CURLM_BAD_FUNCTION_ARGUMENT = 10,
-    CURLM_ABORTED_BY_CALLBACK = 11,
-    CURLM_UNRECOVERABLE_POLL = 12,
-    CURLM_LAST = 13
+    CCurlmOk = 0,
+    CCurlmBadHandle = 1,
+    CCurlmBadEasyHandle = 2,
+    CCurlmOutOfMemory = 3,
+    CCurlmInternalError = 4,
+    CCurlmBadSocket = 5,
+    CCurlmUnknownOption = 6,
+    CCurlmAddedAlready = 7,
+    CCurlmRecursiveAPICall = 8,
+    CCurlmWakeupFailure = 9,
+    CCurlmBadFunctionArgument = 10,
+    CCurlmAbortedByCallback = 11,
+    CCurlmUnrecoverablePoll = 12,
+    CCurlmLast = 13
 }
 
-export fun curlmcode_curlm_call_multi_perform() -> i32 {
+export fun CCurlmcodeCurlmCallMultiPerform() -> i32 {
     return -1
 }
 
 // typedef CURLMcode = CURLMcode
 
 export enum CURLMSG : i32 {
-    CURLMSG_NONE = 0,
-    CURLMSG_DONE = 1,
-    CURLMSG_LAST = 2
+    CCurlmsgNone = 0,
+    CCurlmsgDone = 1,
+    CCurlmsgLast = 2
 }
 
 // typedef CURLMSG = CURLMSG
@@ -1254,13 +1254,13 @@ export fun _anon_30_result(_anon_30* u) -> CURLcode* {
 
 export struct CURLMsg {
     CURLMSG msg,
-    void* easy_handle,
+    void* easyHandle,
     _anon_30 data
 }
 
 // typedef CURLMsg = CURLMsg
 
-export struct curl_waitfd {
+export struct CurlWaitfd {
     u64 fd,
     i16 events,
     i16 revents
@@ -1272,11 +1272,11 @@ export extern fun [dll("libcurl.dll")] curl_multi_add_handle(void* m, void* curl
 
 export extern fun [dll("libcurl.dll")] curl_multi_remove_handle(void* m, void* curl) -> CURLMcode
 
-export extern fun [dll("libcurl.dll")] curl_multi_fdset(void* m, fd_set* read_fd_set, fd_set* write_fd_set, fd_set* exc_fd_set, i32* max_fd) -> CURLMcode
+export extern fun [dll("libcurl.dll")] curl_multi_fdset(void* m, FdSet* read_fd_set, FdSet* write_fd_set, FdSet* exc_fd_set, i32* max_fd) -> CURLMcode
 
-export extern fun [dll("libcurl.dll")] curl_multi_wait(void* m, curl_waitfd* extra_fds, u32 extra_nfds, i32 timeout_ms, i32* ret) -> CURLMcode
+export extern fun [dll("libcurl.dll")] curl_multi_wait(void* m, CurlWaitfd* extra_fds, u32 extra_nfds, i32 timeout_ms, i32* ret) -> CURLMcode
 
-export extern fun [dll("libcurl.dll")] curl_multi_poll(void* m, curl_waitfd* extra_fds, u32 extra_nfds, i32 timeout_ms, i32* ret) -> CURLMcode
+export extern fun [dll("libcurl.dll")] curl_multi_poll(void* m, CurlWaitfd* extra_fds, u32 extra_nfds, i32 timeout_ms, i32* ret) -> CURLMcode
 
 export extern fun [dll("libcurl.dll")] curl_multi_wakeup(void* m) -> CURLMcode
 
@@ -1301,28 +1301,28 @@ export extern fun [dll("libcurl.dll")] curl_multi_socket_all(void* m, i32* runni
 export extern fun [dll("libcurl.dll")] curl_multi_timeout(void* m, i32* timeout_ms) -> CURLMcode
 
 export enum CURLMoption : i32 {
-    CURLMOPT_SOCKETFUNCTION = 20001,
-    CURLMOPT_SOCKETDATA = 10002,
-    CURLMOPT_PIPELINING = 3,
-    CURLMOPT_TIMERFUNCTION = 20004,
-    CURLMOPT_TIMERDATA = 10005,
-    CURLMOPT_MAXCONNECTS = 6,
-    CURLMOPT_MAX_HOST_CONNECTIONS = 7,
-    CURLMOPT_MAX_PIPELINE_LENGTH = 8,
-    CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE = 30009,
-    CURLMOPT_CHUNK_LENGTH_PENALTY_SIZE = 30010,
-    CURLMOPT_PIPELINING_SITE_BL = 10011,
-    CURLMOPT_PIPELINING_SERVER_BL = 10012,
-    CURLMOPT_MAX_TOTAL_CONNECTIONS = 13,
-    CURLMOPT_PUSHFUNCTION = 20014,
-    CURLMOPT_PUSHDATA = 10015,
-    CURLMOPT_MAX_CONCURRENT_STREAMS = 16,
-    CURLMOPT_NETWORK_CHANGED = 17,
-    CURLMOPT_NOTIFYFUNCTION = 20018,
-    CURLMOPT_NOTIFYDATA = 10019,
-    CURLMOPT_RESOLVE_THREADS_MAX = 20,
-    CURLMOPT_QUICK_EXIT = 21,
-    CURLMOPT_LASTENTRY = 22
+    CCurlmoptSocketfunction = 20001,
+    CCurlmoptSocketdata = 10002,
+    CCurlmoptPipelining = 3,
+    CCurlmoptTimerfunction = 20004,
+    CCurlmoptTimerdata = 10005,
+    CCurlmoptMaxconnects = 6,
+    CCurlmoptMaxHostConnections = 7,
+    CCurlmoptMaxPipelineLength = 8,
+    CCurlmoptContentLengthPenaltySize = 30009,
+    CCurlmoptChunkLengthPenaltySize = 30010,
+    CCurlmoptPipeliningSiteBl = 10011,
+    CCurlmoptPipeliningServerBl = 10012,
+    CCurlmoptMaxTotalConnections = 13,
+    CCurlmoptPushfunction = 20014,
+    CCurlmoptPushdata = 10015,
+    CCurlmoptMaxConcurrentStreams = 16,
+    CCurlmoptNetworkChanged = 17,
+    CCurlmoptNotifyfunction = 20018,
+    CCurlmoptNotifydata = 10019,
+    CCurlmoptResolveThreadsMax = 20,
+    CCurlmoptQuickExit = 21,
+    CCurlmoptLastentry = 22
 }
 
 // typedef CURLMoption = CURLMoption
@@ -1333,19 +1333,19 @@ export extern fun [dll("libcurl.dll")] curl_multi_assign(void* m, u64 sockfd, vo
 
 export extern fun [dll("libcurl.dll")] curl_multi_get_handles(void* m) -> void**
 
-export enum CURLMinfo_offt : i32 {
-    CURLMINFO_NONE = 0,
-    CURLMINFO_XFERS_CURRENT = 1,
-    CURLMINFO_XFERS_RUNNING = 2,
-    CURLMINFO_XFERS_PENDING = 3,
-    CURLMINFO_XFERS_DONE = 4,
-    CURLMINFO_XFERS_ADDED = 5,
-    CURLMINFO_LASTENTRY = 6
+export enum CURLMinfoOfft : i32 {
+    CCurlminfoNone = 0,
+    CCurlminfoXfersCurrent = 1,
+    CCurlminfoXfersRunning = 2,
+    CCurlminfoXfersPending = 3,
+    CCurlminfoXfersDone = 4,
+    CCurlminfoXfersAdded = 5,
+    CCurlminfoLastentry = 6
 }
 
-// typedef CURLMinfo_offt = CURLMinfo_offt
+// typedef CURLMinfoOfft = CURLMinfoOfft
 
-export extern fun [dll("libcurl.dll")] curl_multi_get_offt(void* m, CURLMinfo_offt info, i64* pvalue) -> CURLMcode
+export extern fun [dll("libcurl.dll")] curl_multi_get_offt(void* m, CURLMinfoOfft info, i64* pvalue) -> CURLMcode
 
 export extern fun [dll("libcurl.dll")] curl_pushheader_bynum(u64 h, u64 num) -> u8*
 
@@ -1353,7 +1353,7 @@ export extern fun [dll("libcurl.dll")] curl_pushheader_byname(u64 h, text name) 
 
 // typedef curl_push_callback = u64
 
-export extern fun [dll("libcurl.dll")] curl_multi_waitfds(void* m, curl_waitfd* ufds, u32 size, u32* fd_count) -> CURLMcode
+export extern fun [dll("libcurl.dll")] curl_multi_waitfds(void* m, CurlWaitfd* ufds, u32 size, u32* fd_count) -> CURLMcode
 
 // typedef curl_notify_callback = u64
 
@@ -1362,56 +1362,56 @@ export extern fun [dll("libcurl.dll")] curl_multi_notify_disable(void* m, u32 no
 export extern fun [dll("libcurl.dll")] curl_multi_notify_enable(void* m, u32 notification) -> CURLMcode
 
 export enum CURLUcode : i32 {
-    CURLUE_OK = 0,
-    CURLUE_BAD_HANDLE = 1,
-    CURLUE_BAD_PARTPOINTER = 2,
-    CURLUE_MALFORMED_INPUT = 3,
-    CURLUE_BAD_PORT_NUMBER = 4,
-    CURLUE_UNSUPPORTED_SCHEME = 5,
-    CURLUE_URLDECODE = 6,
-    CURLUE_OUT_OF_MEMORY = 7,
-    CURLUE_USER_NOT_ALLOWED = 8,
-    CURLUE_UNKNOWN_PART = 9,
-    CURLUE_NO_SCHEME = 10,
-    CURLUE_NO_USER = 11,
-    CURLUE_NO_PASSWORD = 12,
-    CURLUE_NO_OPTIONS = 13,
-    CURLUE_NO_HOST = 14,
-    CURLUE_NO_PORT = 15,
-    CURLUE_NO_QUERY = 16,
-    CURLUE_NO_FRAGMENT = 17,
-    CURLUE_NO_ZONEID = 18,
-    CURLUE_BAD_FILE_URL = 19,
-    CURLUE_BAD_FRAGMENT = 20,
-    CURLUE_BAD_HOSTNAME = 21,
-    CURLUE_BAD_IPV6 = 22,
-    CURLUE_BAD_LOGIN = 23,
-    CURLUE_BAD_PASSWORD = 24,
-    CURLUE_BAD_PATH = 25,
-    CURLUE_BAD_QUERY = 26,
-    CURLUE_BAD_SCHEME = 27,
-    CURLUE_BAD_SLASHES = 28,
-    CURLUE_BAD_USER = 29,
-    CURLUE_LACKS_IDN = 30,
-    CURLUE_TOO_LARGE = 31,
-    CURLUE_BACKSLASH = 32,
-    CURLUE_LAST = 33
+    CCurlueOk = 0,
+    CCurlueBadHandle = 1,
+    CCurlueBadPartpointer = 2,
+    CCurlueMalformedInput = 3,
+    CCurlueBadPortNumber = 4,
+    CCurlueUnsupportedScheme = 5,
+    CCurlueUrldecode = 6,
+    CCurlueOutOfMemory = 7,
+    CCurlueUserNotAllowed = 8,
+    CCurlueUnknownPart = 9,
+    CCurlueNoScheme = 10,
+    CCurlueNoUser = 11,
+    CCurlueNoPassword = 12,
+    CCurlueNoOptions = 13,
+    CCurlueNoHost = 14,
+    CCurlueNoPort = 15,
+    CCurlueNoQuery = 16,
+    CCurlueNoFragment = 17,
+    CCurlueNoZoneid = 18,
+    CCurlueBadFileURL = 19,
+    CCurlueBadFragment = 20,
+    CCurlueBadHostname = 21,
+    CCurlueBadIPV6 = 22,
+    CCurlueBadLogin = 23,
+    CCurlueBadPassword = 24,
+    CCurlueBadPath = 25,
+    CCurlueBadQuery = 26,
+    CCurlueBadScheme = 27,
+    CCurlueBadSlashes = 28,
+    CCurlueBadUser = 29,
+    CCurlueLacksIdn = 30,
+    CCurlueTooLarge = 31,
+    CCurlueBackslash = 32,
+    CCurlueLast = 33
 }
 
 // typedef CURLUcode = CURLUcode
 
 export enum CURLUPart : i32 {
-    CURLUPART_URL = 0,
-    CURLUPART_SCHEME = 1,
-    CURLUPART_USER = 2,
-    CURLUPART_PASSWORD = 3,
-    CURLUPART_OPTIONS = 4,
-    CURLUPART_HOST = 5,
-    CURLUPART_PORT = 6,
-    CURLUPART_PATH = 7,
-    CURLUPART_QUERY = 8,
-    CURLUPART_FRAGMENT = 9,
-    CURLUPART_ZONEID = 10
+    CCurlupartURL = 0,
+    CCurlupartScheme = 1,
+    CCurlupartUser = 2,
+    CCurlupartPassword = 3,
+    CCurlupartOptions = 4,
+    CCurlupartHost = 5,
+    CCurlupartPort = 6,
+    CCurlupartPath = 7,
+    CCurlupartQuery = 8,
+    CCurlupartFragment = 9,
+    CCurlupartZoneid = 10
 }
 
 // typedef CURLUPart = CURLUPart
@@ -1430,34 +1430,34 @@ export extern fun [dll("libcurl.dll")] curl_url_set(u64 u, CURLUPart what, text 
 
 export extern fun [dll("libcurl.dll")] curl_url_strerror(CURLUcode error) -> text
 
-export enum curl_easytype : i32 {
-    CURLOT_LONG = 0,
-    CURLOT_VALUES = 1,
-    CURLOT_OFF_T = 2,
-    CURLOT_OBJECT = 3,
-    CURLOT_STRING = 4,
-    CURLOT_SLIST = 5,
-    CURLOT_CBPTR = 6,
-    CURLOT_BLOB = 7,
-    CURLOT_FUNCTION = 8
+export enum CurlEasytype : i32 {
+    CCurlotLong = 0,
+    CCurlotValues = 1,
+    CCurlotOffT = 2,
+    CCurlotObject = 3,
+    CCurlotString = 4,
+    CCurlotSlist = 5,
+    CCurlotCbptr = 6,
+    CCurlotBlob = 7,
+    CCurlotFunction = 8
 }
 
-// typedef curl_easytype = curl_easytype
+// typedef CurlEasytype = CurlEasytype
 
-export struct curl_easyoption {
+export struct CurlEasyoption {
     text name,
     CURLoption id,
-    curl_easytype type,
+    CurlEasytype type,
     u32 flags
 }
 
-export extern fun [dll("libcurl.dll")] curl_easy_option_by_name(text name) -> curl_easyoption*
+export extern fun [dll("libcurl.dll")] curl_easy_option_by_name(text name) -> CurlEasyoption*
 
-export extern fun [dll("libcurl.dll")] curl_easy_option_by_id(CURLoption id) -> curl_easyoption*
+export extern fun [dll("libcurl.dll")] curl_easy_option_by_id(CURLoption id) -> CurlEasyoption*
 
-export extern fun [dll("libcurl.dll")] curl_easy_option_next(curl_easyoption* prev) -> curl_easyoption*
+export extern fun [dll("libcurl.dll")] curl_easy_option_next(CurlEasyoption* prev) -> CurlEasyoption*
 
-export struct curl_header {
+export struct CurlHeader {
     u8* name,
     u8* value,
     u64 amount,
@@ -1467,23 +1467,23 @@ export struct curl_header {
 }
 
 export enum CURLHcode : i32 {
-    CURLHE_OK = 0,
-    CURLHE_BADINDEX = 1,
-    CURLHE_MISSING = 2,
-    CURLHE_NOHEADERS = 3,
-    CURLHE_NOREQUEST = 4,
-    CURLHE_OUT_OF_MEMORY = 5,
-    CURLHE_BAD_ARGUMENT = 6,
-    CURLHE_NOT_BUILT_IN = 7
+    CCurlheOk = 0,
+    CCurlheBadindex = 1,
+    CCurlheMissing = 2,
+    CCurlheNoheaders = 3,
+    CCurlheNorequest = 4,
+    CCurlheOutOfMemory = 5,
+    CCurlheBadArgument = 6,
+    CCurlheNotBuiltIn = 7
 }
 
 // typedef CURLHcode = CURLHcode
 
-export extern fun [dll("libcurl.dll")] curl_easy_header(void* curl, text name, u64 nameindex, u32 origin, i32 request, curl_header** hout) -> CURLHcode
+export extern fun [dll("libcurl.dll")] curl_easy_header(void* curl, text name, u64 nameindex, u32 origin, i32 request, CurlHeader** hout) -> CURLHcode
 
-export extern fun [dll("libcurl.dll")] curl_easy_nextheader(void* curl, u32 origin, i32 request, curl_header* prev) -> curl_header*
+export extern fun [dll("libcurl.dll")] curl_easy_nextheader(void* curl, u32 origin, i32 request, CurlHeader* prev) -> CurlHeader*
 
-export struct curl_ws_frame {
+export struct CurlWsFrame {
     i32 age,
     i32 flags,
     i64 offset,
@@ -1491,13 +1491,13 @@ export struct curl_ws_frame {
     u64 len
 }
 
-export extern fun [dll("libcurl.dll")] curl_ws_recv(void* curl, void* buffer, u64 buflen, u64* recv, curl_ws_frame** metap) -> CURLcode
+export extern fun [dll("libcurl.dll")] curl_ws_recv(void* curl, void* buffer, u64 buflen, u64* recv, CurlWsFrame** metap) -> CURLcode
 
 export extern fun [dll("libcurl.dll")] curl_ws_send(void* curl, void* buffer_arg, u64 buflen, u64* sent, i64 fragsize, u32 flags) -> CURLcode
 
 export extern fun [dll("libcurl.dll")] curl_ws_start_frame(void* curl, u32 flags, i64 frame_len) -> CURLcode
 
-export extern fun [dll("libcurl.dll")] curl_ws_meta(void* curl) -> curl_ws_frame*
+export extern fun [dll("libcurl.dll")] curl_ws_meta(void* curl) -> CurlWsFrame*
 
 // typedef va_list = u8*
 
@@ -1521,1207 +1521,1207 @@ export extern fun [dll("libcurl.dll")] curl_mvsnprintf(u8* buffer, u64 maxlength
 
 export extern fun [dll("libcurl.dll")] curl_mvaprintf(text format, u8* args) -> u8*
 
-export fun curlsslbackend_awslc() -> i32 {
+export fun CCurlsslbackendAwslc() -> i32 {
     return 1
 }
 
-export fun curlsslbackend_boringssl() -> i32 {
+export fun CCurlsslbackendBoringssl() -> i32 {
     return 1
 }
 
-export fun curlsslbackend_libressl() -> i32 {
+export fun CCurlsslbackendLibressl() -> i32 {
     return 1
 }
 
-export fun curlsslbackend_cyassl() -> i32 {
+export fun CCurlsslbackendCyassl() -> i32 {
     return 7
 }
 
-export fun curlsslbackend_darwinssl() -> i32 {
+export fun CCurlsslbackendDarwinssl() -> i32 {
     return 9
 }
 
-export fun curlfollow_all() -> i32 {
+export fun CCurlfollowAll() -> i32 {
     return 1
 }
 
-export fun curlfollow_obeycode() -> i32 {
+export fun CCurlfollowObeycode() -> i32 {
     return 2
 }
 
-export fun curlfollow_firstonly() -> i32 {
+export fun CCurlfollowFirstonly() -> i32 {
     return 3
 }
 
-export fun curl_httppost_filename() -> i32 {
+export fun CCurlHttppostFilename() -> i32 {
     return 1
 }
 
-export fun curl_httppost_readfile() -> i32 {
+export fun CCurlHttppostReadfile() -> i32 {
     return 2
 }
 
-export fun curl_httppost_ptrname() -> i32 {
+export fun CCurlHttppostPtrname() -> i32 {
     return 4
 }
 
-export fun curl_httppost_ptrcontents() -> i32 {
+export fun CCurlHttppostPtrcontents() -> i32 {
     return 8
 }
 
-export fun curl_httppost_buffer() -> i32 {
+export fun CCurlHttppostBuffer() -> i32 {
     return 16
 }
 
-export fun curl_httppost_ptrbuffer() -> i32 {
+export fun CCurlHttppostPtrbuffer() -> i32 {
     return 32
 }
 
-export fun curl_httppost_callback() -> i32 {
+export fun CCurlHttppostCallback() -> i32 {
     return 64
 }
 
-export fun curl_httppost_large() -> i32 {
+export fun CCurlHttppostLarge() -> i32 {
     return 128
 }
 
-export fun curl_progressfunc_continue() -> i32 {
+export fun CCurlProgressfuncContinue() -> i32 {
     return 268435457
 }
 
-export fun curl_max_read_size() -> i32 {
+export fun CCurlMaxReadSize() -> i32 {
     return 10485760
 }
 
-export fun curl_max_write_size() -> i32 {
+export fun CCurlMaxWriteSize() -> i32 {
     return 16384
 }
 
-export fun curl_max_http_header() -> i32 {
+export fun CCurlMaxHTTPHeader() -> i32 {
     return 102400
 }
 
-export fun curl_writefunc_pause() -> i32 {
+export fun CCurlWritefuncPause() -> i32 {
     return 268435457
 }
 
-export fun curl_writefunc_error() -> i64 {
+export fun CCurlWritefuncError() -> i64 {
     return 4294967295
 }
 
-export fun curlfinfoflag_known_filename() -> i32 {
+export fun CCurlfinfoflagKnownFilename() -> i32 {
     return 1
 }
 
-export fun curlfinfoflag_known_filetype() -> i32 {
+export fun CCurlfinfoflagKnownFiletype() -> i32 {
     return 2
 }
 
-export fun curlfinfoflag_known_time() -> i32 {
+export fun CCurlfinfoflagKnownTime() -> i32 {
     return 4
 }
 
-export fun curlfinfoflag_known_perm() -> i32 {
+export fun CCurlfinfoflagKnownPerm() -> i32 {
     return 8
 }
 
-export fun curlfinfoflag_known_uid() -> i32 {
+export fun CCurlfinfoflagKnownUid() -> i32 {
     return 16
 }
 
-export fun curlfinfoflag_known_gid() -> i32 {
+export fun CCurlfinfoflagKnownGid() -> i32 {
     return 32
 }
 
-export fun curlfinfoflag_known_size() -> i32 {
+export fun CCurlfinfoflagKnownSize() -> i32 {
     return 64
 }
 
-export fun curlfinfoflag_known_hlinkcount() -> i32 {
+export fun CCurlfinfoflagKnownHlinkcount() -> i32 {
     return 128
 }
 
-export fun curl_chunk_bgn_func_ok() -> i32 {
+export fun CCurlChunkBgnFuncOk() -> i32 {
     return 0
 }
 
-export fun curl_chunk_bgn_func_fail() -> i32 {
+export fun CCurlChunkBgnFuncFail() -> i32 {
     return 1
 }
 
-export fun curl_chunk_bgn_func_skip() -> i32 {
+export fun CCurlChunkBgnFuncSkip() -> i32 {
     return 2
 }
 
-export fun curl_chunk_end_func_ok() -> i32 {
+export fun CCurlChunkEndFuncOk() -> i32 {
     return 0
 }
 
-export fun curl_chunk_end_func_fail() -> i32 {
+export fun CCurlChunkEndFuncFail() -> i32 {
     return 1
 }
 
-export fun curl_fnmatchfunc_match() -> i32 {
+export fun CCurlFnmatchfuncMatch() -> i32 {
     return 0
 }
 
-export fun curl_fnmatchfunc_nomatch() -> i32 {
+export fun CCurlFnmatchfuncNomatch() -> i32 {
     return 1
 }
 
-export fun curl_fnmatchfunc_fail() -> i32 {
+export fun CCurlFnmatchfuncFail() -> i32 {
     return 2
 }
 
-export fun curl_seekfunc_ok() -> i32 {
+export fun CCurlSeekfuncOk() -> i32 {
     return 0
 }
 
-export fun curl_seekfunc_fail() -> i32 {
+export fun CCurlSeekfuncFail() -> i32 {
     return 1
 }
 
-export fun curl_seekfunc_cantseek() -> i32 {
+export fun CCurlSeekfuncCantseek() -> i32 {
     return 2
 }
 
-export fun curl_readfunc_abort() -> i32 {
+export fun CCurlReadfuncAbort() -> i32 {
     return 268435456
 }
 
-export fun curl_readfunc_pause() -> i32 {
+export fun CCurlReadfuncPause() -> i32 {
     return 268435457
 }
 
-export fun curl_trailerfunc_ok() -> i32 {
+export fun CCurlTrailerfuncOk() -> i32 {
     return 0
 }
 
-export fun curl_trailerfunc_abort() -> i32 {
+export fun CCurlTrailerfuncAbort() -> i32 {
     return 1
 }
 
-export fun curl_sockopt_ok() -> i32 {
+export fun CCurlSockoptOk() -> i32 {
     return 0
 }
 
-export fun curl_sockopt_error() -> i32 {
+export fun CCurlSockoptError() -> i32 {
     return 1
 }
 
-export fun curl_sockopt_already_connected() -> i32 {
+export fun CCurlSockoptAlreadyConnected() -> i32 {
     return 2
 }
 
-export fun curl_prereqfunc_ok() -> i32 {
+export fun CCurlPrereqfuncOk() -> i32 {
     return 0
 }
 
-export fun curl_prereqfunc_abort() -> i32 {
+export fun CCurlPrereqfuncAbort() -> i32 {
     return 1
 }
 
-export fun curle_function_not_found() -> i32 {
+export fun CCurleFunctionNotFound() -> i32 {
     return 41
 }
 
-export fun curle_http_post_error() -> i32 {
+export fun CCurleHTTPPostError() -> i32 {
     return 34
 }
 
-export fun curle_obsolete16() -> i32 {
+export fun CCurleObsolete16() -> i32 {
     return 16
 }
 
-export fun curle_obsolete10() -> i32 {
+export fun CCurleObsolete10() -> i32 {
     return 10
 }
 
-export fun curle_obsolete12() -> i32 {
+export fun CCurleObsolete12() -> i32 {
     return 12
 }
 
-export fun curlopt_encoding() -> i32 {
+export fun CCurloptEncoding() -> i32 {
     return 10102
 }
 
-export fun curle_ftp_weird_server_reply() -> i32 {
+export fun CCurleFtpWeirdServerReply() -> i32 {
     return 8
 }
 
-export fun curle_ssl_cacert() -> i32 {
+export fun CCurleSslCacert() -> i32 {
     return 60
 }
 
-export fun curle_unknown_telnet_option() -> i32 {
+export fun CCurleUnknownTelnetOption() -> i32 {
     return 48
 }
 
-export fun curle_telnet_option_syntax() -> i32 {
+export fun CCurleTelnetOptionSyntax() -> i32 {
     return 49
 }
 
-export fun curle_ssl_peer_certificate() -> i32 {
+export fun CCurleSslPeerCertificate() -> i32 {
     return 60
 }
 
-export fun curle_obsolete() -> i32 {
+export fun CCurleObsolete() -> i32 {
     return 50
 }
 
-export fun curle_bad_password_entered() -> i32 {
+export fun CCurleBadPasswordEntered() -> i32 {
     return 46
 }
 
-export fun curle_bad_calling_order() -> i32 {
+export fun CCurleBadCallingOrder() -> i32 {
     return 44
 }
 
-export fun curle_ftp_couldnt_get_size() -> i32 {
+export fun CCurleFtpCouldntGetSize() -> i32 {
     return 32
 }
 
-export fun curle_ftp_couldnt_set_ascii() -> i32 {
+export fun CCurleFtpCouldntSetASCII() -> i32 {
     return 29
 }
 
-export fun curle_ftp_write_error() -> i32 {
+export fun CCurleFtpWriteError() -> i32 {
     return 20
 }
 
-export fun curle_library_not_found() -> i32 {
+export fun CCurleLibraryNotFound() -> i32 {
     return 40
 }
 
-export fun curle_malformat_user() -> i32 {
+export fun CCurleMalformatUser() -> i32 {
     return 24
 }
 
-export fun curle_share_in_use() -> i32 {
+export fun CCurleShareInUse() -> i32 {
     return 57
 }
 
-export fun curle_url_malformat_user() -> i32 {
+export fun CCurleURLMalformatUser() -> i32 {
     return 4
 }
 
-export fun curle_ftp_access_denied() -> i32 {
+export fun CCurleFtpAccessDenied() -> i32 {
     return 9
 }
 
-export fun curle_ftp_couldnt_set_binary() -> i32 {
+export fun CCurleFtpCouldntSetBinary() -> i32 {
     return 17
 }
 
-export fun curle_ftp_quote_error() -> i32 {
+export fun CCurleFtpQuoteError() -> i32 {
     return 21
 }
 
-export fun curle_tftp_diskfull() -> i32 {
+export fun CCurleTftpDiskfull() -> i32 {
     return 70
 }
 
-export fun curle_tftp_exists() -> i32 {
+export fun CCurleTftpExists() -> i32 {
     return 73
 }
 
-export fun curle_http_range_error() -> i32 {
+export fun CCurleHTTPRangeError() -> i32 {
     return 33
 }
 
-export fun curle_ftp_ssl_failed() -> i32 {
+export fun CCurleFtpSslFailed() -> i32 {
     return 64
 }
 
-export fun curle_operation_timeouted() -> i32 {
+export fun CCurleOperationTimeouted() -> i32 {
     return 28
 }
 
-export fun curle_http_not_found() -> i32 {
+export fun CCurleHTTPNotFound() -> i32 {
     return 22
 }
 
-export fun curle_http_port_failed() -> i32 {
+export fun CCurleHTTPPortFailed() -> i32 {
     return 45
 }
 
-export fun curle_ftp_couldnt_stor_file() -> i32 {
+export fun CCurleFtpCouldntStorFile() -> i32 {
     return 25
 }
 
-export fun curle_ftp_partial_file() -> i32 {
+export fun CCurleFtpPartialFile() -> i32 {
     return 18
 }
 
-export fun curle_ftp_bad_download_resume() -> i32 {
+export fun CCurleFtpBadDownloadResume() -> i32 {
     return 36
 }
 
-export fun curle_ldap_invalid_url() -> i32 {
+export fun CCurleLdapInvalidURL() -> i32 {
     return 62
 }
 
-export fun curle_conv_reqd() -> i32 {
+export fun CCurleConvReqd() -> i32 {
     return 76
 }
 
-export fun curle_conv_failed() -> i32 {
+export fun CCurleConvFailed() -> i32 {
     return 75
 }
 
-export fun curle_already_complete() -> i32 {
+export fun CCurleAlreadyComplete() -> i32 {
     return 99999
 }
 
-export fun curlopt_file() -> i32 {
+export fun CCurloptFile() -> i32 {
     return 10001
 }
 
-export fun curlopt_infile() -> i32 {
+export fun CCurloptInfile() -> i32 {
     return 10009
 }
 
-export fun curlopt_writeheader() -> i32 {
+export fun CCurloptWriteheader() -> i32 {
     return 10029
 }
 
-export fun curlopt_obsolete72() -> i32 {
+export fun CCurloptObsolete72() -> i32 {
     return 9999
 }
 
-export fun curlopt_obsolete40() -> i32 {
+export fun CCurloptObsolete40() -> i32 {
     return 9999
 }
 
-export fun curlproxy_http() -> i32 {
+export fun CCurlproxyHTTP() -> i32 {
     return 0
 }
 
-export fun curlproxy_http_1_0() -> i32 {
+export fun CCurlproxyHTTP10() -> i32 {
     return 1
 }
 
-export fun curlproxy_https() -> i32 {
+export fun CCurlproxyHTTPS() -> i32 {
     return 2
 }
 
-export fun curlproxy_https2() -> i32 {
+export fun CCurlproxyHttps2() -> i32 {
     return 3
 }
 
-export fun curlproxy_socks4() -> i32 {
+export fun CCurlproxySocks4() -> i32 {
     return 4
 }
 
-export fun curlproxy_socks5() -> i32 {
+export fun CCurlproxySocks5() -> i32 {
     return 5
 }
 
-export fun curlproxy_socks4a() -> i32 {
+export fun CCurlproxySocks4a() -> i32 {
     return 6
 }
 
-export fun curlproxy_socks5_hostname() -> i32 {
+export fun CCurlproxySocks5Hostname() -> i32 {
     return 7
 }
 
-export fun curlproxy_https3() -> i32 {
+export fun CCurlproxyHttps3() -> i32 {
     return 8
 }
 
-export fun curlhttpsig_none() -> i32 {
+export fun CCurlhttpsigNone() -> i32 {
     return 0
 }
 
-export fun curlhttpsig_ed25519() -> i32 {
+export fun CCurlhttpsigEd25519() -> i32 {
     return 1
 }
 
-export fun curlhttpsig_hmac_sha256() -> i32 {
+export fun CCurlhttpsigHmacSHA256() -> i32 {
     return 2
 }
 
-export fun curlssh_auth_none() -> i32 {
+export fun CCurlsshAuthNone() -> i32 {
     return 0
 }
 
-export fun curlssh_auth_publickey() -> i32 {
+export fun CCurlsshAuthPublickey() -> i32 {
     return 1
 }
 
-export fun curlssh_auth_password() -> i32 {
+export fun CCurlsshAuthPassword() -> i32 {
     return 2
 }
 
-export fun curlssh_auth_host() -> i32 {
+export fun CCurlsshAuthHost() -> i32 {
     return 4
 }
 
-export fun curlssh_auth_keyboard() -> i32 {
+export fun CCurlsshAuthKeyboard() -> i32 {
     return 8
 }
 
-export fun curlssh_auth_agent() -> i32 {
+export fun CCurlsshAuthAgent() -> i32 {
     return 16
 }
 
-export fun curlssh_auth_gssapi() -> i32 {
+export fun CCurlsshAuthGssapi() -> i32 {
     return 32
 }
 
-export fun curlgssapi_delegation_none() -> i32 {
+export fun CCurlgssapiDelegationNone() -> i32 {
     return 0
 }
 
-export fun curlgssapi_delegation_policy_flag() -> i32 {
+export fun CCurlgssapiDelegationPolicyFlag() -> i32 {
     return 1
 }
 
-export fun curlgssapi_delegation_flag() -> i32 {
+export fun CCurlgssapiDelegationFlag() -> i32 {
     return 2
 }
 
-export fun curl_error_size() -> i32 {
+export fun CCurlErrorSize() -> i32 {
     return 256
 }
 
-export fun curlusessl_none() -> i32 {
+export fun CCurlusesslNone() -> i32 {
     return 0
 }
 
-export fun curlusessl_try() -> i32 {
+export fun CCurlusesslTry() -> i32 {
     return 1
 }
 
-export fun curlusessl_control() -> i32 {
+export fun CCurlusesslControl() -> i32 {
     return 2
 }
 
-export fun curlusessl_all() -> i32 {
+export fun CCurlusesslAll() -> i32 {
     return 3
 }
 
-export fun curlsslopt_allow_beast() -> i32 {
+export fun CCurlssloptAllowBeast() -> i32 {
     return 1
 }
 
-export fun curlsslopt_no_revoke() -> i32 {
+export fun CCurlssloptNoRevoke() -> i32 {
     return 2
 }
 
-export fun curlsslopt_no_partialchain() -> i32 {
+export fun CCurlssloptNoPartialchain() -> i32 {
     return 4
 }
 
-export fun curlsslopt_revoke_best_effort() -> i32 {
+export fun CCurlssloptRevokeBestEffort() -> i32 {
     return 8
 }
 
-export fun curlsslopt_native_ca() -> i32 {
+export fun CCurlssloptNativeCa() -> i32 {
     return 16
 }
 
-export fun curlsslopt_auto_client_cert() -> i32 {
+export fun CCurlssloptAutoClientCert() -> i32 {
     return 32
 }
 
-export fun curlsslopt_earlydata() -> i32 {
+export fun CCurlssloptEarlydata() -> i32 {
     return 64
 }
 
-export fun curl_het_default() -> i32 {
+export fun CCurlHetDefault() -> i32 {
     return 200
 }
 
-export fun curl_upkeep_interval_default() -> i32 {
+export fun CCurlUpkeepIntervalDefault() -> i32 {
     return 60000
 }
 
-export fun curlftpssl_last() -> i32 {
+export fun CCurlftpsslLast() -> i32 {
     return 4
 }
 
-export fun curlftpssl_ccc_none() -> i32 {
+export fun CCurlftpsslCccNone() -> i32 {
     return 0
 }
 
-export fun curlftpssl_ccc_passive() -> i32 {
+export fun CCurlftpsslCccPassive() -> i32 {
     return 1
 }
 
-export fun curlftpssl_ccc_active() -> i32 {
+export fun CCurlftpsslCccActive() -> i32 {
     return 2
 }
 
-export fun curlftpauth_default() -> i32 {
+export fun CCurlftpauthDefault() -> i32 {
     return 0
 }
 
-export fun curlftpauth_ssl() -> i32 {
+export fun CCurlftpauthSsl() -> i32 {
     return 1
 }
 
-export fun curlftpauth_tls() -> i32 {
+export fun CCurlftpauthTLS() -> i32 {
     return 2
 }
 
-export fun curlftp_create_dir_none() -> i32 {
+export fun CCurlftpCreateDirNone() -> i32 {
     return 0
 }
 
-export fun curlftp_create_dir() -> i32 {
+export fun CCurlftpCreateDir() -> i32 {
     return 1
 }
 
-export fun curlftp_create_dir_retry() -> i32 {
+export fun CCurlftpCreateDirRetry() -> i32 {
     return 2
 }
 
-export fun curlftpmethod_default() -> i32 {
+export fun CCurlftpmethodDefault() -> i32 {
     return 0
 }
 
-export fun curlftpmethod_multicwd() -> i32 {
+export fun CCurlftpmethodMulticwd() -> i32 {
     return 1
 }
 
-export fun curlftpmethod_nocwd() -> i32 {
+export fun CCurlftpmethodNocwd() -> i32 {
     return 2
 }
 
-export fun curlftpmethod_singlecwd() -> i32 {
+export fun CCurlftpmethodSinglecwd() -> i32 {
     return 3
 }
 
-export fun curlheader_unified() -> i32 {
+export fun CCurlheaderUnified() -> i32 {
     return 0
 }
 
-export fun curlheader_separate() -> i32 {
+export fun CCurlheaderSeparate() -> i32 {
     return 1
 }
 
-export fun curlaltsvc_readonlyfile() -> i32 {
+export fun CCurlaltsvcReadonlyfile() -> i32 {
     return 4
 }
 
-export fun curlaltsvc_h1() -> i32 {
+export fun CCurlaltsvcH1() -> i32 {
     return 8
 }
 
-export fun curlaltsvc_h2() -> i32 {
+export fun CCurlaltsvcH2() -> i32 {
     return 16
 }
 
-export fun curlaltsvc_h3() -> i32 {
+export fun CCurlaltsvcH3() -> i32 {
     return 32
 }
 
-export fun curlulflag_answered() -> i32 {
+export fun CCurlulflagAnswered() -> i32 {
     return 1
 }
 
-export fun curlulflag_deleted() -> i32 {
+export fun CCurlulflagDeleted() -> i32 {
     return 2
 }
 
-export fun curlulflag_draft() -> i32 {
+export fun CCurlulflagDraft() -> i32 {
     return 4
 }
 
-export fun curlulflag_flagged() -> i32 {
+export fun CCurlulflagFlagged() -> i32 {
     return 8
 }
 
-export fun curlulflag_seen() -> i32 {
+export fun CCurlulflagSeen() -> i32 {
     return 16
 }
 
-export fun curlhsts_enable() -> i32 {
+export fun CCurlhstsEnable() -> i32 {
     return 1
 }
 
-export fun curlhsts_readonlyfile() -> i32 {
+export fun CCurlhstsReadonlyfile() -> i32 {
     return 2
 }
 
-export fun curlproto_http() -> i32 {
+export fun CCurlprotoHTTP() -> i32 {
     return 1
 }
 
-export fun curlproto_https() -> i32 {
+export fun CCurlprotoHTTPS() -> i32 {
     return 2
 }
 
-export fun curlproto_ftp() -> i32 {
+export fun CCurlprotoFtp() -> i32 {
     return 4
 }
 
-export fun curlproto_ftps() -> i32 {
+export fun CCurlprotoFtps() -> i32 {
     return 8
 }
 
-export fun curlproto_scp() -> i32 {
+export fun CCurlprotoScp() -> i32 {
     return 16
 }
 
-export fun curlproto_sftp() -> i32 {
+export fun CCurlprotoSftp() -> i32 {
     return 32
 }
 
-export fun curlproto_telnet() -> i32 {
+export fun CCurlprotoTelnet() -> i32 {
     return 64
 }
 
-export fun curlproto_ldap() -> i32 {
+export fun CCurlprotoLdap() -> i32 {
     return 128
 }
 
-export fun curlproto_ldaps() -> i32 {
+export fun CCurlprotoLdaps() -> i32 {
     return 256
 }
 
-export fun curlproto_dict() -> i32 {
+export fun CCurlprotoDict() -> i32 {
     return 512
 }
 
-export fun curlproto_file() -> i32 {
+export fun CCurlprotoFile() -> i32 {
     return 1024
 }
 
-export fun curlproto_tftp() -> i32 {
+export fun CCurlprotoTftp() -> i32 {
     return 2048
 }
 
-export fun curlproto_imap() -> i32 {
+export fun CCurlprotoImap() -> i32 {
     return 4096
 }
 
-export fun curlproto_imaps() -> i32 {
+export fun CCurlprotoImaps() -> i32 {
     return 8192
 }
 
-export fun curlproto_pop3() -> i32 {
+export fun CCurlprotoPop3() -> i32 {
     return 16384
 }
 
-export fun curlproto_pop3s() -> i32 {
+export fun CCurlprotoPop3s() -> i32 {
     return 32768
 }
 
-export fun curlproto_smtp() -> i32 {
+export fun CCurlprotoSmtp() -> i32 {
     return 65536
 }
 
-export fun curlproto_smtps() -> i32 {
+export fun CCurlprotoSmtps() -> i32 {
     return 131072
 }
 
-export fun curlproto_rtsp() -> i32 {
+export fun CCurlprotoRtsp() -> i32 {
     return 262144
 }
 
-export fun curlproto_rtmp() -> i32 {
+export fun CCurlprotoRtmp() -> i32 {
     return 524288
 }
 
-export fun curlproto_rtmpt() -> i32 {
+export fun CCurlprotoRtmpt() -> i32 {
     return 1048576
 }
 
-export fun curlproto_rtmpe() -> i32 {
+export fun CCurlprotoRtmpe() -> i32 {
     return 2097152
 }
 
-export fun curlproto_rtmpte() -> i32 {
+export fun CCurlprotoRtmpte() -> i32 {
     return 4194304
 }
 
-export fun curlproto_rtmps() -> i32 {
+export fun CCurlprotoRtmps() -> i32 {
     return 8388608
 }
 
-export fun curlproto_rtmpts() -> i32 {
+export fun CCurlprotoRtmpts() -> i32 {
     return 16777216
 }
 
-export fun curlproto_gopher() -> i32 {
+export fun CCurlprotoGopher() -> i32 {
     return 33554432
 }
 
-export fun curlproto_smb() -> i32 {
+export fun CCurlprotoSmb() -> i32 {
     return 67108864
 }
 
-export fun curlproto_smbs() -> i32 {
+export fun CCurlprotoSmbs() -> i32 {
     return 134217728
 }
 
-export fun curlproto_mqtt() -> i32 {
+export fun CCurlprotoMqtt() -> i32 {
     return 268435456
 }
 
-export fun curlproto_gophers() -> i32 {
+export fun CCurlprotoGophers() -> i32 {
     return 536870912
 }
 
-export fun curlopttype_long() -> i32 {
+export fun CCurlopttypeLong() -> i32 {
     return 0
 }
 
-export fun curlopttype_objectpoint() -> i32 {
+export fun CCurlopttypeObjectpoint() -> i32 {
     return 10000
 }
 
-export fun curlopttype_functionpoint() -> i32 {
+export fun CCurlopttypeFunctionpoint() -> i32 {
     return 20000
 }
 
-export fun curlopttype_off_t() -> i32 {
+export fun CCurlopttypeOffT() -> i32 {
     return 30000
 }
 
-export fun curlopttype_blob() -> i32 {
+export fun CCurlopttypeBlob() -> i32 {
     return 40000
 }
 
-export fun curlopt_progressdata() -> i32 {
+export fun CCurloptProgressdata() -> i32 {
     return 10057
 }
 
-export fun curlopt_post301() -> i32 {
+export fun CCurloptPost301() -> i32 {
     return 161
 }
 
-export fun curlopt_sslkeypasswd() -> i32 {
+export fun CCurloptSslkeypasswd() -> i32 {
     return 10026
 }
 
-export fun curlopt_ftpappend() -> i32 {
+export fun CCurloptFtpappend() -> i32 {
     return 50
 }
 
-export fun curlopt_ftplistonly() -> i32 {
+export fun CCurloptFtplistonly() -> i32 {
     return 48
 }
 
-export fun curlopt_ftp_ssl() -> i32 {
+export fun CCurloptFtpSsl() -> i32 {
     return 119
 }
 
-export fun curlopt_sslcertpasswd() -> i32 {
+export fun CCurloptSslcertpasswd() -> i32 {
     return 10026
 }
 
-export fun curlopt_krb4level() -> i32 {
+export fun CCurloptKrb4level() -> i32 {
     return 10063
 }
 
-export fun curlopt_ftp_response_timeout() -> i32 {
+export fun CCurloptFtpResponseTimeout() -> i32 {
     return 112
 }
 
-export fun curlopt_mail_rcpt_alllowfails() -> i32 {
+export fun CCurloptMailRcptAlllowfails() -> i32 {
     return 290
 }
 
-export fun curl_ipresolve_whatever() -> i32 {
+export fun CCurlIpresolveWhatever() -> i32 {
     return 0
 }
 
-export fun curl_ipresolve_v4() -> i32 {
+export fun CCurlIpresolveV4() -> i32 {
     return 1
 }
 
-export fun curl_ipresolve_v6() -> i32 {
+export fun CCurlIpresolveV6() -> i32 {
     return 2
 }
 
-export fun curlopt_rtspheader() -> i32 {
+export fun CCurloptRtspheader() -> i32 {
     return 10023
 }
 
-export fun curl_http_version_none() -> i32 {
+export fun CCurlHTTPVersionNone() -> i32 {
     return 0
 }
 
-export fun curl_http_version_1_0() -> i32 {
+export fun CCurlHTTPVersion10() -> i32 {
     return 1
 }
 
-export fun curl_http_version_1_1() -> i32 {
+export fun CCurlHTTPVersion11() -> i32 {
     return 2
 }
 
-export fun curl_http_version_2_0() -> i32 {
+export fun CCurlHTTPVersion20() -> i32 {
     return 3
 }
 
-export fun curl_http_version_2tls() -> i32 {
+export fun CCurlHTTPVersion2TLS() -> i32 {
     return 4
 }
 
-export fun curl_http_version_2_prior_knowledge() -> i32 {
+export fun CCurlHTTPVersion2PriorKnowledge() -> i32 {
     return 5
 }
 
-export fun curl_http_version_3() -> i32 {
+export fun CCurlHTTPVersion3() -> i32 {
     return 30
 }
 
-export fun curl_http_version_3only() -> i32 {
+export fun CCurlHTTPVersion3ONLY() -> i32 {
     return 31
 }
 
-export fun curl_http_version_last() -> i32 {
+export fun CCurlHTTPVersionLast() -> i32 {
     return 32
 }
 
-export fun curl_rtspreq_none() -> i32 {
+export fun CCurlRtspreqNone() -> i32 {
     return 0
 }
 
-export fun curl_rtspreq_options() -> i32 {
+export fun CCurlRtspreqOptions() -> i32 {
     return 1
 }
 
-export fun curl_rtspreq_describe() -> i32 {
+export fun CCurlRtspreqDescribe() -> i32 {
     return 2
 }
 
-export fun curl_rtspreq_announce() -> i32 {
+export fun CCurlRtspreqAnnounce() -> i32 {
     return 3
 }
 
-export fun curl_rtspreq_setup() -> i32 {
+export fun CCurlRtspreqSetup() -> i32 {
     return 4
 }
 
-export fun curl_rtspreq_play() -> i32 {
+export fun CCurlRtspreqPlay() -> i32 {
     return 5
 }
 
-export fun curl_rtspreq_pause() -> i32 {
+export fun CCurlRtspreqPause() -> i32 {
     return 6
 }
 
-export fun curl_rtspreq_teardown() -> i32 {
+export fun CCurlRtspreqTeardown() -> i32 {
     return 7
 }
 
-export fun curl_rtspreq_get_parameter() -> i32 {
+export fun CCurlRtspreqGetParameter() -> i32 {
     return 8
 }
 
-export fun curl_rtspreq_set_parameter() -> i32 {
+export fun CCurlRtspreqSetParameter() -> i32 {
     return 9
 }
 
-export fun curl_rtspreq_record() -> i32 {
+export fun CCurlRtspreqRecord() -> i32 {
     return 10
 }
 
-export fun curl_rtspreq_receive() -> i32 {
+export fun CCurlRtspreqReceive() -> i32 {
     return 11
 }
 
-export fun curl_rtspreq_last() -> i32 {
+export fun CCurlRtspreqLast() -> i32 {
     return 12
 }
 
-export fun curl_netrc_ignored() -> i32 {
+export fun CCurlNetrcIgnored() -> i32 {
     return 0
 }
 
-export fun curl_netrc_optional() -> i32 {
+export fun CCurlNetrcOptional() -> i32 {
     return 1
 }
 
-export fun curl_netrc_required() -> i32 {
+export fun CCurlNetrcRequired() -> i32 {
     return 2
 }
 
-export fun curl_sslversion_default() -> i32 {
+export fun CCurlSslversionDefault() -> i32 {
     return 0
 }
 
-export fun curl_sslversion_tlsv1() -> i32 {
+export fun CCurlSslversionTlsv1() -> i32 {
     return 1
 }
 
-export fun curl_sslversion_sslv2() -> i32 {
+export fun CCurlSslversionSslv2() -> i32 {
     return 2
 }
 
-export fun curl_sslversion_sslv3() -> i32 {
+export fun CCurlSslversionSslv3() -> i32 {
     return 3
 }
 
-export fun curl_sslversion_tlsv1_0() -> i32 {
+export fun CCurlSslversionTlsv10() -> i32 {
     return 4
 }
 
-export fun curl_sslversion_tlsv1_1() -> i32 {
+export fun CCurlSslversionTlsv11() -> i32 {
     return 5
 }
 
-export fun curl_sslversion_tlsv1_2() -> i32 {
+export fun CCurlSslversionTlsv12() -> i32 {
     return 6
 }
 
-export fun curl_sslversion_tlsv1_3() -> i32 {
+export fun CCurlSslversionTlsv13() -> i32 {
     return 7
 }
 
-export fun curl_sslversion_last() -> i32 {
+export fun CCurlSslversionLast() -> i32 {
     return 8
 }
 
-export fun curl_sslversion_max_none() -> i32 {
+export fun CCurlSslversionMaxNone() -> i32 {
     return 0
 }
 
-export fun curl_tlsauth_none() -> i32 {
+export fun CCurlTlsauthNone() -> i32 {
     return 0
 }
 
-export fun curl_tlsauth_srp() -> i32 {
+export fun CCurlTlsauthSrp() -> i32 {
     return 1
 }
 
-export fun curl_redir_get_all() -> i32 {
+export fun CCurlRedirGetAll() -> i32 {
     return 0
 }
 
-export fun curl_redir_post_301() -> i32 {
+export fun CCurlRedirPost301() -> i32 {
     return 1
 }
 
-export fun curl_redir_post_302() -> i32 {
+export fun CCurlRedirPost302() -> i32 {
     return 2
 }
 
-export fun curl_redir_post_303() -> i32 {
+export fun CCurlRedirPost303() -> i32 {
     return 4
 }
 
-export fun curl_timecond_none() -> i32 {
+export fun CCurlTimecondNone() -> i32 {
     return 0
 }
 
-export fun curl_timecond_ifmodsince() -> i32 {
+export fun CCurlTimecondIfmodsince() -> i32 {
     return 1
 }
 
-export fun curl_timecond_ifunmodsince() -> i32 {
+export fun CCurlTimecondIfunmodsince() -> i32 {
     return 2
 }
 
-export fun curl_timecond_lastmod() -> i32 {
+export fun CCurlTimecondLastmod() -> i32 {
     return 3
 }
 
-export fun curlmimeopt_formescape() -> i32 {
+export fun CCurlmimeoptFormescape() -> i32 {
     return 1
 }
 
-export fun curlinfo_string() -> i32 {
+export fun CCurlinfoString() -> i32 {
     return 1048576
 }
 
-export fun curlinfo_long() -> i32 {
+export fun CCurlinfoLong() -> i32 {
     return 2097152
 }
 
-export fun curlinfo_double() -> i32 {
+export fun CCurlinfoDouble() -> i32 {
     return 3145728
 }
 
-export fun curlinfo_slist() -> i32 {
+export fun CCurlinfoSlist() -> i32 {
     return 4194304
 }
 
-export fun curlinfo_ptr() -> i32 {
+export fun CCurlinfoPtr() -> i32 {
     return 4194304
 }
 
-export fun curlinfo_socket() -> i32 {
+export fun CCurlinfoSocket() -> i32 {
     return 5242880
 }
 
-export fun curlinfo_off_t() -> i32 {
+export fun CCurlinfoOffT() -> i32 {
     return 6291456
 }
 
-export fun curlinfo_mask() -> i32 {
+export fun CCurlinfoMask() -> i32 {
     return 1048575
 }
 
-export fun curlinfo_typemask() -> i32 {
+export fun CCurlinfoTypemask() -> i32 {
     return 15728640
 }
 
-export fun curlinfo_http_code() -> i32 {
+export fun CCurlinfoHTTPCode() -> i32 {
     return 2097154
 }
 
-export fun curl_global_ssl() -> i32 {
+export fun CCurlGlobalSsl() -> i32 {
     return 1
 }
 
-export fun curl_global_win32() -> i32 {
+export fun CCurlGlobalWin32() -> i32 {
     return 2
 }
 
-export fun curl_global_nothing() -> i32 {
+export fun CCurlGlobalNothing() -> i32 {
     return 0
 }
 
-export fun curl_global_ack_eintr() -> i32 {
+export fun CCurlGlobalAckEintr() -> i32 {
     return 4
 }
 
-export fun curlversion_now() -> i32 {
+export fun CCurlversionNow() -> i32 {
     return 11
 }
 
-export fun curl_version_ipv6() -> i32 {
+export fun CCurlVersionIPV6() -> i32 {
     return 1
 }
 
-export fun curl_version_kerberos4() -> i32 {
+export fun CCurlVersionKerberos4() -> i32 {
     return 2
 }
 
-export fun curl_version_ssl() -> i32 {
+export fun CCurlVersionSsl() -> i32 {
     return 4
 }
 
-export fun curl_version_libz() -> i32 {
+export fun CCurlVersionLibz() -> i32 {
     return 8
 }
 
-export fun curl_version_ntlm() -> i32 {
+export fun CCurlVersionNtlm() -> i32 {
     return 16
 }
 
-export fun curl_version_gssnegotiate() -> i32 {
+export fun CCurlVersionGssnegotiate() -> i32 {
     return 32
 }
 
-export fun curl_version_debug() -> i32 {
+export fun CCurlVersionDebug() -> i32 {
     return 64
 }
 
-export fun curl_version_asynchdns() -> i32 {
+export fun CCurlVersionAsynchdns() -> i32 {
     return 128
 }
 
-export fun curl_version_spnego() -> i32 {
+export fun CCurlVersionSpnego() -> i32 {
     return 256
 }
 
-export fun curl_version_largefile() -> i32 {
+export fun CCurlVersionLargefile() -> i32 {
     return 512
 }
 
-export fun curl_version_idn() -> i32 {
+export fun CCurlVersionIdn() -> i32 {
     return 1024
 }
 
-export fun curl_version_sspi() -> i32 {
+export fun CCurlVersionSspi() -> i32 {
     return 2048
 }
 
-export fun curl_version_conv() -> i32 {
+export fun CCurlVersionConv() -> i32 {
     return 4096
 }
 
-export fun curl_version_curldebug() -> i32 {
+export fun CCurlVersionCurldebug() -> i32 {
     return 8192
 }
 
-export fun curl_version_tlsauth_srp() -> i32 {
+export fun CCurlVersionTlsauthSrp() -> i32 {
     return 16384
 }
 
-export fun curl_version_ntlm_wb() -> i32 {
+export fun CCurlVersionNtlmWb() -> i32 {
     return 32768
 }
 
-export fun curl_version_http2() -> i32 {
+export fun CCurlVersionHTTP2() -> i32 {
     return 65536
 }
 
-export fun curl_version_gssapi() -> i32 {
+export fun CCurlVersionGssapi() -> i32 {
     return 131072
 }
 
-export fun curl_version_kerberos5() -> i32 {
+export fun CCurlVersionKerberos5() -> i32 {
     return 262144
 }
 
-export fun curl_version_unix_sockets() -> i32 {
+export fun CCurlVersionUnixSockets() -> i32 {
     return 524288
 }
 
-export fun curl_version_psl() -> i32 {
+export fun CCurlVersionPsl() -> i32 {
     return 1048576
 }
 
-export fun curl_version_https_proxy() -> i32 {
+export fun CCurlVersionHTTPSProxy() -> i32 {
     return 2097152
 }
 
-export fun curl_version_multi_ssl() -> i32 {
+export fun CCurlVersionMultiSsl() -> i32 {
     return 4194304
 }
 
-export fun curl_version_brotli() -> i32 {
+export fun CCurlVersionBrotli() -> i32 {
     return 8388608
 }
 
-export fun curl_version_altsvc() -> i32 {
+export fun CCurlVersionAltsvc() -> i32 {
     return 16777216
 }
 
-export fun curl_version_http3() -> i32 {
+export fun CCurlVersionHTTP3() -> i32 {
     return 33554432
 }
 
-export fun curl_version_zstd() -> i32 {
+export fun CCurlVersionZstd() -> i32 {
     return 67108864
 }
 
-export fun curl_version_unicode() -> i32 {
+export fun CCurlVersionUnicode() -> i32 {
     return 134217728
 }
 
-export fun curl_version_hsts() -> i32 {
+export fun CCurlVersionHsts() -> i32 {
     return 268435456
 }
 
-export fun curl_version_gsasl() -> i32 {
+export fun CCurlVersionGsasl() -> i32 {
     return 536870912
 }
 
-export fun curl_version_threadsafe() -> i32 {
+export fun CCurlVersionThreadsafe() -> i32 {
     return 1073741824
 }
 
-export fun curlpause_recv() -> i32 {
+export fun CCurlpauseRecv() -> i32 {
     return 1
 }
 
-export fun curlpause_recv_cont() -> i32 {
+export fun CCurlpauseRecvCont() -> i32 {
     return 0
 }
 
-export fun curlpause_send() -> i32 {
+export fun CCurlpauseSend() -> i32 {
     return 4
 }
 
-export fun curlpause_send_cont() -> i32 {
+export fun CCurlpauseSendCont() -> i32 {
     return 0
 }
 

@@ -13,7 +13,7 @@ management -- no C compiler or system GLFW needed.
   insbind from `GLFW/glfw3.h` with `-DGLFW_INCLUDE_NONE`; do not hand-edit.
 - `src/window.ins` - the idiomatic RAII wrapper (`import ecx::glfw::window`):
   refcounted `window.init()/terminate()`, self-destroying `window.Window`,
-  `window.create/create_hidden/poll/wait_events`. Hand-maintained.
+  `window.create/createHidden/poll/waitEvents`. Hand-maintained.
 - `bin/<target>/` - vendored binaries. Currently
   `bin/x86_64_windows/glfw3.dll` (MSVC `/MT`; no VC++ runtime dependency).
 
@@ -26,8 +26,8 @@ it does not cover.
   So are function pointers (`GLFWglproc`) and every `GLFW*fun` callback
   typedef.
 - C strings are `text` (const) or `u8*` (mutable).
-- Constants are zero-argument functions: `glfw.glfw_visible()`,
-  `glfw.glfw_key_escape()`, `glfw.glfw_not_initialized()`, ... (hundreds of
+- Constants are zero-argument functions: `glfw.CGLFWVisible()`,
+  `glfw.CGLFWKeyEscape()`, `glfw.CGLFWNotInitialized()`, ... (hundreds of
   them -- key codes, button/hat/joystick codes, window-hint names and values).
 - Callbacks into Insty work: pass `cast<u64>(&my_fn)` to the
   `glfwSet*Callback(u64)` functions; the Insty function is invoked from C

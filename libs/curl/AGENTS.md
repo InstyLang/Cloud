@@ -32,25 +32,25 @@ import ecx::curl::curlshim
 u64 h = curl.curl_easy_init()
 i32 rc = 0
 unsafe {
-    rc = curlshim.insty_setopt_str(h, curl.curlopt_url(), "https://example.com")
-    rc = curlshim.insty_setopt_ptr(h, curl.curlopt_writefunction(),
-                                   cast<void*>(&on_write))
+    rc = curlshim.insty_setopt_str(h, cast<i32>(CCurloptURL), "https://example.com")
+    rc = curlshim.insty_setopt_ptr(h, cast<i32>(CCurloptWritefunction),
+                                   cast<void*>(&onWrite))
     rc = curl.curl_easy_perform(h)
     i32 code = 0
-    rc = curlshim.insty_getinfo_long(h, curl.curlinfo_response_code(), &code)
+    rc = curlshim.insty_getinfo_long(h, cast<i32>(CCurlinfoResponseCode), &code)
 }
 ```
 
 ## Conventions (from insbind, mirroring windows::*/unix::*)
 
 - `CURL*`/`CURLM*`/`CURLSH*` are `void*` (curl 8.x typedefs them as `void`).
-  `curl_slist*` is a real struct. Callbacks (`curl_write_callback`,
+  `CurlSlist*` is a real struct. Callbacks (`curl_write_callback`,
   `curl_read_callback`, progress/seek/debug/socket callbacks) are `u64`;
   pass `cast<u64>(&fn)` or `cast<void*>(&fn)` to `_ptr` shim slots.
 - C strings are `text` (const) or `u8*` (mutable).
 - Constants are zero-argument functions: `curl.curle_ok()`,
-  `curl.curlopt_url()`, `curl.curlinfo_response_code()`, ...
-- The write/read callback ABI: `fun on_write(u8* ptr, u64 size, u64 nmemb,
+  `cast<i32>(CCurloptURL)`, `cast<i32>(CCurlinfoResponseCode)`, ...
+- The write/read callback ABI: `fun onWrite(u8* ptr, u64 size, u64 nmemb,
   void* ud) -> u64`, return `size * nmemb` (see the consumer demo).
 
 ## Regenerating the bindings

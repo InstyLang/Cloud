@@ -5,8 +5,8 @@ module mathx
 // Public functions are prefixed `mathx_` so they never collide with functions
 // from other imported modules.
 
-// Greatest common divisor (Euclid). mathx_gcd(0, 0) == 0.
-fun mathx_gcd(i64 a, i64 b) -> i64 {
+// Greatest common divisor (Euclid). mathxGcd(0, 0) == 0.
+fun mathxGcd(i64 a, i64 b) -> i64 {
     i64 x = a
     i64 y = b
     if x < 0 {
@@ -23,15 +23,15 @@ fun mathx_gcd(i64 a, i64 b) -> i64 {
     return x
 }
 
-// Least common multiple. mathx_lcm(0, n) == 0.
-fun mathx_lcm(i64 a, i64 b) -> i64 {
+// Least common multiple. mathxLcm(0, n) == 0.
+fun mathxLcm(i64 a, i64 b) -> i64 {
     if a == 0 {
         return 0
     }
     if b == 0 {
         return 0
     }
-    i64 g = mathx_gcd(a, b)
+    i64 g = mathxGcd(a, b)
     i64 r = (a / g) * b
     if r < 0 {
         return 0 - r
@@ -40,7 +40,7 @@ fun mathx_lcm(i64 a, i64 b) -> i64 {
 }
 
 // n! for n >= 0; n < 0 yields 0. Overflows silently past 20! in i64.
-fun mathx_factorial(i64 n) -> i64 {
+fun mathxFactorial(i64 n) -> i64 {
     if n < 0 {
         return 0
     }
@@ -54,7 +54,7 @@ fun mathx_factorial(i64 n) -> i64 {
 }
 
 // True when n is prime. Negatives, 0 and 1 are not prime.
-fun mathx_is_prime(i64 n) -> bool {
+fun mathxIsPrime(i64 n) -> bool {
     if n < 2 {
         return false
     }
@@ -75,7 +75,7 @@ fun mathx_is_prime(i64 n) -> bool {
 }
 
 // Integer square root: largest r with r*r <= n. n < 0 yields 0.
-fun mathx_isqrt(i64 n) -> i64 {
+fun mathxIsqrt(i64 n) -> i64 {
     if n < 0 {
         return 0
     }
@@ -87,7 +87,7 @@ fun mathx_isqrt(i64 n) -> i64 {
 }
 
 // Modular exponentiation: (base^exp) mod m. exp < 0 or m <= 0 yields 0.
-fun mathx_pow_mod(i64 base, i64 exp, i64 m) -> i64 {
+fun mathxPowMod(i64 base, i64 exp, i64 m) -> i64 {
     if exp < 0 {
         return 0
     }
@@ -108,7 +108,7 @@ fun mathx_pow_mod(i64 base, i64 exp, i64 m) -> i64 {
 }
 
 // True when n is a power of two (n > 0).
-fun mathx_is_pow2(i64 n) -> bool {
+fun mathxIsPow2(i64 n) -> bool {
     if n <= 0 {
         return false
     }

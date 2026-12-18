@@ -27,9 +27,9 @@ it does not cover.
   `sqlite3** ppDb` become `u64*`.
 - C strings are `text` (const) or `u8*` (mutable). `sqlite3_column_text`
   returns `u8*` (UTF-8; treat as read-only).
-- Constants are zero-argument functions: `sqlite3.sqlite_ok()`,
-  `sqlite3.sqlite_row()`, `sqlite3.sqlite_done()`,
-  `sqlite3.sqlite_open_readwrite()`, ...
+- Constants are zero-argument functions: `sqlite3.CSqliteOk()`,
+  `sqlite3.CSqliteRow()`, `sqlite3.CSqliteDone()`,
+  `sqlite3.CSqliteOpenReadwrite()`, ...
 - Callbacks (`sqlite3_exec`'s row callback, collation/busy/progress
   handlers, hooks) are `u64`: pass `cast<u64>(&my_fn)` with a C-compatible
   signature; the Insty function is invoked from C (see the consumer demo).

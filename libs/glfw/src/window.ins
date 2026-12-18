@@ -9,7 +9,7 @@
 //   if window.init() == 0 { return 1 }
 //   window.Window w
 //   if !window.create(&w, 640, 480, "hello") { return 2 }
-//   while !window.should_close(&w) {
+//   while !window.shouldClose(&w) {
 //       window.poll()
 //       window.swap(&w)
 //   }
@@ -20,13 +20,13 @@ module window
 
 import ecx::glfw
 
-i32 g_init_count = 0
+i32 gInitCount = 0
 
 // Initializes GLFW on the first call and bumps a reference count. Returns
 // the raw glfwInit result on the first call, 1 when already initialized.
 export fun init() -> i32 {
-    if g_init_count > 0 {
-        g_init_count = g_init_count + 1
+    if gInitCount > 0 {
+        gInitCount = gInitCount + 1
         return 1
     }
     i32 rc = 0
@@ -34,16 +34,16 @@ export fun init() -> i32 {
         rc = glfw.glfwInit()
     }
     if rc != 0 {
-        g_init_count = 1
+        gInitCount = 1
     }
     return rc
 }
 
 // Drops one reference; calls glfwTerminate when the last one goes away.
 export fun terminate() -> void {
-    g_init_count = g_init_count - 1
-    if g_init_count <= 0 {
-        g_init_count = 0
+    gInitCount = gInitCount - 1
+    if gInitCount <= 0 {
+        gInitCount = 0
         unsafe {
             glfw.glfwTerminate()
         }
@@ -66,7 +66,7 @@ export class Window {
         }
     }
 
-    fun should_close() -> bool {
+    fun shouldClose() -> bool {
         i32 v = 1
         unsafe {
             v = glfw.glfwWindowShouldClose(this.handle)
@@ -74,7 +74,7 @@ export class Window {
         return v != 0
     }
 
-    fun set_should_close(bool value) -> void {
+    fun setShouldClose(bool value) -> void {
         unsafe {
             glfw.glfwSetWindowShouldClose(this.handle, cast<i32>(value))
         }
@@ -86,7 +86,7 @@ export class Window {
         }
     }
 
-    fun make_context_current() -> void {
+    fun makeContextCurrent() -> void {
         unsafe {
             glfw.glfwMakeContextCurrent(this.handle)
         }
@@ -102,9 +102,9 @@ export fun create(Window* w, i32 width, i32 height, text title) -> bool {
 }
 
 // Same, but the window is never shown (headless runs, CI, offscreen tests).
-export fun create_hidden(Window* w, i32 width, i32 height, text title) -> bool {
+export fun createHidden(Window* w, i32 width, i32 height, text title) -> bool {
     unsafe {
-        glfw.glfwWindowHint(glfw.glfw_visible(), 0)
+        glfw.glfwWindowHint(glfw.CGLFWVisible(), 0)
     }
     return create(w, width, height, title)
 }
@@ -115,7 +115,7 @@ export fun poll() -> void {
     }
 }
 
-export fun wait_events() -> void {
+export fun waitEvents() -> void {
     unsafe {
         glfw.glfwWaitEvents()
     }

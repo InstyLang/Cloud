@@ -37,7 +37,7 @@ unsafe {
     f32 a = 1.0
     fnCall<void>(cc, r, g, b, a)
     u64 cl = wglGetProcAddress("glClear")
-    fnCall<void>(cl, gl.gl_color_buffer_bit())
+    fnCall<void>(cl, gl.CGLColorBufferBit())
 }
 ```
 
@@ -50,8 +50,8 @@ overhead mattering (it does not).
 
 - GL scalar types map 1:1 (GLenum u32, GLint i32, GLfloat f32, GLchar i8,
   GLsizeiptr i64, GLuint64 u64, ...).
-- Constants are zero-argument functions: `gl.gl_triangles()`,
-  `gl.gl_color_buffer_bit()`, `gl.gl_texture0()`, `gl.gl_compile_status()`.
+- Constants are zero-argument functions: `gl.CGLTriangles()`,
+  `gl.CGLColorBufferBit()`, `gl.CGLTexture0()`, `gl.CGLCompileStatus()`.
 
 ## Regenerating the bindings
 

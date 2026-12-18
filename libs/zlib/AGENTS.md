@@ -21,7 +21,7 @@ needs no C compiler, no system zlib, and nothing installed beyond `cloud`.
 - Opaque handles and function pointers are `u64` (e.g. `state`, `zalloc`).
 - C strings are `text` (const) or `u8*` (mutable). Built with `-DZLIB_CONST`,
   so `z_const` is const: `msg` is `text`.
-- Constants are zero-argument functions: `zlib.z_ok()`, `zlib.z_stream_end()`.
+- Constants are zero-argument functions: `zlib.CZOk()`, `zlib.CZStreamEnd()`.
 - Variadic functions (e.g. `gzprintf`) and extern globals are skipped by
   design (shim territory); `static inline` is not linkable and also skipped.
 

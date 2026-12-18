@@ -39,15 +39,15 @@ export extern fun [dll("sqlite3.dll")] sqlite3_close_v2(u64 _a0) -> i32
 
 export extern fun [dll("sqlite3.dll")] sqlite3_exec(u64 _a0, text sql, u64 callback, void* _a3, u8** errmsg) -> i32
 
-// typedef sqlite3_file = sqlite3_file
+// typedef Sqlite3File = Sqlite3File
 
-export struct sqlite3_file {
-    sqlite3_io_methods* pMethods
+export struct Sqlite3File {
+    Sqlite3IoMethods* pMethods
 }
 
-// typedef sqlite3_io_methods = sqlite3_io_methods
+// typedef Sqlite3IoMethods = Sqlite3IoMethods
 
-export struct sqlite3_io_methods {
+export struct Sqlite3IoMethods {
     i32 iVersion,
     u64 xClose,
     u64 xRead,
@@ -75,15 +75,15 @@ export struct sqlite3_io_methods {
 
 // typedef sqlite3_filename = text
 
-// typedef sqlite3_vfs = sqlite3_vfs
+// typedef Sqlite3Vfs = Sqlite3Vfs
 
 // typedef sqlite3_syscall_ptr = u64
 
-export struct sqlite3_vfs {
+export struct Sqlite3Vfs {
     i32 iVersion,
     i32 szOsFile,
     i32 mxPathname,
-    sqlite3_vfs* pNext,
+    Sqlite3Vfs* pNext,
     text zName,
     void* pAppData,
     u64 xOpen,
@@ -116,9 +116,9 @@ export extern fun [dll("sqlite3.dll")] sqlite3_os_end() -> i32
 
 // skipped variadic function (needs a C shim): sqlite3_db_config
 
-// typedef sqlite3_mem_methods = sqlite3_mem_methods
+// typedef Sqlite3MemMethods = Sqlite3MemMethods
 
-export struct sqlite3_mem_methods {
+export struct Sqlite3MemMethods {
     u64 xMalloc,
     u64 xFree,
     u64 xRealloc,
@@ -217,7 +217,7 @@ export extern fun [dll("sqlite3.dll")] sqlite3_filename_journal(text _a0) -> tex
 
 export extern fun [dll("sqlite3.dll")] sqlite3_filename_wal(text _a0) -> text
 
-export extern fun [dll("sqlite3.dll")] sqlite3_database_file_object(text _a0) -> sqlite3_file*
+export extern fun [dll("sqlite3.dll")] sqlite3_database_file_object(text _a0) -> Sqlite3File*
 
 export extern fun [dll("sqlite3.dll")] sqlite3_create_filename(text zDatabase, text zJournal, text zWal, i32 nParam, text* azParam) -> text
 
@@ -535,15 +535,15 @@ export extern fun [dll("sqlite3.dll")] sqlite3_cancel_auto_extension(u64 xEntryP
 
 export extern fun [dll("sqlite3.dll")] sqlite3_reset_auto_extension() -> void
 
-// typedef sqlite3_vtab = sqlite3_vtab
+// typedef Sqlite3Vtab = Sqlite3Vtab
 
-// typedef sqlite3_index_info = sqlite3_index_info
+// typedef Sqlite3IndexInfo = Sqlite3IndexInfo
 
-// typedef sqlite3_vtab_cursor = sqlite3_vtab_cursor
+// typedef Sqlite3VtabCursor = Sqlite3VtabCursor
 
-// typedef sqlite3_module = sqlite3_module
+// typedef Sqlite3Module = Sqlite3Module
 
-export struct sqlite3_module {
+export struct Sqlite3Module {
     i32 iVersion,
     u64 xCreate,
     u64 xConnect,
@@ -571,29 +571,29 @@ export struct sqlite3_module {
     u64 xIntegrity
 }
 
-export struct sqlite3_index_constraint {
+export struct Sqlite3IndexConstraint {
     i32 iColumn,
     u8 op,
     u8 usable,
     i32 iTermOffset
 }
 
-export struct sqlite3_index_orderby {
+export struct Sqlite3IndexOrderby {
     i32 iColumn,
     u8 desc
 }
 
-export struct sqlite3_index_constraint_usage {
+export struct Sqlite3IndexConstraintUsage {
     i32 argvIndex,
     u8 omit
 }
 
-export struct sqlite3_index_info {
+export struct Sqlite3IndexInfo {
     i32 nConstraint,
-    sqlite3_index_constraint* aConstraint,
+    Sqlite3IndexConstraint* aConstraint,
     i32 nOrderBy,
-    sqlite3_index_orderby* aOrderBy,
-    sqlite3_index_constraint_usage* aConstraintUsage,
+    Sqlite3IndexOrderby* aOrderBy,
+    Sqlite3IndexConstraintUsage* aConstraintUsage,
     i32 idxNum,
     u8* idxStr,
     i32 needToFreeIdxStr,
@@ -604,20 +604,20 @@ export struct sqlite3_index_info {
     u64 colUsed
 }
 
-export extern fun [dll("sqlite3.dll")] sqlite3_create_module(u64 db, text zName, sqlite3_module* p, void* pClientData) -> i32
+export extern fun [dll("sqlite3.dll")] sqlite3_create_module(u64 db, text zName, Sqlite3Module* p, void* pClientData) -> i32
 
-export extern fun [dll("sqlite3.dll")] sqlite3_create_module_v2(u64 db, text zName, sqlite3_module* p, void* pClientData, u64 xDestroy) -> i32
+export extern fun [dll("sqlite3.dll")] sqlite3_create_module_v2(u64 db, text zName, Sqlite3Module* p, void* pClientData, u64 xDestroy) -> i32
 
 export extern fun [dll("sqlite3.dll")] sqlite3_drop_modules(u64 db, text* azKeep) -> i32
 
-export struct sqlite3_vtab {
-    sqlite3_module* pModule,
+export struct Sqlite3Vtab {
+    Sqlite3Module* pModule,
     i32 nRef,
     u8* zErrMsg
 }
 
-export struct sqlite3_vtab_cursor {
-    sqlite3_vtab* pVtab
+export struct Sqlite3VtabCursor {
+    Sqlite3Vtab* pVtab
 }
 
 export extern fun [dll("sqlite3.dll")] sqlite3_declare_vtab(u64 _a0, text zSQL) -> i32
@@ -638,11 +638,11 @@ export extern fun [dll("sqlite3.dll")] sqlite3_blob_read(u64 _a0, void* Z, i32 N
 
 export extern fun [dll("sqlite3.dll")] sqlite3_blob_write(u64 _a0, void* z, i32 n, i32 iOffset) -> i32
 
-export extern fun [dll("sqlite3.dll")] sqlite3_vfs_find(text zVfsName) -> sqlite3_vfs*
+export extern fun [dll("sqlite3.dll")] sqlite3_vfs_find(text zVfsName) -> Sqlite3Vfs*
 
-export extern fun [dll("sqlite3.dll")] sqlite3_vfs_register(sqlite3_vfs* _a0, i32 makeDflt) -> i32
+export extern fun [dll("sqlite3.dll")] sqlite3_vfs_register(Sqlite3Vfs* _a0, i32 makeDflt) -> i32
 
-export extern fun [dll("sqlite3.dll")] sqlite3_vfs_unregister(sqlite3_vfs* _a0) -> i32
+export extern fun [dll("sqlite3.dll")] sqlite3_vfs_unregister(Sqlite3Vfs* _a0) -> i32
 
 export extern fun [dll("sqlite3.dll")] sqlite3_mutex_alloc(i32 _a0) -> u64
 
@@ -654,9 +654,9 @@ export extern fun [dll("sqlite3.dll")] sqlite3_mutex_try(u64 _a0) -> i32
 
 export extern fun [dll("sqlite3.dll")] sqlite3_mutex_leave(u64 _a0) -> void
 
-// typedef sqlite3_mutex_methods = sqlite3_mutex_methods
+// typedef Sqlite3MutexMethods = Sqlite3MutexMethods
 
-export struct sqlite3_mutex_methods {
+export struct Sqlite3MutexMethods {
     u64 xMutexInit,
     u64 xMutexEnd,
     u64 xMutexAlloc,
@@ -718,16 +718,16 @@ export extern fun [dll("sqlite3.dll")] sqlite3_stmt_status(u64 _a0, i32 op, i32 
 
 // typedef sqlite3_pcache = sqlite3_pcache
 
-// typedef sqlite3_pcache_page = sqlite3_pcache_page
+// typedef Sqlite3PcachePage = Sqlite3PcachePage
 
-export struct sqlite3_pcache_page {
+export struct Sqlite3PcachePage {
     void* pBuf,
     void* pExtra
 }
 
-// typedef sqlite3_pcache_methods2 = sqlite3_pcache_methods2
+// typedef Sqlite3PcacheMethods2 = Sqlite3PcacheMethods2
 
-export struct sqlite3_pcache_methods2 {
+export struct Sqlite3PcacheMethods2 {
     i32 iVersion,
     void* pArg,
     u64 xInit,
@@ -743,9 +743,9 @@ export struct sqlite3_pcache_methods2 {
     u64 xShrink
 }
 
-// typedef sqlite3_pcache_methods = sqlite3_pcache_methods
+// typedef Sqlite3PcacheMethods = Sqlite3PcacheMethods
 
-export struct sqlite3_pcache_methods {
+export struct Sqlite3PcacheMethods {
     void* pArg,
     u64 xInit,
     u64 xShutdown,
@@ -797,17 +797,17 @@ export extern fun [dll("sqlite3.dll")] sqlite3_vtab_on_conflict(u64 _a0) -> i32
 
 export extern fun [dll("sqlite3.dll")] sqlite3_vtab_nochange(u64 _a0) -> i32
 
-export extern fun [dll("sqlite3.dll")] sqlite3_vtab_collation(sqlite3_index_info* _a0, i32 _a1) -> text
+export extern fun [dll("sqlite3.dll")] sqlite3_vtab_collation(Sqlite3IndexInfo* _a0, i32 _a1) -> text
 
-export extern fun [dll("sqlite3.dll")] sqlite3_vtab_distinct(sqlite3_index_info* _a0) -> i32
+export extern fun [dll("sqlite3.dll")] sqlite3_vtab_distinct(Sqlite3IndexInfo* _a0) -> i32
 
-export extern fun [dll("sqlite3.dll")] sqlite3_vtab_in(sqlite3_index_info* _a0, i32 iCons, i32 bHandle) -> i32
+export extern fun [dll("sqlite3.dll")] sqlite3_vtab_in(Sqlite3IndexInfo* _a0, i32 iCons, i32 bHandle) -> i32
 
 export extern fun [dll("sqlite3.dll")] sqlite3_vtab_in_first(u64 pVal, u64* ppOut) -> i32
 
 export extern fun [dll("sqlite3.dll")] sqlite3_vtab_in_next(u64 pVal, u64* ppOut) -> i32
 
-export extern fun [dll("sqlite3.dll")] sqlite3_vtab_rhs_value(sqlite3_index_info* _a0, i32 _a1, u64* ppVal) -> i32
+export extern fun [dll("sqlite3.dll")] sqlite3_vtab_rhs_value(Sqlite3IndexInfo* _a0, i32 _a1, u64* ppVal) -> i32
 
 export extern fun [dll("sqlite3.dll")] sqlite3_stmt_scanstatus(u64 pStmt, i32 idx, i32 iScanStatusOp, void* pOut) -> i32
 
@@ -819,19 +819,19 @@ export extern fun [dll("sqlite3.dll")] sqlite3_db_cacheflush(u64 _a0) -> i32
 
 export extern fun [dll("sqlite3.dll")] sqlite3_system_errno(u64 _a0) -> i32
 
-export struct sqlite3_snapshot {
+export struct Sqlite3Snapshot {
     u8[48] hidden
 }
 
-// typedef sqlite3_snapshot = sqlite3_snapshot
+// typedef Sqlite3Snapshot = Sqlite3Snapshot
 
-export extern fun [dll("sqlite3.dll")] sqlite3_snapshot_get(u64 db, text zSchema, sqlite3_snapshot** ppSnapshot) -> i32
+export extern fun [dll("sqlite3.dll")] sqlite3_snapshot_get(u64 db, text zSchema, Sqlite3Snapshot** ppSnapshot) -> i32
 
-export extern fun [dll("sqlite3.dll")] sqlite3_snapshot_open(u64 db, text zSchema, sqlite3_snapshot* pSnapshot) -> i32
+export extern fun [dll("sqlite3.dll")] sqlite3_snapshot_open(u64 db, text zSchema, Sqlite3Snapshot* pSnapshot) -> i32
 
-export extern fun [dll("sqlite3.dll")] sqlite3_snapshot_free(sqlite3_snapshot* _a0) -> void
+export extern fun [dll("sqlite3.dll")] sqlite3_snapshot_free(Sqlite3Snapshot* _a0) -> void
 
-export extern fun [dll("sqlite3.dll")] sqlite3_snapshot_cmp(sqlite3_snapshot* p1, sqlite3_snapshot* p2) -> i32
+export extern fun [dll("sqlite3.dll")] sqlite3_snapshot_cmp(Sqlite3Snapshot* p1, Sqlite3Snapshot* p2) -> i32
 
 export extern fun [dll("sqlite3.dll")] sqlite3_snapshot_recover(u64 db, text zDb) -> i32
 
@@ -839,15 +839,15 @@ export extern fun [dll("sqlite3.dll")] sqlite3_serialize(u64 db, text zSchema, i
 
 export extern fun [dll("sqlite3.dll")] sqlite3_deserialize(u64 db, text zSchema, u8* pData, i64 szDb, i64 szBuf, u32 mFlags) -> i32
 
-// typedef sqlite3_rtree_geometry = sqlite3_rtree_geometry
+// typedef Sqlite3RtreeGeometry = Sqlite3RtreeGeometry
 
-// typedef sqlite3_rtree_query_info = sqlite3_rtree_query_info
+// typedef Sqlite3RtreeQueryInfo = Sqlite3RtreeQueryInfo
 
 // typedef sqlite3_rtree_dbl = f64
 
 export extern fun [dll("sqlite3.dll")] sqlite3_rtree_geometry_callback(u64 db, text zGeom, u64 xGeom, void* pContext) -> i32
 
-export struct sqlite3_rtree_geometry {
+export struct Sqlite3RtreeGeometry {
     void* pContext,
     i32 nParam,
     f64* aParam,
@@ -857,7 +857,7 @@ export struct sqlite3_rtree_geometry {
 
 export extern fun [dll("sqlite3.dll")] sqlite3_rtree_query_callback(u64 db, text zQueryFunc, u64 xQueryFunc, void* pContext, u64 xDestructor) -> i32
 
-export struct sqlite3_rtree_query_info {
+export struct Sqlite3RtreeQueryInfo {
     void* pContext,
     i32 nParam,
     f64* aParam,
@@ -913,1640 +913,1640 @@ export struct Fts5ExtensionApi {
     u64 xQueryToken,
     u64 xInstToken,
     u64 xColumnLocale,
-    u64 xTokenize_v2
+    u64 xTokenizeV2
 }
 
 // typedef Fts5Tokenizer = Fts5Tokenizer
 
-// typedef fts5_tokenizer_v2 = fts5_tokenizer_v2
+// typedef Fts5TokenizerV2 = Fts5TokenizerV2
 
-export struct fts5_tokenizer_v2 {
+export struct Fts5TokenizerV2 {
     i32 iVersion,
     u64 xCreate,
     u64 xDelete,
     u64 xTokenize
 }
 
-// typedef fts5_tokenizer = fts5_tokenizer
+// typedef Fts5Tokenizer = Fts5Tokenizer
 
-export struct fts5_tokenizer {
+export struct Fts5Tokenizer {
     u64 xCreate,
     u64 xDelete,
     u64 xTokenize
 }
 
-// typedef fts5_api = fts5_api
+// typedef Fts5Api = Fts5Api
 
-export struct fts5_api {
+export struct Fts5Api {
     i32 iVersion,
     u64 xCreateTokenizer,
     u64 xFindTokenizer,
     u64 xCreateFunction,
-    u64 xCreateTokenizer_v2,
-    u64 xFindTokenizer_v2
+    u64 xCreateTokenizerV2,
+    u64 xFindTokenizerV2
 }
 
-export fun sqlite_version_number() -> i32 {
+export fun CSqliteVersionNumber() -> i32 {
     return 3050004
 }
 
-export fun sqlite_ok() -> i32 {
+export fun CSqliteOk() -> i32 {
     return 0
 }
 
-export fun sqlite_error() -> i32 {
+export fun CSqliteError() -> i32 {
     return 1
 }
 
-export fun sqlite_internal() -> i32 {
+export fun CSqliteInternal() -> i32 {
     return 2
 }
 
-export fun sqlite_perm() -> i32 {
+export fun CSqlitePerm() -> i32 {
     return 3
 }
 
-export fun sqlite_abort() -> i32 {
+export fun CSqliteAbort() -> i32 {
     return 4
 }
 
-export fun sqlite_busy() -> i32 {
+export fun CSqliteBusy() -> i32 {
     return 5
 }
 
-export fun sqlite_locked() -> i32 {
+export fun CSqliteLocked() -> i32 {
     return 6
 }
 
-export fun sqlite_nomem() -> i32 {
+export fun CSqliteNomem() -> i32 {
     return 7
 }
 
-export fun sqlite_readonly() -> i32 {
+export fun CSqliteReadonly() -> i32 {
     return 8
 }
 
-export fun sqlite_interrupt() -> i32 {
+export fun CSqliteInterrupt() -> i32 {
     return 9
 }
 
-export fun sqlite_ioerr() -> i32 {
+export fun CSqliteIoerr() -> i32 {
     return 10
 }
 
-export fun sqlite_corrupt() -> i32 {
+export fun CSqliteCorrupt() -> i32 {
     return 11
 }
 
-export fun sqlite_notfound() -> i32 {
+export fun CSqliteNotfound() -> i32 {
     return 12
 }
 
-export fun sqlite_full() -> i32 {
+export fun CSqliteFull() -> i32 {
     return 13
 }
 
-export fun sqlite_cantopen() -> i32 {
+export fun CSqliteCantopen() -> i32 {
     return 14
 }
 
-export fun sqlite_protocol() -> i32 {
+export fun CSqliteProtocol() -> i32 {
     return 15
 }
 
-export fun sqlite_empty() -> i32 {
+export fun CSqliteEmpty() -> i32 {
     return 16
 }
 
-export fun sqlite_schema() -> i32 {
+export fun CSqliteSchema() -> i32 {
     return 17
 }
 
-export fun sqlite_toobig() -> i32 {
+export fun CSqliteToobig() -> i32 {
     return 18
 }
 
-export fun sqlite_constraint() -> i32 {
+export fun CSqliteConstraint() -> i32 {
     return 19
 }
 
-export fun sqlite_mismatch() -> i32 {
+export fun CSqliteMismatch() -> i32 {
     return 20
 }
 
-export fun sqlite_misuse() -> i32 {
+export fun CSqliteMisuse() -> i32 {
     return 21
 }
 
-export fun sqlite_nolfs() -> i32 {
+export fun CSqliteNolfs() -> i32 {
     return 22
 }
 
-export fun sqlite_auth() -> i32 {
+export fun CSqliteAuth() -> i32 {
     return 23
 }
 
-export fun sqlite_format() -> i32 {
+export fun CSqliteFormat() -> i32 {
     return 24
 }
 
-export fun sqlite_range() -> i32 {
+export fun CSqliteRange() -> i32 {
     return 25
 }
 
-export fun sqlite_notadb() -> i32 {
+export fun CSqliteNotadb() -> i32 {
     return 26
 }
 
-export fun sqlite_notice() -> i32 {
+export fun CSqliteNotice() -> i32 {
     return 27
 }
 
-export fun sqlite_warning() -> i32 {
+export fun CSqliteWarning() -> i32 {
     return 28
 }
 
-export fun sqlite_row() -> i32 {
+export fun CSqliteRow() -> i32 {
     return 100
 }
 
-export fun sqlite_done() -> i32 {
+export fun CSqliteDone() -> i32 {
     return 101
 }
 
-export fun sqlite_open_readonly() -> i32 {
+export fun CSqliteOpenReadonly() -> i32 {
     return 1
 }
 
-export fun sqlite_open_readwrite() -> i32 {
+export fun CSqliteOpenReadwrite() -> i32 {
     return 2
 }
 
-export fun sqlite_open_create() -> i32 {
+export fun CSqliteOpenCreate() -> i32 {
     return 4
 }
 
-export fun sqlite_open_deleteonclose() -> i32 {
+export fun CSqliteOpenDeleteonclose() -> i32 {
     return 8
 }
 
-export fun sqlite_open_exclusive() -> i32 {
+export fun CSqliteOpenExclusive() -> i32 {
     return 16
 }
 
-export fun sqlite_open_autoproxy() -> i32 {
+export fun CSqliteOpenAutoproxy() -> i32 {
     return 32
 }
 
-export fun sqlite_open_uri() -> i32 {
+export fun CSqliteOpenUri() -> i32 {
     return 64
 }
 
-export fun sqlite_open_memory() -> i32 {
+export fun CSqliteOpenMemory() -> i32 {
     return 128
 }
 
-export fun sqlite_open_main_db() -> i32 {
+export fun CSqliteOpenMainDb() -> i32 {
     return 256
 }
 
-export fun sqlite_open_temp_db() -> i32 {
+export fun CSqliteOpenTempDb() -> i32 {
     return 512
 }
 
-export fun sqlite_open_transient_db() -> i32 {
+export fun CSqliteOpenTransientDb() -> i32 {
     return 1024
 }
 
-export fun sqlite_open_main_journal() -> i32 {
+export fun CSqliteOpenMainJournal() -> i32 {
     return 2048
 }
 
-export fun sqlite_open_temp_journal() -> i32 {
+export fun CSqliteOpenTempJournal() -> i32 {
     return 4096
 }
 
-export fun sqlite_open_subjournal() -> i32 {
+export fun CSqliteOpenSubjournal() -> i32 {
     return 8192
 }
 
-export fun sqlite_open_super_journal() -> i32 {
+export fun CSqliteOpenSuperJournal() -> i32 {
     return 16384
 }
 
-export fun sqlite_open_nomutex() -> i32 {
+export fun CSqliteOpenNomutex() -> i32 {
     return 32768
 }
 
-export fun sqlite_open_fullmutex() -> i32 {
+export fun CSqliteOpenFullmutex() -> i32 {
     return 65536
 }
 
-export fun sqlite_open_sharedcache() -> i32 {
+export fun CSqliteOpenSharedcache() -> i32 {
     return 131072
 }
 
-export fun sqlite_open_privatecache() -> i32 {
+export fun CSqliteOpenPrivatecache() -> i32 {
     return 262144
 }
 
-export fun sqlite_open_wal() -> i32 {
+export fun CSqliteOpenWal() -> i32 {
     return 524288
 }
 
-export fun sqlite_open_nofollow() -> i32 {
+export fun CSqliteOpenNofollow() -> i32 {
     return 16777216
 }
 
-export fun sqlite_open_exrescode() -> i32 {
+export fun CSqliteOpenExrescode() -> i32 {
     return 33554432
 }
 
-export fun sqlite_open_master_journal() -> i32 {
+export fun CSqliteOpenMasterJournal() -> i32 {
     return 16384
 }
 
-export fun sqlite_iocap_atomic() -> i32 {
+export fun CSqliteIocapAtomic() -> i32 {
     return 1
 }
 
-export fun sqlite_iocap_atomic512() -> i32 {
+export fun CSqliteIocapAtomic512() -> i32 {
     return 2
 }
 
-export fun sqlite_iocap_atomic1k() -> i32 {
+export fun CSqliteIocapAtomic1k() -> i32 {
     return 4
 }
 
-export fun sqlite_iocap_atomic2k() -> i32 {
+export fun CSqliteIocapAtomic2k() -> i32 {
     return 8
 }
 
-export fun sqlite_iocap_atomic4k() -> i32 {
+export fun CSqliteIocapAtomic4k() -> i32 {
     return 16
 }
 
-export fun sqlite_iocap_atomic8k() -> i32 {
+export fun CSqliteIocapAtomic8k() -> i32 {
     return 32
 }
 
-export fun sqlite_iocap_atomic16k() -> i32 {
+export fun CSqliteIocapAtomic16k() -> i32 {
     return 64
 }
 
-export fun sqlite_iocap_atomic32k() -> i32 {
+export fun CSqliteIocapAtomic32k() -> i32 {
     return 128
 }
 
-export fun sqlite_iocap_atomic64k() -> i32 {
+export fun CSqliteIocapAtomic64k() -> i32 {
     return 256
 }
 
-export fun sqlite_iocap_safe_append() -> i32 {
+export fun CSqliteIocapSafeAppend() -> i32 {
     return 512
 }
 
-export fun sqlite_iocap_sequential() -> i32 {
+export fun CSqliteIocapSequential() -> i32 {
     return 1024
 }
 
-export fun sqlite_iocap_undeletable_when_open() -> i32 {
+export fun CSqliteIocapUndeletableWhenOpen() -> i32 {
     return 2048
 }
 
-export fun sqlite_iocap_powersafe_overwrite() -> i32 {
+export fun CSqliteIocapPowersafeOverwrite() -> i32 {
     return 4096
 }
 
-export fun sqlite_iocap_immutable() -> i32 {
+export fun CSqliteIocapImmutable() -> i32 {
     return 8192
 }
 
-export fun sqlite_iocap_batch_atomic() -> i32 {
+export fun CSqliteIocapBatchAtomic() -> i32 {
     return 16384
 }
 
-export fun sqlite_iocap_subpage_read() -> i32 {
+export fun CSqliteIocapSubpageRead() -> i32 {
     return 32768
 }
 
-export fun sqlite_lock_none() -> i32 {
+export fun CSqliteLockNone() -> i32 {
     return 0
 }
 
-export fun sqlite_lock_shared() -> i32 {
+export fun CSqliteLockShared() -> i32 {
     return 1
 }
 
-export fun sqlite_lock_reserved() -> i32 {
+export fun CSqliteLockReserved() -> i32 {
     return 2
 }
 
-export fun sqlite_lock_pending() -> i32 {
+export fun CSqliteLockPending() -> i32 {
     return 3
 }
 
-export fun sqlite_lock_exclusive() -> i32 {
+export fun CSqliteLockExclusive() -> i32 {
     return 4
 }
 
-export fun sqlite_sync_normal() -> i32 {
+export fun CSqliteSyncNormal() -> i32 {
     return 2
 }
 
-export fun sqlite_sync_full() -> i32 {
+export fun CSqliteSyncFull() -> i32 {
     return 3
 }
 
-export fun sqlite_sync_dataonly() -> i32 {
+export fun CSqliteSyncDataonly() -> i32 {
     return 16
 }
 
-export fun sqlite_fcntl_lockstate() -> i32 {
+export fun CSqliteFcntlLockstate() -> i32 {
     return 1
 }
 
-export fun sqlite_fcntl_get_lockproxyfile() -> i32 {
+export fun CSqliteFcntlGetLockproxyfile() -> i32 {
     return 2
 }
 
-export fun sqlite_fcntl_set_lockproxyfile() -> i32 {
+export fun CSqliteFcntlSetLockproxyfile() -> i32 {
     return 3
 }
 
-export fun sqlite_fcntl_last_errno() -> i32 {
+export fun CSqliteFcntlLastErrno() -> i32 {
     return 4
 }
 
-export fun sqlite_fcntl_size_hint() -> i32 {
+export fun CSqliteFcntlSizeHint() -> i32 {
     return 5
 }
 
-export fun sqlite_fcntl_chunk_size() -> i32 {
+export fun CSqliteFcntlChunkSize() -> i32 {
     return 6
 }
 
-export fun sqlite_fcntl_file_pointer() -> i32 {
+export fun CSqliteFcntlFilePointer() -> i32 {
     return 7
 }
 
-export fun sqlite_fcntl_sync_omitted() -> i32 {
+export fun CSqliteFcntlSyncOmitted() -> i32 {
     return 8
 }
 
-export fun sqlite_fcntl_win32_av_retry() -> i32 {
+export fun CSqliteFcntlWin32AvRetry() -> i32 {
     return 9
 }
 
-export fun sqlite_fcntl_persist_wal() -> i32 {
+export fun CSqliteFcntlPersistWal() -> i32 {
     return 10
 }
 
-export fun sqlite_fcntl_overwrite() -> i32 {
+export fun CSqliteFcntlOverwrite() -> i32 {
     return 11
 }
 
-export fun sqlite_fcntl_vfsname() -> i32 {
+export fun CSqliteFcntlVfsname() -> i32 {
     return 12
 }
 
-export fun sqlite_fcntl_powersafe_overwrite() -> i32 {
+export fun CSqliteFcntlPowersafeOverwrite() -> i32 {
     return 13
 }
 
-export fun sqlite_fcntl_pragma() -> i32 {
+export fun CSqliteFcntlPragma() -> i32 {
     return 14
 }
 
-export fun sqlite_fcntl_busyhandler() -> i32 {
+export fun CSqliteFcntlBusyhandler() -> i32 {
     return 15
 }
 
-export fun sqlite_fcntl_tempfilename() -> i32 {
+export fun CSqliteFcntlTempfilename() -> i32 {
     return 16
 }
 
-export fun sqlite_fcntl_mmap_size() -> i32 {
+export fun CSqliteFcntlMmapSize() -> i32 {
     return 18
 }
 
-export fun sqlite_fcntl_trace() -> i32 {
+export fun CSqliteFcntlTrace() -> i32 {
     return 19
 }
 
-export fun sqlite_fcntl_has_moved() -> i32 {
+export fun CSqliteFcntlHasMoved() -> i32 {
     return 20
 }
 
-export fun sqlite_fcntl_sync() -> i32 {
+export fun CSqliteFcntlSync() -> i32 {
     return 21
 }
 
-export fun sqlite_fcntl_commit_phasetwo() -> i32 {
+export fun CSqliteFcntlCommitPhasetwo() -> i32 {
     return 22
 }
 
-export fun sqlite_fcntl_win32_set_handle() -> i32 {
+export fun CSqliteFcntlWin32SetHandle() -> i32 {
     return 23
 }
 
-export fun sqlite_fcntl_wal_block() -> i32 {
+export fun CSqliteFcntlWalBlock() -> i32 {
     return 24
 }
 
-export fun sqlite_fcntl_zipvfs() -> i32 {
+export fun CSqliteFcntlZipvfs() -> i32 {
     return 25
 }
 
-export fun sqlite_fcntl_rbu() -> i32 {
+export fun CSqliteFcntlRbu() -> i32 {
     return 26
 }
 
-export fun sqlite_fcntl_vfs_pointer() -> i32 {
+export fun CSqliteFcntlVfsPointer() -> i32 {
     return 27
 }
 
-export fun sqlite_fcntl_journal_pointer() -> i32 {
+export fun CSqliteFcntlJournalPointer() -> i32 {
     return 28
 }
 
-export fun sqlite_fcntl_win32_get_handle() -> i32 {
+export fun CSqliteFcntlWin32GetHandle() -> i32 {
     return 29
 }
 
-export fun sqlite_fcntl_pdb() -> i32 {
+export fun CSqliteFcntlPdb() -> i32 {
     return 30
 }
 
-export fun sqlite_fcntl_begin_atomic_write() -> i32 {
+export fun CSqliteFcntlBeginAtomicWrite() -> i32 {
     return 31
 }
 
-export fun sqlite_fcntl_commit_atomic_write() -> i32 {
+export fun CSqliteFcntlCommitAtomicWrite() -> i32 {
     return 32
 }
 
-export fun sqlite_fcntl_rollback_atomic_write() -> i32 {
+export fun CSqliteFcntlRollbackAtomicWrite() -> i32 {
     return 33
 }
 
-export fun sqlite_fcntl_lock_timeout() -> i32 {
+export fun CSqliteFcntlLockTimeout() -> i32 {
     return 34
 }
 
-export fun sqlite_fcntl_data_version() -> i32 {
+export fun CSqliteFcntlDataVersion() -> i32 {
     return 35
 }
 
-export fun sqlite_fcntl_size_limit() -> i32 {
+export fun CSqliteFcntlSizeLimit() -> i32 {
     return 36
 }
 
-export fun sqlite_fcntl_ckpt_done() -> i32 {
+export fun CSqliteFcntlCkptDone() -> i32 {
     return 37
 }
 
-export fun sqlite_fcntl_reserve_bytes() -> i32 {
+export fun CSqliteFcntlReserveBytes() -> i32 {
     return 38
 }
 
-export fun sqlite_fcntl_ckpt_start() -> i32 {
+export fun CSqliteFcntlCkptStart() -> i32 {
     return 39
 }
 
-export fun sqlite_fcntl_external_reader() -> i32 {
+export fun CSqliteFcntlExternalReader() -> i32 {
     return 40
 }
 
-export fun sqlite_fcntl_cksm_file() -> i32 {
+export fun CSqliteFcntlCksmFile() -> i32 {
     return 41
 }
 
-export fun sqlite_fcntl_reset_cache() -> i32 {
+export fun CSqliteFcntlResetCache() -> i32 {
     return 42
 }
 
-export fun sqlite_fcntl_null_io() -> i32 {
+export fun CSqliteFcntlNullIO() -> i32 {
     return 43
 }
 
-export fun sqlite_fcntl_block_on_connect() -> i32 {
+export fun CSqliteFcntlBlockOnConnect() -> i32 {
     return 44
 }
 
-export fun sqlite_access_exists() -> i32 {
+export fun CSqliteAccessExists() -> i32 {
     return 0
 }
 
-export fun sqlite_access_readwrite() -> i32 {
+export fun CSqliteAccessReadwrite() -> i32 {
     return 1
 }
 
-export fun sqlite_access_read() -> i32 {
+export fun CSqliteAccessRead() -> i32 {
     return 2
 }
 
-export fun sqlite_shm_unlock() -> i32 {
+export fun CSqliteShmUnlock() -> i32 {
     return 1
 }
 
-export fun sqlite_shm_lock() -> i32 {
+export fun CSqliteShmLock() -> i32 {
     return 2
 }
 
-export fun sqlite_shm_shared() -> i32 {
+export fun CSqliteShmShared() -> i32 {
     return 4
 }
 
-export fun sqlite_shm_exclusive() -> i32 {
+export fun CSqliteShmExclusive() -> i32 {
     return 8
 }
 
-export fun sqlite_shm_nlock() -> i32 {
+export fun CSqliteShmNlock() -> i32 {
     return 8
 }
 
-export fun sqlite_config_singlethread() -> i32 {
+export fun CSqliteConfigSinglethread() -> i32 {
     return 1
 }
 
-export fun sqlite_config_multithread() -> i32 {
+export fun CSqliteConfigMultithread() -> i32 {
     return 2
 }
 
-export fun sqlite_config_serialized() -> i32 {
+export fun CSqliteConfigSerialized() -> i32 {
     return 3
 }
 
-export fun sqlite_config_malloc() -> i32 {
+export fun CSqliteConfigMalloc() -> i32 {
     return 4
 }
 
-export fun sqlite_config_getmalloc() -> i32 {
+export fun CSqliteConfigGetmalloc() -> i32 {
     return 5
 }
 
-export fun sqlite_config_scratch() -> i32 {
+export fun CSqliteConfigScratch() -> i32 {
     return 6
 }
 
-export fun sqlite_config_pagecache() -> i32 {
+export fun CSqliteConfigPagecache() -> i32 {
     return 7
 }
 
-export fun sqlite_config_heap() -> i32 {
+export fun CSqliteConfigHeap() -> i32 {
     return 8
 }
 
-export fun sqlite_config_memstatus() -> i32 {
+export fun CSqliteConfigMemstatus() -> i32 {
     return 9
 }
 
-export fun sqlite_config_mutex() -> i32 {
+export fun CSqliteConfigMutex() -> i32 {
     return 10
 }
 
-export fun sqlite_config_getmutex() -> i32 {
+export fun CSqliteConfigGetmutex() -> i32 {
     return 11
 }
 
-export fun sqlite_config_lookaside() -> i32 {
+export fun CSqliteConfigLookaside() -> i32 {
     return 13
 }
 
-export fun sqlite_config_pcache() -> i32 {
+export fun CSqliteConfigPcache() -> i32 {
     return 14
 }
 
-export fun sqlite_config_getpcache() -> i32 {
+export fun CSqliteConfigGetpcache() -> i32 {
     return 15
 }
 
-export fun sqlite_config_log() -> i32 {
+export fun CSqliteConfigLog() -> i32 {
     return 16
 }
 
-export fun sqlite_config_uri() -> i32 {
+export fun CSqliteConfigUri() -> i32 {
     return 17
 }
 
-export fun sqlite_config_pcache2() -> i32 {
+export fun CSqliteConfigPcache2() -> i32 {
     return 18
 }
 
-export fun sqlite_config_getpcache2() -> i32 {
+export fun CSqliteConfigGetpcache2() -> i32 {
     return 19
 }
 
-export fun sqlite_config_covering_index_scan() -> i32 {
+export fun CSqliteConfigCoveringIndexScan() -> i32 {
     return 20
 }
 
-export fun sqlite_config_sqllog() -> i32 {
+export fun CSqliteConfigSqllog() -> i32 {
     return 21
 }
 
-export fun sqlite_config_mmap_size() -> i32 {
+export fun CSqliteConfigMmapSize() -> i32 {
     return 22
 }
 
-export fun sqlite_config_win32_heapsize() -> i32 {
+export fun CSqliteConfigWin32Heapsize() -> i32 {
     return 23
 }
 
-export fun sqlite_config_pcache_hdrsz() -> i32 {
+export fun CSqliteConfigPcacheHdrsz() -> i32 {
     return 24
 }
 
-export fun sqlite_config_pmasz() -> i32 {
+export fun CSqliteConfigPmasz() -> i32 {
     return 25
 }
 
-export fun sqlite_config_stmtjrnl_spill() -> i32 {
+export fun CSqliteConfigStmtjrnlSpill() -> i32 {
     return 26
 }
 
-export fun sqlite_config_small_malloc() -> i32 {
+export fun CSqliteConfigSmallMalloc() -> i32 {
     return 27
 }
 
-export fun sqlite_config_sorterref_size() -> i32 {
+export fun CSqliteConfigSorterrefSize() -> i32 {
     return 28
 }
 
-export fun sqlite_config_memdb_maxsize() -> i32 {
+export fun CSqliteConfigMemdbMaxsize() -> i32 {
     return 29
 }
 
-export fun sqlite_config_rowid_in_view() -> i32 {
+export fun CSqliteConfigRowidInView() -> i32 {
     return 30
 }
 
-export fun sqlite_dbconfig_maindbname() -> i32 {
+export fun CSqliteDbconfigMaindbname() -> i32 {
     return 1000
 }
 
-export fun sqlite_dbconfig_lookaside() -> i32 {
+export fun CSqliteDbconfigLookaside() -> i32 {
     return 1001
 }
 
-export fun sqlite_dbconfig_enable_fkey() -> i32 {
+export fun CSqliteDbconfigEnableFkey() -> i32 {
     return 1002
 }
 
-export fun sqlite_dbconfig_enable_trigger() -> i32 {
+export fun CSqliteDbconfigEnableTrigger() -> i32 {
     return 1003
 }
 
-export fun sqlite_dbconfig_enable_fts3_tokenizer() -> i32 {
+export fun CSqliteDbconfigEnableFts3Tokenizer() -> i32 {
     return 1004
 }
 
-export fun sqlite_dbconfig_enable_load_extension() -> i32 {
+export fun CSqliteDbconfigEnableLoadExtension() -> i32 {
     return 1005
 }
 
-export fun sqlite_dbconfig_no_ckpt_on_close() -> i32 {
+export fun CSqliteDbconfigNoCkptOnClose() -> i32 {
     return 1006
 }
 
-export fun sqlite_dbconfig_enable_qpsg() -> i32 {
+export fun CSqliteDbconfigEnableQpsg() -> i32 {
     return 1007
 }
 
-export fun sqlite_dbconfig_trigger_eqp() -> i32 {
+export fun CSqliteDbconfigTriggerEqp() -> i32 {
     return 1008
 }
 
-export fun sqlite_dbconfig_reset_database() -> i32 {
+export fun CSqliteDbconfigResetDatabase() -> i32 {
     return 1009
 }
 
-export fun sqlite_dbconfig_defensive() -> i32 {
+export fun CSqliteDbconfigDefensive() -> i32 {
     return 1010
 }
 
-export fun sqlite_dbconfig_writable_schema() -> i32 {
+export fun CSqliteDbconfigWritableSchema() -> i32 {
     return 1011
 }
 
-export fun sqlite_dbconfig_legacy_alter_table() -> i32 {
+export fun CSqliteDbconfigLegacyAlterTable() -> i32 {
     return 1012
 }
 
-export fun sqlite_dbconfig_dqs_dml() -> i32 {
+export fun CSqliteDbconfigDqsDml() -> i32 {
     return 1013
 }
 
-export fun sqlite_dbconfig_dqs_ddl() -> i32 {
+export fun CSqliteDbconfigDqsDdl() -> i32 {
     return 1014
 }
 
-export fun sqlite_dbconfig_enable_view() -> i32 {
+export fun CSqliteDbconfigEnableView() -> i32 {
     return 1015
 }
 
-export fun sqlite_dbconfig_legacy_file_format() -> i32 {
+export fun CSqliteDbconfigLegacyFileFormat() -> i32 {
     return 1016
 }
 
-export fun sqlite_dbconfig_trusted_schema() -> i32 {
+export fun CSqliteDbconfigTrustedSchema() -> i32 {
     return 1017
 }
 
-export fun sqlite_dbconfig_stmt_scanstatus() -> i32 {
+export fun CSqliteDbconfigStmtScanstatus() -> i32 {
     return 1018
 }
 
-export fun sqlite_dbconfig_reverse_scanorder() -> i32 {
+export fun CSqliteDbconfigReverseScanorder() -> i32 {
     return 1019
 }
 
-export fun sqlite_dbconfig_enable_attach_create() -> i32 {
+export fun CSqliteDbconfigEnableAttachCreate() -> i32 {
     return 1020
 }
 
-export fun sqlite_dbconfig_enable_attach_write() -> i32 {
+export fun CSqliteDbconfigEnableAttachWrite() -> i32 {
     return 1021
 }
 
-export fun sqlite_dbconfig_enable_comments() -> i32 {
+export fun CSqliteDbconfigEnableComments() -> i32 {
     return 1022
 }
 
-export fun sqlite_dbconfig_max() -> i32 {
+export fun CSqliteDbconfigMax() -> i32 {
     return 1022
 }
 
-export fun sqlite_setlk_block_on_connect() -> i32 {
+export fun CSqliteSetlkBlockOnConnect() -> i32 {
     return 1
 }
 
-export fun sqlite_deny() -> i32 {
+export fun CSqliteDeny() -> i32 {
     return 1
 }
 
-export fun sqlite_ignore() -> i32 {
+export fun CSqliteIgnore() -> i32 {
     return 2
 }
 
-export fun sqlite_create_index() -> i32 {
+export fun CSqliteCreateIndex() -> i32 {
     return 1
 }
 
-export fun sqlite_create_table() -> i32 {
+export fun CSqliteCreateTable() -> i32 {
     return 2
 }
 
-export fun sqlite_create_temp_index() -> i32 {
+export fun CSqliteCreateTempIndex() -> i32 {
     return 3
 }
 
-export fun sqlite_create_temp_table() -> i32 {
+export fun CSqliteCreateTempTable() -> i32 {
     return 4
 }
 
-export fun sqlite_create_temp_trigger() -> i32 {
+export fun CSqliteCreateTempTrigger() -> i32 {
     return 5
 }
 
-export fun sqlite_create_temp_view() -> i32 {
+export fun CSqliteCreateTempView() -> i32 {
     return 6
 }
 
-export fun sqlite_create_trigger() -> i32 {
+export fun CSqliteCreateTrigger() -> i32 {
     return 7
 }
 
-export fun sqlite_create_view() -> i32 {
+export fun CSqliteCreateView() -> i32 {
     return 8
 }
 
-export fun sqlite_delete() -> i32 {
+export fun CSqliteDelete() -> i32 {
     return 9
 }
 
-export fun sqlite_drop_index() -> i32 {
+export fun CSqliteDropIndex() -> i32 {
     return 10
 }
 
-export fun sqlite_drop_table() -> i32 {
+export fun CSqliteDropTable() -> i32 {
     return 11
 }
 
-export fun sqlite_drop_temp_index() -> i32 {
+export fun CSqliteDropTempIndex() -> i32 {
     return 12
 }
 
-export fun sqlite_drop_temp_table() -> i32 {
+export fun CSqliteDropTempTable() -> i32 {
     return 13
 }
 
-export fun sqlite_drop_temp_trigger() -> i32 {
+export fun CSqliteDropTempTrigger() -> i32 {
     return 14
 }
 
-export fun sqlite_drop_temp_view() -> i32 {
+export fun CSqliteDropTempView() -> i32 {
     return 15
 }
 
-export fun sqlite_drop_trigger() -> i32 {
+export fun CSqliteDropTrigger() -> i32 {
     return 16
 }
 
-export fun sqlite_drop_view() -> i32 {
+export fun CSqliteDropView() -> i32 {
     return 17
 }
 
-export fun sqlite_insert() -> i32 {
+export fun CSqliteInsert() -> i32 {
     return 18
 }
 
-export fun sqlite_pragma() -> i32 {
+export fun CSqlitePragma() -> i32 {
     return 19
 }
 
-export fun sqlite_read() -> i32 {
+export fun CSqliteRead() -> i32 {
     return 20
 }
 
-export fun sqlite_select() -> i32 {
+export fun CSqliteSelect() -> i32 {
     return 21
 }
 
-export fun sqlite_transaction() -> i32 {
+export fun CSqliteTransaction() -> i32 {
     return 22
 }
 
-export fun sqlite_update() -> i32 {
+export fun CSqliteUpdate() -> i32 {
     return 23
 }
 
-export fun sqlite_attach() -> i32 {
+export fun CSqliteAttach() -> i32 {
     return 24
 }
 
-export fun sqlite_detach() -> i32 {
+export fun CSqliteDetach() -> i32 {
     return 25
 }
 
-export fun sqlite_alter_table() -> i32 {
+export fun CSqliteAlterTable() -> i32 {
     return 26
 }
 
-export fun sqlite_reindex() -> i32 {
+export fun CSqliteReindex() -> i32 {
     return 27
 }
 
-export fun sqlite_analyze() -> i32 {
+export fun CSqliteAnalyze() -> i32 {
     return 28
 }
 
-export fun sqlite_create_vtable() -> i32 {
+export fun CSqliteCreateVtable() -> i32 {
     return 29
 }
 
-export fun sqlite_drop_vtable() -> i32 {
+export fun CSqliteDropVtable() -> i32 {
     return 30
 }
 
-export fun sqlite_function() -> i32 {
+export fun CSqliteFunction() -> i32 {
     return 31
 }
 
-export fun sqlite_savepoint() -> i32 {
+export fun CSqliteSavepoint() -> i32 {
     return 32
 }
 
-export fun sqlite_copy() -> i32 {
+export fun CSqliteCopy() -> i32 {
     return 0
 }
 
-export fun sqlite_recursive() -> i32 {
+export fun CSqliteRecursive() -> i32 {
     return 33
 }
 
-export fun sqlite_trace_stmt() -> i32 {
+export fun CSqliteTraceStmt() -> i32 {
     return 1
 }
 
-export fun sqlite_trace_profile() -> i32 {
+export fun CSqliteTraceProfile() -> i32 {
     return 2
 }
 
-export fun sqlite_trace_row() -> i32 {
+export fun CSqliteTraceRow() -> i32 {
     return 4
 }
 
-export fun sqlite_trace_close() -> i32 {
+export fun CSqliteTraceClose() -> i32 {
     return 8
 }
 
-export fun sqlite_limit_length() -> i32 {
+export fun CSqliteLimitLength() -> i32 {
     return 0
 }
 
-export fun sqlite_limit_sql_length() -> i32 {
+export fun CSqliteLimitSQLLength() -> i32 {
     return 1
 }
 
-export fun sqlite_limit_column() -> i32 {
+export fun CSqliteLimitColumn() -> i32 {
     return 2
 }
 
-export fun sqlite_limit_expr_depth() -> i32 {
+export fun CSqliteLimitExprDepth() -> i32 {
     return 3
 }
 
-export fun sqlite_limit_compound_select() -> i32 {
+export fun CSqliteLimitCompoundSelect() -> i32 {
     return 4
 }
 
-export fun sqlite_limit_vdbe_op() -> i32 {
+export fun CSqliteLimitVdbeOp() -> i32 {
     return 5
 }
 
-export fun sqlite_limit_function_arg() -> i32 {
+export fun CSqliteLimitFunctionArg() -> i32 {
     return 6
 }
 
-export fun sqlite_limit_attached() -> i32 {
+export fun CSqliteLimitAttached() -> i32 {
     return 7
 }
 
-export fun sqlite_limit_like_pattern_length() -> i32 {
+export fun CSqliteLimitLikePatternLength() -> i32 {
     return 8
 }
 
-export fun sqlite_limit_variable_number() -> i32 {
+export fun CSqliteLimitVariableNumber() -> i32 {
     return 9
 }
 
-export fun sqlite_limit_trigger_depth() -> i32 {
+export fun CSqliteLimitTriggerDepth() -> i32 {
     return 10
 }
 
-export fun sqlite_limit_worker_threads() -> i32 {
+export fun CSqliteLimitWorkerThreads() -> i32 {
     return 11
 }
 
-export fun sqlite_prepare_persistent() -> i32 {
+export fun CSqlitePreparePersistent() -> i32 {
     return 1
 }
 
-export fun sqlite_prepare_normalize() -> i32 {
+export fun CSqlitePrepareNormalize() -> i32 {
     return 2
 }
 
-export fun sqlite_prepare_no_vtab() -> i32 {
+export fun CSqlitePrepareNoVtab() -> i32 {
     return 4
 }
 
-export fun sqlite_prepare_dont_log() -> i32 {
+export fun CSqlitePrepareDontLog() -> i32 {
     return 16
 }
 
-export fun sqlite_integer() -> i32 {
+export fun CSqliteInteger() -> i32 {
     return 1
 }
 
-export fun sqlite_float() -> i32 {
+export fun CSqliteFloat() -> i32 {
     return 2
 }
 
-export fun sqlite_blob() -> i32 {
+export fun CSqliteBlob() -> i32 {
     return 4
 }
 
-export fun sqlite_null() -> i32 {
+export fun CSqliteNull() -> i32 {
     return 5
 }
 
-export fun sqlite_text() -> i32 {
+export fun CSqliteText() -> i32 {
     return 3
 }
 
-export fun sqlite3_text() -> i32 {
+export fun CSqlite3Text() -> i32 {
     return 3
 }
 
-export fun sqlite_utf8() -> i32 {
+export fun CSqliteUTF8() -> i32 {
     return 1
 }
 
-export fun sqlite_utf16le() -> i32 {
+export fun CSqliteUtf16le() -> i32 {
     return 2
 }
 
-export fun sqlite_utf16be() -> i32 {
+export fun CSqliteUtf16be() -> i32 {
     return 3
 }
 
-export fun sqlite_utf16() -> i32 {
+export fun CSqliteUTF16() -> i32 {
     return 4
 }
 
-export fun sqlite_any() -> i32 {
+export fun CSqliteAny() -> i32 {
     return 5
 }
 
-export fun sqlite_utf16_aligned() -> i32 {
+export fun CSqliteUTF16Aligned() -> i32 {
     return 8
 }
 
-export fun sqlite_deterministic() -> i32 {
+export fun CSqliteDeterministic() -> i32 {
     return 2048
 }
 
-export fun sqlite_directonly() -> i32 {
+export fun CSqliteDirectonly() -> i32 {
     return 524288
 }
 
-export fun sqlite_subtype() -> i32 {
+export fun CSqliteSubtype() -> i32 {
     return 1048576
 }
 
-export fun sqlite_innocuous() -> i32 {
+export fun CSqliteInnocuous() -> i32 {
     return 2097152
 }
 
-export fun sqlite_result_subtype() -> i32 {
+export fun CSqliteResultSubtype() -> i32 {
     return 16777216
 }
 
-export fun sqlite_selforder1() -> i32 {
+export fun CSqliteSelforder1() -> i32 {
     return 33554432
 }
 
-export fun sqlite_win32_data_directory_type() -> i32 {
+export fun CSqliteWin32DataDirectoryType() -> i32 {
     return 1
 }
 
-export fun sqlite_win32_temp_directory_type() -> i32 {
+export fun CSqliteWin32TempDirectoryType() -> i32 {
     return 2
 }
 
-export fun sqlite_txn_none() -> i32 {
+export fun CSqliteTxnNone() -> i32 {
     return 0
 }
 
-export fun sqlite_txn_read() -> i32 {
+export fun CSqliteTxnRead() -> i32 {
     return 1
 }
 
-export fun sqlite_txn_write() -> i32 {
+export fun CSqliteTxnWrite() -> i32 {
     return 2
 }
 
-export fun sqlite_index_scan_unique() -> i32 {
+export fun CSqliteIndexScanUnique() -> i32 {
     return 1
 }
 
-export fun sqlite_index_scan_hex() -> i32 {
+export fun CSqliteIndexScanHex() -> i32 {
     return 2
 }
 
-export fun sqlite_index_constraint_eq() -> i32 {
+export fun CSqliteIndexConstraintEq() -> i32 {
     return 2
 }
 
-export fun sqlite_index_constraint_gt() -> i32 {
+export fun CSqliteIndexConstraintGt() -> i32 {
     return 4
 }
 
-export fun sqlite_index_constraint_le() -> i32 {
+export fun CSqliteIndexConstraintLe() -> i32 {
     return 8
 }
 
-export fun sqlite_index_constraint_lt() -> i32 {
+export fun CSqliteIndexConstraintLt() -> i32 {
     return 16
 }
 
-export fun sqlite_index_constraint_ge() -> i32 {
+export fun CSqliteIndexConstraintGe() -> i32 {
     return 32
 }
 
-export fun sqlite_index_constraint_match() -> i32 {
+export fun CSqliteIndexConstraintMatch() -> i32 {
     return 64
 }
 
-export fun sqlite_index_constraint_like() -> i32 {
+export fun CSqliteIndexConstraintLike() -> i32 {
     return 65
 }
 
-export fun sqlite_index_constraint_glob() -> i32 {
+export fun CSqliteIndexConstraintGlob() -> i32 {
     return 66
 }
 
-export fun sqlite_index_constraint_regexp() -> i32 {
+export fun CSqliteIndexConstraintRegexp() -> i32 {
     return 67
 }
 
-export fun sqlite_index_constraint_ne() -> i32 {
+export fun CSqliteIndexConstraintNe() -> i32 {
     return 68
 }
 
-export fun sqlite_index_constraint_isnot() -> i32 {
+export fun CSqliteIndexConstraintIsnot() -> i32 {
     return 69
 }
 
-export fun sqlite_index_constraint_isnotnull() -> i32 {
+export fun CSqliteIndexConstraintIsnotnull() -> i32 {
     return 70
 }
 
-export fun sqlite_index_constraint_isnull() -> i32 {
+export fun CSqliteIndexConstraintIsnull() -> i32 {
     return 71
 }
 
-export fun sqlite_index_constraint_is() -> i32 {
+export fun CSqliteIndexConstraintIs() -> i32 {
     return 72
 }
 
-export fun sqlite_index_constraint_limit() -> i32 {
+export fun CSqliteIndexConstraintLimit() -> i32 {
     return 73
 }
 
-export fun sqlite_index_constraint_offset() -> i32 {
+export fun CSqliteIndexConstraintOffset() -> i32 {
     return 74
 }
 
-export fun sqlite_index_constraint_function() -> i32 {
+export fun CSqliteIndexConstraintFunction() -> i32 {
     return 150
 }
 
-export fun sqlite_mutex_fast() -> i32 {
+export fun CSqliteMutexFast() -> i32 {
     return 0
 }
 
-export fun sqlite_mutex_recursive() -> i32 {
+export fun CSqliteMutexRecursive() -> i32 {
     return 1
 }
 
-export fun sqlite_mutex_static_main() -> i32 {
+export fun CSqliteMutexStaticMain() -> i32 {
     return 2
 }
 
-export fun sqlite_mutex_static_mem() -> i32 {
+export fun CSqliteMutexStaticMem() -> i32 {
     return 3
 }
 
-export fun sqlite_mutex_static_mem2() -> i32 {
+export fun CSqliteMutexStaticMem2() -> i32 {
     return 4
 }
 
-export fun sqlite_mutex_static_open() -> i32 {
+export fun CSqliteMutexStaticOpen() -> i32 {
     return 4
 }
 
-export fun sqlite_mutex_static_prng() -> i32 {
+export fun CSqliteMutexStaticPrng() -> i32 {
     return 5
 }
 
-export fun sqlite_mutex_static_lru() -> i32 {
+export fun CSqliteMutexStaticLru() -> i32 {
     return 6
 }
 
-export fun sqlite_mutex_static_lru2() -> i32 {
+export fun CSqliteMutexStaticLru2() -> i32 {
     return 7
 }
 
-export fun sqlite_mutex_static_pmem() -> i32 {
+export fun CSqliteMutexStaticPmem() -> i32 {
     return 7
 }
 
-export fun sqlite_mutex_static_app1() -> i32 {
+export fun CSqliteMutexStaticApp1() -> i32 {
     return 8
 }
 
-export fun sqlite_mutex_static_app2() -> i32 {
+export fun CSqliteMutexStaticApp2() -> i32 {
     return 9
 }
 
-export fun sqlite_mutex_static_app3() -> i32 {
+export fun CSqliteMutexStaticApp3() -> i32 {
     return 10
 }
 
-export fun sqlite_mutex_static_vfs1() -> i32 {
+export fun CSqliteMutexStaticVfs1() -> i32 {
     return 11
 }
 
-export fun sqlite_mutex_static_vfs2() -> i32 {
+export fun CSqliteMutexStaticVfs2() -> i32 {
     return 12
 }
 
-export fun sqlite_mutex_static_vfs3() -> i32 {
+export fun CSqliteMutexStaticVfs3() -> i32 {
     return 13
 }
 
-export fun sqlite_mutex_static_master() -> i32 {
+export fun CSqliteMutexStaticMaster() -> i32 {
     return 2
 }
 
-export fun sqlite_testctrl_first() -> i32 {
+export fun CSqliteTestctrlFirst() -> i32 {
     return 5
 }
 
-export fun sqlite_testctrl_prng_save() -> i32 {
+export fun CSqliteTestctrlPrngSave() -> i32 {
     return 5
 }
 
-export fun sqlite_testctrl_prng_restore() -> i32 {
+export fun CSqliteTestctrlPrngRestore() -> i32 {
     return 6
 }
 
-export fun sqlite_testctrl_prng_reset() -> i32 {
+export fun CSqliteTestctrlPrngReset() -> i32 {
     return 7
 }
 
-export fun sqlite_testctrl_fk_no_action() -> i32 {
+export fun CSqliteTestctrlFkNoAction() -> i32 {
     return 7
 }
 
-export fun sqlite_testctrl_bitvec_test() -> i32 {
+export fun CSqliteTestctrlBitvecTest() -> i32 {
     return 8
 }
 
-export fun sqlite_testctrl_fault_install() -> i32 {
+export fun CSqliteTestctrlFaultInstall() -> i32 {
     return 9
 }
 
-export fun sqlite_testctrl_benign_malloc_hooks() -> i32 {
+export fun CSqliteTestctrlBenignMallocHooks() -> i32 {
     return 10
 }
 
-export fun sqlite_testctrl_pending_byte() -> i32 {
+export fun CSqliteTestctrlPendingByte() -> i32 {
     return 11
 }
 
-export fun sqlite_testctrl_assert() -> i32 {
+export fun CSqliteTestctrlAssert() -> i32 {
     return 12
 }
 
-export fun sqlite_testctrl_always() -> i32 {
+export fun CSqliteTestctrlAlways() -> i32 {
     return 13
 }
 
-export fun sqlite_testctrl_reserve() -> i32 {
+export fun CSqliteTestctrlReserve() -> i32 {
     return 14
 }
 
-export fun sqlite_testctrl_json_selfcheck() -> i32 {
+export fun CSqliteTestctrlJSONSelfcheck() -> i32 {
     return 14
 }
 
-export fun sqlite_testctrl_optimizations() -> i32 {
+export fun CSqliteTestctrlOptimizations() -> i32 {
     return 15
 }
 
-export fun sqlite_testctrl_iskeyword() -> i32 {
+export fun CSqliteTestctrlIskeyword() -> i32 {
     return 16
 }
 
-export fun sqlite_testctrl_getopt() -> i32 {
+export fun CSqliteTestctrlGetopt() -> i32 {
     return 16
 }
 
-export fun sqlite_testctrl_scratchmalloc() -> i32 {
+export fun CSqliteTestctrlScratchmalloc() -> i32 {
     return 17
 }
 
-export fun sqlite_testctrl_internal_functions() -> i32 {
+export fun CSqliteTestctrlInternalFunctions() -> i32 {
     return 17
 }
 
-export fun sqlite_testctrl_localtime_fault() -> i32 {
+export fun CSqliteTestctrlLocaltimeFault() -> i32 {
     return 18
 }
 
-export fun sqlite_testctrl_explain_stmt() -> i32 {
+export fun CSqliteTestctrlExplainStmt() -> i32 {
     return 19
 }
 
-export fun sqlite_testctrl_once_reset_threshold() -> i32 {
+export fun CSqliteTestctrlOnceResetThreshold() -> i32 {
     return 19
 }
 
-export fun sqlite_testctrl_never_corrupt() -> i32 {
+export fun CSqliteTestctrlNeverCorrupt() -> i32 {
     return 20
 }
 
-export fun sqlite_testctrl_vdbe_coverage() -> i32 {
+export fun CSqliteTestctrlVdbeCoverage() -> i32 {
     return 21
 }
 
-export fun sqlite_testctrl_byteorder() -> i32 {
+export fun CSqliteTestctrlByteorder() -> i32 {
     return 22
 }
 
-export fun sqlite_testctrl_isinit() -> i32 {
+export fun CSqliteTestctrlIsinit() -> i32 {
     return 23
 }
 
-export fun sqlite_testctrl_sorter_mmap() -> i32 {
+export fun CSqliteTestctrlSorterMmap() -> i32 {
     return 24
 }
 
-export fun sqlite_testctrl_imposter() -> i32 {
+export fun CSqliteTestctrlImposter() -> i32 {
     return 25
 }
 
-export fun sqlite_testctrl_parser_coverage() -> i32 {
+export fun CSqliteTestctrlParserCoverage() -> i32 {
     return 26
 }
 
-export fun sqlite_testctrl_result_intreal() -> i32 {
+export fun CSqliteTestctrlResultIntreal() -> i32 {
     return 27
 }
 
-export fun sqlite_testctrl_prng_seed() -> i32 {
+export fun CSqliteTestctrlPrngSeed() -> i32 {
     return 28
 }
 
-export fun sqlite_testctrl_extra_schema_checks() -> i32 {
+export fun CSqliteTestctrlExtraSchemaChecks() -> i32 {
     return 29
 }
 
-export fun sqlite_testctrl_seek_count() -> i32 {
+export fun CSqliteTestctrlSeekCount() -> i32 {
     return 30
 }
 
-export fun sqlite_testctrl_traceflags() -> i32 {
+export fun CSqliteTestctrlTraceflags() -> i32 {
     return 31
 }
 
-export fun sqlite_testctrl_tune() -> i32 {
+export fun CSqliteTestctrlTune() -> i32 {
     return 32
 }
 
-export fun sqlite_testctrl_logest() -> i32 {
+export fun CSqliteTestctrlLogest() -> i32 {
     return 33
 }
 
-export fun sqlite_testctrl_uselongdouble() -> i32 {
+export fun CSqliteTestctrlUselongdouble() -> i32 {
     return 34
 }
 
-export fun sqlite_testctrl_last() -> i32 {
+export fun CSqliteTestctrlLast() -> i32 {
     return 34
 }
 
-export fun sqlite_status_memory_used() -> i32 {
+export fun CSqliteStatusMemoryUsed() -> i32 {
     return 0
 }
 
-export fun sqlite_status_pagecache_used() -> i32 {
+export fun CSqliteStatusPagecacheUsed() -> i32 {
     return 1
 }
 
-export fun sqlite_status_pagecache_overflow() -> i32 {
+export fun CSqliteStatusPagecacheOverflow() -> i32 {
     return 2
 }
 
-export fun sqlite_status_scratch_used() -> i32 {
+export fun CSqliteStatusScratchUsed() -> i32 {
     return 3
 }
 
-export fun sqlite_status_scratch_overflow() -> i32 {
+export fun CSqliteStatusScratchOverflow() -> i32 {
     return 4
 }
 
-export fun sqlite_status_malloc_size() -> i32 {
+export fun CSqliteStatusMallocSize() -> i32 {
     return 5
 }
 
-export fun sqlite_status_parser_stack() -> i32 {
+export fun CSqliteStatusParserStack() -> i32 {
     return 6
 }
 
-export fun sqlite_status_pagecache_size() -> i32 {
+export fun CSqliteStatusPagecacheSize() -> i32 {
     return 7
 }
 
-export fun sqlite_status_scratch_size() -> i32 {
+export fun CSqliteStatusScratchSize() -> i32 {
     return 8
 }
 
-export fun sqlite_status_malloc_count() -> i32 {
+export fun CSqliteStatusMallocCount() -> i32 {
     return 9
 }
 
-export fun sqlite_dbstatus_lookaside_used() -> i32 {
+export fun CSqliteDbstatusLookasideUsed() -> i32 {
     return 0
 }
 
-export fun sqlite_dbstatus_cache_used() -> i32 {
+export fun CSqliteDbstatusCacheUsed() -> i32 {
     return 1
 }
 
-export fun sqlite_dbstatus_schema_used() -> i32 {
+export fun CSqliteDbstatusSchemaUsed() -> i32 {
     return 2
 }
 
-export fun sqlite_dbstatus_stmt_used() -> i32 {
+export fun CSqliteDbstatusStmtUsed() -> i32 {
     return 3
 }
 
-export fun sqlite_dbstatus_lookaside_hit() -> i32 {
+export fun CSqliteDbstatusLookasideHit() -> i32 {
     return 4
 }
 
-export fun sqlite_dbstatus_lookaside_miss_size() -> i32 {
+export fun CSqliteDbstatusLookasideMissSize() -> i32 {
     return 5
 }
 
-export fun sqlite_dbstatus_lookaside_miss_full() -> i32 {
+export fun CSqliteDbstatusLookasideMissFull() -> i32 {
     return 6
 }
 
-export fun sqlite_dbstatus_cache_hit() -> i32 {
+export fun CSqliteDbstatusCacheHit() -> i32 {
     return 7
 }
 
-export fun sqlite_dbstatus_cache_miss() -> i32 {
+export fun CSqliteDbstatusCacheMiss() -> i32 {
     return 8
 }
 
-export fun sqlite_dbstatus_cache_write() -> i32 {
+export fun CSqliteDbstatusCacheWrite() -> i32 {
     return 9
 }
 
-export fun sqlite_dbstatus_deferred_fks() -> i32 {
+export fun CSqliteDbstatusDeferredFks() -> i32 {
     return 10
 }
 
-export fun sqlite_dbstatus_cache_used_shared() -> i32 {
+export fun CSqliteDbstatusCacheUsedShared() -> i32 {
     return 11
 }
 
-export fun sqlite_dbstatus_cache_spill() -> i32 {
+export fun CSqliteDbstatusCacheSpill() -> i32 {
     return 12
 }
 
-export fun sqlite_dbstatus_max() -> i32 {
+export fun CSqliteDbstatusMax() -> i32 {
     return 12
 }
 
-export fun sqlite_stmtstatus_fullscan_step() -> i32 {
+export fun CSqliteStmtstatusFullscanStep() -> i32 {
     return 1
 }
 
-export fun sqlite_stmtstatus_sort() -> i32 {
+export fun CSqliteStmtstatusSort() -> i32 {
     return 2
 }
 
-export fun sqlite_stmtstatus_autoindex() -> i32 {
+export fun CSqliteStmtstatusAutoindex() -> i32 {
     return 3
 }
 
-export fun sqlite_stmtstatus_vm_step() -> i32 {
+export fun CSqliteStmtstatusVMStep() -> i32 {
     return 4
 }
 
-export fun sqlite_stmtstatus_reprepare() -> i32 {
+export fun CSqliteStmtstatusReprepare() -> i32 {
     return 5
 }
 
-export fun sqlite_stmtstatus_run() -> i32 {
+export fun CSqliteStmtstatusRun() -> i32 {
     return 6
 }
 
-export fun sqlite_stmtstatus_filter_miss() -> i32 {
+export fun CSqliteStmtstatusFilterMiss() -> i32 {
     return 7
 }
 
-export fun sqlite_stmtstatus_filter_hit() -> i32 {
+export fun CSqliteStmtstatusFilterHit() -> i32 {
     return 8
 }
 
-export fun sqlite_stmtstatus_memused() -> i32 {
+export fun CSqliteStmtstatusMemused() -> i32 {
     return 99
 }
 
-export fun sqlite_checkpoint_passive() -> i32 {
+export fun CSqliteCheckpointPassive() -> i32 {
     return 0
 }
 
-export fun sqlite_checkpoint_full() -> i32 {
+export fun CSqliteCheckpointFull() -> i32 {
     return 1
 }
 
-export fun sqlite_checkpoint_restart() -> i32 {
+export fun CSqliteCheckpointRestart() -> i32 {
     return 2
 }
 
-export fun sqlite_checkpoint_truncate() -> i32 {
+export fun CSqliteCheckpointTruncate() -> i32 {
     return 3
 }
 
-export fun sqlite_vtab_constraint_support() -> i32 {
+export fun CSqliteVtabConstraintSupport() -> i32 {
     return 1
 }
 
-export fun sqlite_vtab_innocuous() -> i32 {
+export fun CSqliteVtabInnocuous() -> i32 {
     return 2
 }
 
-export fun sqlite_vtab_directonly() -> i32 {
+export fun CSqliteVtabDirectonly() -> i32 {
     return 3
 }
 
-export fun sqlite_vtab_uses_all_schemas() -> i32 {
+export fun CSqliteVtabUsesAllSchemas() -> i32 {
     return 4
 }
 
-export fun sqlite_rollback() -> i32 {
+export fun CSqliteRollback() -> i32 {
     return 1
 }
 
-export fun sqlite_fail() -> i32 {
+export fun CSqliteFail() -> i32 {
     return 3
 }
 
-export fun sqlite_replace() -> i32 {
+export fun CSqliteReplace() -> i32 {
     return 5
 }
 
-export fun sqlite_scanstat_nloop() -> i32 {
+export fun CSqliteScanstatNloop() -> i32 {
     return 0
 }
 
-export fun sqlite_scanstat_nvisit() -> i32 {
+export fun CSqliteScanstatNvisit() -> i32 {
     return 1
 }
 
-export fun sqlite_scanstat_est() -> i32 {
+export fun CSqliteScanstatEst() -> i32 {
     return 2
 }
 
-export fun sqlite_scanstat_name() -> i32 {
+export fun CSqliteScanstatName() -> i32 {
     return 3
 }
 
-export fun sqlite_scanstat_explain() -> i32 {
+export fun CSqliteScanstatExplain() -> i32 {
     return 4
 }
 
-export fun sqlite_scanstat_selectid() -> i32 {
+export fun CSqliteScanstatSelectid() -> i32 {
     return 5
 }
 
-export fun sqlite_scanstat_parentid() -> i32 {
+export fun CSqliteScanstatParentid() -> i32 {
     return 6
 }
 
-export fun sqlite_scanstat_ncycle() -> i32 {
+export fun CSqliteScanstatNcycle() -> i32 {
     return 7
 }
 
-export fun sqlite_scanstat_complex() -> i32 {
+export fun CSqliteScanstatComplex() -> i32 {
     return 1
 }
 
-export fun sqlite_serialize_nocopy() -> i32 {
+export fun CSqliteSerializeNocopy() -> i32 {
     return 1
 }
 
-export fun sqlite_deserialize_freeonclose() -> i32 {
+export fun CSqliteDeserializeFreeonclose() -> i32 {
     return 1
 }
 
-export fun sqlite_deserialize_resizeable() -> i32 {
+export fun CSqliteDeserializeResizeable() -> i32 {
     return 2
 }
 
-export fun sqlite_deserialize_readonly() -> i32 {
+export fun CSqliteDeserializeReadonly() -> i32 {
     return 4
 }
 
-export fun not_within() -> i32 {
+export fun CNotWithin() -> i32 {
     return 0
 }
 
-export fun partly_within() -> i32 {
+export fun CPartlyWithin() -> i32 {
     return 1
 }
 
-export fun fully_within() -> i32 {
+export fun CFullyWithin() -> i32 {
     return 2
 }
 
-export fun fts5_tokenize_query() -> i32 {
+export fun CFts5TokenizeQuery() -> i32 {
     return 1
 }
 
-export fun fts5_tokenize_prefix() -> i32 {
+export fun CFts5TokenizePrefix() -> i32 {
     return 2
 }
 
-export fun fts5_tokenize_document() -> i32 {
+export fun CFts5TokenizeDocument() -> i32 {
     return 4
 }
 
-export fun fts5_tokenize_aux() -> i32 {
+export fun CFts5TokenizeAux() -> i32 {
     return 8
 }
 
-export fun fts5_token_colocated() -> i32 {
+export fun CFts5TokenColocated() -> i32 {
     return 1
 }
 

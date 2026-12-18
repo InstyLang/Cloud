@@ -6,12 +6,12 @@ module strkit
 // from other imported modules (including the shorter std::str names).
 
 // True when the byte is an ASCII digit '0'..'9'.
-fun str_is_digit(u8 c) -> bool {
+fun strIsDigit(u8 c) -> bool {
     return c >= 48 && c <= 57
 }
 
 // True when the byte is ASCII whitespace (space, tab, newline, CR, FF, VT).
-fun str_is_space(u8 c) -> bool {
+fun strIsSpace(u8 c) -> bool {
     if c == 32 {
         return true
     }
@@ -22,7 +22,7 @@ fun str_is_space(u8 c) -> bool {
 }
 
 // True when the byte is an ASCII letter a..z or A..Z.
-fun str_is_alpha(u8 c) -> bool {
+fun strIsAlpha(u8 c) -> bool {
     if c >= 65 && c <= 90 {
         return true
     }
@@ -33,7 +33,7 @@ fun str_is_alpha(u8 c) -> bool {
 }
 
 // Lowercase an ASCII byte; non-letters pass through unchanged.
-fun str_to_lower(u8 c) -> u8 {
+fun strToLower(u8 c) -> u8 {
     if c >= 65 && c <= 90 {
         unsafe {
             return cast<u8>(c + 32)
@@ -43,7 +43,7 @@ fun str_to_lower(u8 c) -> u8 {
 }
 
 // Uppercase an ASCII byte; non-letters pass through unchanged.
-fun str_to_upper(u8 c) -> u8 {
+fun strToUpper(u8 c) -> u8 {
     if c >= 97 && c <= 122 {
         unsafe {
             return cast<u8>(c - 32)
@@ -53,7 +53,7 @@ fun str_to_upper(u8 c) -> u8 {
 }
 
 // Length of a NUL-terminated string (excluding the terminator).
-fun str_length(text s) -> i64 {
+fun strLength(text s) -> i64 {
     unsafe {
         u8* p = cast<u8*>(s)
         i64 i = 0
@@ -66,9 +66,9 @@ fun str_length(text s) -> i64 {
 }
 
 // True when s ends with the given suffix.
-fun str_ends_with(text s, text suffix) -> bool {
-    i64 ls = str_length(s)
-    i64 lf = str_length(suffix)
+fun strEndsWith(text s, text suffix) -> bool {
+    i64 ls = strLength(s)
+    i64 lf = strLength(suffix)
     if lf > ls {
         return false
     }
@@ -88,7 +88,7 @@ fun str_ends_with(text s, text suffix) -> bool {
 }
 
 // Count occurrences of byte c in s.
-fun str_count_byte(text s, u8 c) -> i64 {
+fun strCountByte(text s, u8 c) -> i64 {
     i64 n = 0
     unsafe {
         u8* p = cast<u8*>(s)
@@ -105,7 +105,7 @@ fun str_count_byte(text s, u8 c) -> i64 {
 
 // Parse a base-10 integer with optional leading '-'. Stops at the first
 // non-digit. Empty or non-numeric input yields 0.
-fun str_parse_int(text s) -> i64 {
+fun strParseInt(text s) -> i64 {
     unsafe {
         u8* p = cast<u8*>(s)
         i64 i = 0
@@ -115,7 +115,7 @@ fun str_parse_int(text s) -> i64 {
             i = 1
         }
         i64 value = 0
-        while str_is_digit(p[i]) {
+        while strIsDigit(p[i]) {
             value = value * 10 + cast<i64>(p[i] - 48)
             i = i + 1
         }
@@ -128,7 +128,7 @@ fun str_parse_int(text s) -> i64 {
 }
 
 // Compare strings lexicographically: -1 if a<b, 0 if equal, 1 if a>b.
-fun str_compare(text a, text b) -> i64 {
+fun strCompare(text a, text b) -> i64 {
     unsafe {
         u8* pa = cast<u8*>(a)
         u8* pb = cast<u8*>(b)

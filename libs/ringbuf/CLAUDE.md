@@ -47,16 +47,16 @@ fun mmio(volatile u32* reg) -> u32 {
     }
 }
 
-fun atomic_inc(i32* ptr) -> i32 {
+fun atomicInc(i32* ptr) -> i32 {
     unsafe {
         return atomicFetchAdd<i32>(ptr, 1)
     }
 }
 
-fun indirect(u64 fn_addr) -> i64 {
+fun indirect(u64 fnAddr) -> i64 {
     unsafe {
         // Indirect call through a function pointer (e.g. UEFI firmware tables).
-        return fnCall<i64>(fn_addr, 21)
+        return fnCall<i64>(fnAddr, 21)
     }
 }
 ```

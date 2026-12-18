@@ -10,9 +10,9 @@ module ringbuf
 // `ring_` so they never collide with functions from other imported modules.
 //
 // Usage:
-//   ringbuf.Ring r = ringbuf.ring_make()
-//   ringbuf.ring_push(&r, 10)
-//   i64 v = ringbuf.ring_pop(&r)
+//   ringbuf.Ring r = ringbuf.ringMake()
+//   ringbuf.ringPush(&r, 10)
+//   i64 v = ringbuf.ringPop(&r)
 
 struct Ring {
     i64[64] slots,
@@ -21,31 +21,31 @@ struct Ring {
 }
 
 // A fresh, empty ring buffer.
-fun ring_make() -> Ring {
+fun ringMake() -> Ring {
     return Ring{ head: 0, count: 0 }
 }
 
 // Maximum number of elements the buffer can hold.
-fun ring_capacity() -> i64 {
+fun CRingCapacity() -> i64 {
     return 64
 }
 
 // Current number of buffered elements.
-fun ring_len(Ring* r) -> i64 {
+fun ringLen(Ring* r) -> i64 {
     unsafe {
         return (~r).count
     }
     return 0
 }
 
-fun ring_is_empty(Ring* r) -> bool {
+fun ringIsEmpty(Ring* r) -> bool {
     unsafe {
         return (~r).count == 0
     }
     return true
 }
 
-fun ring_is_full(Ring* r) -> bool {
+fun ringIsFull(Ring* r) -> bool {
     unsafe {
         return (~r).count == 64
     }
@@ -53,7 +53,7 @@ fun ring_is_full(Ring* r) -> bool {
 }
 
 // Append a value at the tail. Returns false when the buffer is full.
-fun ring_push(Ring* r, i64 value) -> bool {
+fun ringPush(Ring* r, i64 value) -> bool {
     unsafe {
         if (~r).count == 64 {
             return false
@@ -68,7 +68,7 @@ fun ring_push(Ring* r, i64 value) -> bool {
 }
 
 // Remove and return the head value. Returns 0 when empty.
-fun ring_pop(Ring* r) -> i64 {
+fun ringPop(Ring* r) -> i64 {
     unsafe {
         if (~r).count == 0 {
             return 0
@@ -83,7 +83,7 @@ fun ring_pop(Ring* r) -> i64 {
 }
 
 // Return the head value without removing it. Returns 0 when empty.
-fun ring_peek(Ring* r) -> i64 {
+fun ringPeek(Ring* r) -> i64 {
     unsafe {
         if (~r).count == 0 {
             return 0
@@ -96,7 +96,7 @@ fun ring_peek(Ring* r) -> i64 {
 
 // Value at logical offset from the head (0 = front). Returns 0 when the
 // offset is out of range.
-fun ring_at(Ring* r, i64 offset) -> i64 {
+fun ringAt(Ring* r, i64 offset) -> i64 {
     unsafe {
         if offset < 0 {
             return 0
@@ -112,7 +112,7 @@ fun ring_at(Ring* r, i64 offset) -> i64 {
 }
 
 // Drop all buffered elements.
-fun ring_clear(Ring* r) -> void {
+fun ringClear(Ring* r) -> void {
     unsafe {
         (~r).head = 0
         (~r).count = 0
